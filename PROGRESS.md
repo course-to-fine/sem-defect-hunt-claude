@@ -21,10 +21,10 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 | particle-size | varies | (shares particle core) | **correct** 13:52 fresh sample, 1st submit, 52 actions / 48 s; earlier 10.56/8.51/11.09 µm out of tol | – | diameter = 50 % fall-off of rim profile (radial_edge) |
 | patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | – | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
 | pad-crack | soimems | n/a (explore on practice) | **correct** 14:03 fresh sample, 1st submit, 52 actions / 46 s | – | crack = thin dark line inside a left-column pad; 500x pad survey |
-| track-crack | asic | n/a | PARKED 14:16: 2 wrong ("not at the target") at a wire gap in the vertical-fine band (≈-461.9,+51.2 µm, that sample) → that feature is NOT the M4 break (likely the M3 short). 1500x row-residual scan of horizontal band C (x -396…-444) found nothing | – | runs/explore/track-crack-*, runs/probe/tc* |
-| track-short | asic | n/a | PARKED 14:22: 1500x column-residual scan of vertical-fine band found nothing; band layout differs between samples (B thick bars vs fine lines) | – | runs/explore/track-short-* |
+| track-crack | asic | n/a | PARKED; generic anomaly fallback smoke 14:56: runs, "not at the target" ×3 | – | best-estimate only |
+| track-short | asic | n/a | PARKED; generic anomaly fallback smoke 14:56: runs, "not at the target" ×3 | – | best-estimate only |
 | gap-particle | soimems | n/a (explore) | PARKED 14:41: run1 reached target but "target not sharp" ×3 (high-mag focus/contamination); run2 sharp (ratio 3.9) but top hit was a false blob → "not at the target" ×3 | – | comb boxes by stripe texture, 1200x tiles, gap_particles z·√area; settle frame + MID_SCAN ladders at ≥3000x now in focus_here |
-| cone-angle | metalens | – | – | – | coat locked |
+| cone-angle | metalens | n/a | PARKED: pillars unresolved (3 kV charging; 1 kV, 30–60kx nothing); prior 0.1 rad → out of tolerance | – | prior-only submit |
 
 ## Facts learned live
 
@@ -54,6 +54,8 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 - 14:35–14:48 confirmations on fresh samples: particle-find, patch-etched, pad-crack, patch-unetched, particle-size all **correct** (2nd each). particle-size needed a 50 µm cap (picked a 79 µm device disc) and reverting mid-res ladders (defocused answer).
 - Profile focus (mean along lines → 1-D derivative energy) gives a clean focus curve at 6000x on comb fingers.
+
+- 14:58 FREEZE (tag freeze-v1). Stage 4 order: patch-etched, patch-unetched, pad-crack, particle-find, particle-size, then gap-particle, track-crack, track-short, cone-angle (best estimate, never withhold).
 
 ## Runs
 
