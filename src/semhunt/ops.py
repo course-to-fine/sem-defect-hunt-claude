@@ -247,3 +247,39 @@ def clamp_stage(x: float, y: float) -> tuple[float, float]:
 
 def hypot(a: float, b: float) -> float:
     return math.hypot(a, b)
+
+
+def profile_sharpness(img: np.ndarray, roi_frac: float = 0.8) -> float:
+    """Focus metric for line/finger patterns: average along the stronger line direction (noise averages out),
+    then the energy of the 1-D profile derivative. Robust at high mag where 2-D gradient energy is noise."""
+    from scipy import ndimage as _nd
+    h, w = img.shape
+    dy, dx = int(h * (1 - roi_frac) / 2), int(w * (1 - roi_frac) / 2)
+    a = img[dy:h - dy, dx:w - dx].astype(float)
+    best = 0.0
+    for axis in (0, 1):
+        p = _nd.gaussian_filter1d(a.mean(axis=1 - axis), 1.0)
+        best = max(best, float(np.sum(np.diff(p) ** 2)))
+    return best
+
+
+def focus_profile(inst: Instrument, *, half: float, n: int = 9, tag: str = "fp") -> dict:
+    """Full-frame focus sweep scored by profile_sharpness; parabolic peak; sets focus. Costs n writes + n frames."""
+    ctl = inst.controls or inst.get()
+    f0 = float(ctl.get("focus", ctl.get("wd")))
+    fs = np.linspace(f0 - half, f0 + half, n)
+    sc = []
+    for i, f in enumerate(fs):
+        inst.set(focus=float(f))
+        img, _ = inst.acquire(f"{tag}{i:02d}" if i % 3 == 0 else None, save=i % 3 == 0)
+        sc.append(profile_sharpness(img))
+    sc = np.array(sc)
+    k = int(np.argmax(sc))
+    best = float(fs[k])
+    if 0 < k < n - 1:
+        y0, y1, y2 = sc[k - 1], sc[k], sc[k + 1]
+        den = y0 - 2 * y1 + y2
+        if den < 0:
+            best = float(fs[k] + 0.5 * (y0 - y2) / den * (fs[1] - fs[0]))
+    inst.set(focus=best)
+    return {"best": best, "f0": f0, "scores": [float(x) for x in sc], "k": k}

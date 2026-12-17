@@ -335,6 +335,8 @@ def _ledger(row: dict) -> None:
 def _submit_alt_locate(inst: Instrument, alt: dict) -> dict:
     """Bring an alternative target into view (centred, same mag) before submitting it."""
     ops.move_to(inst, alt["x"], alt["y"])
+    if "focus" in alt:  # same target, different focus hypothesis
+        inst.set(focus=float(alt["focus"]))
     inst.acquire("alt")
     return inst.submit(x=alt["x"], y=alt["y"])
 

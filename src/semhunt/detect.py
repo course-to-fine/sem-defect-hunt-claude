@@ -674,7 +674,8 @@ def gap_particles(img: np.ndarray, *, sigma: float = 1.5, run_px: int = 41, k: f
             ext = max(xs.max() - xs.min(), ys.max() - ys.min()) + 1
             if ext > 3 * math.sqrt(len(xs)) + 2:   # elongated: an edge, not a particle
                 continue
-            out.append({"u": u, "v": v, "area": int(len(xs)), "zmax": float(z[ys, xs].max()), "dir": size})
+            out.append({"u": u, "v": v, "area": int(len(xs)), "zmax": float(z[ys, xs].max()), "dir": size,
+                        "w": int(np.ptp(xs)) + 1, "h": int(np.ptp(ys)) + 1})
     dedup = []
     for o in sorted(out, key=lambda d: -d["zmax"]):
         if all(math.hypot(o["u"] - d["u"], o["v"] - d["v"]) > 8 for d in dedup):

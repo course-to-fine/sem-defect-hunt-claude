@@ -52,6 +52,9 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 - asic window (15 kV BSE) at 100x stage(0,0): u 753–946, v 182–505 → x −300…−540 µm, y −150…+250 µm. 400x bands L→R: A horiz-fine (x≈−300…−348), B thick vertical bars, C horizontal (x −396…−444), D vertical-fine (x −444…−487), then blank.
 - Focus at 15000x: ladders with half ≤ 6e-5 landed 9.19–9.23 mm and looked soft; explore focus 9.363 mm gave a crisp 15000x frame. Repeated high-mag scans contaminate a spot (contrast loss).
 
+- 14:35–14:48 confirmations on fresh samples: particle-find, patch-etched, pad-crack, patch-unetched, particle-size all **correct** (2nd each). particle-size needed a 50 µm cap (picked a 79 µm device disc) and reverting mid-res ladders (defocused answer).
+- Profile focus (mean along lines → 1-D derivative energy) gives a clean focus curve at 6000x on comb fingers.
+
 ## Runs
 
 Traces: `runs/<kind>/<stamp>/trace.jsonl` (gitignored).

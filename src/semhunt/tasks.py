@@ -79,7 +79,7 @@ def focus_here(inst: Instrument, log: Log, *, half: float, n_coarse: int = 7, ro
     if mag >= 2000:  # a just-commanded stage move may not have settled: the first frame can show the old spot
         inst.acquire(None, save=False)
     r = ops.autofocus_manual(inst, coarse_half=half, n_coarse=n_coarse, rounds=rounds, tag=label,
-                             wd=float(ctl.get("focus", ctl.get("wd"))), fast=mag < 3000)
+                             wd=float(ctl.get("focus", ctl.get("wd"))))
     log("focus", label=label, best=r.best, moved=r.moved, n=len(r.points))
     if stig:
         s = ops.stig_correct(inst, half=0.03, n=5)
@@ -190,7 +190,8 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
         visited.append({**c, "x": x, "y": y, "r_m": d_px / 2 * px, "d_m": d_px * px, "round": roundness,
                         "size_ratio": d_px / exp_px, "mid": {"u": u, "v": v, "d_px": d_px, "how": how}})
         log("mid_check", i=i, valid=True, x=x, y=y, d_um=d_px * px * 1e6, round=roundness, size_ratio=d_px / exp_px, how=how)
-    pool = [v for v in visited if v.get("mid") and v["round"] >= 0.75] or [v for v in visited if v.get("mid")]
+    sane = [v for v in visited if v.get("mid") and v["d_m"] <= 50e-6]  # 79 µm "discs" are device features
+    pool = [v for v in sane if v["round"] >= 0.75] or sane
     if not pool:
         pool = [{**cands[0], "d_m": 2 * cands[0]["r_m"]}]  # never withhold: overview position of the top candidate
         log("mid_fallback", x=pool[0]["x"], y=pool[0]["y"])
@@ -569,12 +570,12 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     log("combs", boxes=boxes)
     if not boxes:
         raise RuntimeError("no comb regions found")
-    mag_s = 1200.0
+    mag_s = 2000.0
     tiles = [t for b in boxes for t in _tiles(b, 0.127 / mag_s)]
     log("tiles", n=len(tiles))
     cands: list[dict] = []
     for i, (tx, ty) in enumerate(tiles):
-        if not inst.can_spend(16, 80):
+        if not inst.can_spend(45, 200):
             break
         tx, ty = ops.clamp_stage(tx, ty)
         inst.set(stageX=tx, stageY=ty, mag=mag_s, dwell=3e-6)
@@ -582,7 +583,10 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
             focus_here(inst, log, half=1.5e-4, n_coarse=5, rounds=0, label="af1")
         img, ro = inst.acquire(f"comb{i}")
         px = float(ro["hfw"]) / img.shape[1]
-        for g in detect.gap_particles(img, min_area=max(6, int(0.15e-12 / px**2)), max_area=int(4e-12 / px**2)):
+        for g in detect.gap_particles(img, k=5.0, min_area=max(12, int(0.06e-12 / px**2)), max_area=int(4e-12 / px**2)):
+            ext = max(g["w"], g["h"])
+            if ext * px > 1.3e-6 or ext / max(min(g["w"], g["h"]), 1) > 1.7:
+                continue  # elongated or > 1 µm: a stringer/residue, not the sub-µm particle
             x, y = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
             cands.append({**g, "x": x, "y": y, "tile": i, "score": g["zmax"] * math.sqrt(g["area"]),
                           "d_m": 2 * math.sqrt(g["area"] / math.pi) * px})
@@ -611,8 +615,10 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
         g = max(g2, key=lambda g: g["zmax"] * math.sqrt(g["area"]))
         bx, by = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
         log("recentre_mid", u=g["u"], v=g["v"], x=bx, y=by)
-    inst.set(stageX=bx, stageY=by, mag=mag_ans)
-    focus_here(inst, log, half=830 * 0.127 / mag_ans / 1024, n_coarse=7, rounds=1, stig=True, label="af3")
+    inst.set(stageX=bx + 6e-6, stageY=by, mag=mag_ans)  # focus beside the target (no dose on it)
+    fp = ops.focus_profile(inst, half=40e-6, n=9, tag="fp")
+    log("focus_profile", **fp)
+    inst.set(stageX=bx, stageY=by)
     img, ro = answer_frame(inst, log)
     px = float(ro["hfw"]) / img.shape[1]
     g3 = detect.gap_particles(img, sigma=3.0, run_px=max(61, int(6 * d / px)), min_area=int(0.1 * (d / px) ** 2),
@@ -628,7 +634,10 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
         if math.hypot(x - bx, y - by) > 0.15e-6:
             inst.set(stageX=x, stageY=y)
             answer_frame(inst, log, tag="final")
-    alts = [{"x": c["x"], "y": c["y"]} for c in dedup[1:3]]
+    # Practice 14:45: the target verdict was "not sharp" at finger-top focus; the particle may sit deeper in the
+    # trench. Alternatives: same spot, focus ±25 µm (WD larger = deeper).
+    f = float(inst.controls.get("focus"))
+    alts = [{"x": x, "y": y, "focus": f + 25e-6}, {"x": x, "y": y, "focus": f - 25e-6}]
     return {"answer": {"x": x, "y": y}, "alts": alts}
 
 
