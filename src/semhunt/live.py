@@ -52,7 +52,8 @@ def close_orphan_sandboxes(c) -> list[str]:
 def open_sandbox(c, specimen: str | None, seed: int | None, out: Path, envelope: Envelope = UNLIMITED) -> Instrument:
     close_orphan_sandboxes(c)
     s = c.session(specimen=specimen, seed=seed)
-    inst = Instrument(s, mode="sandbox", trace=Trace(out / "trace.jsonl"), envelope=envelope, out_dir=out)
+    inst = Instrument(s, mode="sandbox", trace=Trace(out / "trace.jsonl"), envelope=envelope, out_dir=out,
+                      state_every=10**6)  # sandbox state has no run counters
     inst.trace.event("open", kind="sandbox", specimen=specimen, seed=seed, sid=s.id)
     return inst
 

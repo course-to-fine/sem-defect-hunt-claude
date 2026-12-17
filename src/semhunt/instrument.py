@@ -63,8 +63,8 @@ class Trace:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self.t0 = time.monotonic()
 
-    def event(self, kind: str, **payload: Any) -> None:
-        row = {"t": round(time.monotonic() - self.t0, 3), "ts": time.strftime("%H:%M:%S"), "ev": kind}
+    def event(self, _ev: str, **payload: Any) -> None:
+        row = {"t": round(time.monotonic() - self.t0, 3), "ts": time.strftime("%H:%M:%S"), "ev": _ev}
         row.update(_redact(payload))
         if self.path:
             with self.path.open("a", encoding="utf-8") as f:
@@ -169,6 +169,12 @@ class Instrument:
         for a in self.schema().get("actions", []):
             out.add(a if isinstance(a, str) else a.get("name") or a.get("key"))
         return out
+
+    def crange(self, key: str, default: tuple[float, float]) -> tuple[float, float]:
+        for c in self.schema().get("controls", []):
+            if isinstance(c, Mapping) and c.get("key") == key and c.get("min") is not None:
+                return float(c["min"]), float(c["max"])
+        return default
 
     def get(self) -> dict[str, Any]:
         self.controls = dict(self.s.get())

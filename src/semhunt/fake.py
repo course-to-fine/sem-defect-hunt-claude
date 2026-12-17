@@ -58,7 +58,7 @@ class FakeSession:
         self.c: dict[str, Any] = {
             "stageX": 0.0, "stageY": 0.0, "tilt": 0.0, "rot": 0.0, "srot": 0.0,
             "wd": 0.01, "focus": 0.01, "bsX": 0.0, "bsY": 0.0, "stigX": 0.0, "stigY": 0.0,
-            "mag": 1000.0, "spot": 5, "hv": 15000, "dwell": 1e-6, "brightness": 50.0,
+            "mag": 1000.0, "spot": 5, "hv": 15000, "dwell": 1e-6, "brightness": 0.0,
             "contrast": 50.0, "detector": "etd", "res": "1024x768",
             "gtX": 0.0, "gtY": 0.0, "gsX": 0.0, "gsY": 0.0, "apX": 0.0, "apY": 0.0, "scX": 0.0, "scY": 0.0,
         }
@@ -67,7 +67,7 @@ class FakeSession:
             "tilt": (-0.2, 1.2), "rot": (-math.pi, math.pi), "srot": (-math.pi, math.pi),
             "wd": (0.002, 0.03), "focus": (0.001, 0.05), "stigX": (-0.1, 0.1), "stigY": (-0.1, 0.1),
             "bsX": (-5e-5, 5e-5), "bsY": (-5e-5, 5e-5), "mag": (20.0, 1e6), "spot": (1, 10),
-            "hv": (1000, 30000), "dwell": (1e-7, 1e-4), "brightness": (0.0, 100.0), "contrast": (0.0, 100.0),
+            "hv": (1000, 30000), "dwell": (1e-7, 1e-4), "brightness": (-50.0, 50.0), "contrast": (0.0, 100.0),
         }
         self.t = 0.0
         self.actions = 0
@@ -238,6 +238,6 @@ class FakeSession:
         sigma = 0.06 * math.sqrt(1e-6 / dwell)
         img = img + self.rng.normal(0, sigma, img.shape)
         gain = float(self.c["contrast"]) / 50.0
-        off = (float(self.c["brightness"]) - 50.0) / 100.0
+        off = float(self.c["brightness"]) / 100.0
         out = (img - 0.5) * gain + 0.5 + off
         return (np.clip(out, 0, 1) * 65535).astype(np.uint16)

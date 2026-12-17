@@ -80,7 +80,9 @@ def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.08, target
     d(mid)/d(brightness) locally, so later steps are secant steps.
     """
     ctl = inst.controls or inst.get()
-    b, c = float(ctl.get("brightness", 50.0)), float(ctl.get("contrast", 50.0))
+    blo, bhi = inst.crange("brightness", (-50.0, 50.0))
+    clo, chi = inst.crange("contrast", (0.0, 100.0))
+    b, c = float(ctl.get("brightness", 0.5 * (blo + bhi))), float(ctl.get("contrast", 50.0))
     s = hist_stats(img)
     ro: dict = dict(inst.last_readouts)
     gain_c = None  # d(span)/d(contrast)
@@ -108,7 +110,7 @@ def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.08, target
         else:
             db = (want_mid - mid) / gain_b if abs(gain_b) > 1e-4 else (want_mid - mid) * 60.0
         db = float(np.clip(db, -25, 25))
-        nb, nc = float(np.clip(b + db, 0, 100)), float(np.clip(c + dc, 0, 100))
+        nb, nc = float(np.clip(b + db, blo, bhi)), float(np.clip(c + dc, clo, chi))
         inst.set(brightness=nb, contrast=nc)
         img, ro = inst.acquire(tag)
         s2 = hist_stats(img)
