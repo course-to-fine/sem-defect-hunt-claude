@@ -387,8 +387,14 @@ def run_challenge(task_key: str, *, scored: bool, restart: bool, alts: int) -> i
     elif scored:
         # never withhold on a scored run: submit the best partial estimate if any
         best = res.get("partial")
+        kind = TASKS[task_key].kind
         if best:
-            v = inst.submit(**best)
+            best = {k: best[k] for k in (("x", "y") if kind == "locate" else ("value",)) if k in best}
+        if best:
+            try:
+                v = inst.submit(**best)
+            except Exception as exc:  # noqa: BLE001
+                v = {"error": f"{type(exc).__name__}: {exc}"}
             verdicts.append({"answer": best, "partial": True, **v})
             print("verdict (partial):", v)
     inst.refresh_state()

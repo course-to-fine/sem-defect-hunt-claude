@@ -6,9 +6,9 @@ Plan: /home/plastic/.claude/plans/pasted-content-id-05e6-we-are-shimmying-dewdro
 
 ## Current stage
 
-Stage 1 done 12:47 (report runs/stage1/report.md: mems/asic/metalens PASS, soimems clip-only FAIL, CB fixed). Stage 2 in progress (cutoff 14:20).
-13:23: patch-etched + patch-unetched solved on practice. Now iterating particle-find practice (3 finished runs, 0 correct; 4th run 20261217T131926 open, 1st submit "target not sharp").
-Uncommitted (detect.py/tasks.py): `find_silhouette` (falls back to seeding at largest bright disc), `disc_contrast`, small-particle overview fallback (r_min=2, contrast ≥0.15), size_ratio filter (0.4–2.5× overview estimate) on mid-mag candidates, alts include all confirmed candidates.
+Stage 1 done 12:47 (report runs/stage1/report.md: mems/asic/metalens PASS, soimems clip-only FAIL, CB fixed). Stage 2 ended 14:20; Stage 3 (practice) runs until 16:05.
+Server 14:35: practice solved 5/9 (particle-find, particle-size, patch-etched, patch-unetched, pad-crack). gap-particle FAILED (0 attempts left). track-crack (1 attempt left), track-short and cone-angle are abandoned (parked). All 9 scored hunt-* untouched.
+14:35 running: `practice particle-find --restart` (re-check before scored; restart reset it to open, tries=5, 3 attempts left), runs/practice/particle-find/20261217T143532. cone-angle explore at 14:33–14:34 (runs/explore/cone-angle-*).
 Speed facts: acquire ≈1.8 s median regardless of frame time (2 requests), set ≈0.6 s; focus ladders now 1 frame/point.
 particle-find design: overview mag100 3µs → top-3 particle_candidates → visit all at mid mag (silhouette d_eq, roundness) → largest round → 2× mag focus+stig → answer frame → silhouette centroid.
 
@@ -17,7 +17,7 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 | Task | Specimen | Sandbox gate | Practice verdict (reason) | Scored result | Notes |
 | --- | --- | --- | --- | --- | --- |
 | patch-etched | metalens | n/a (sandbox has no target; explore on practice sample) | **correct** 13:04 (1st submit; run total 142 s / 48 actions incl. an aborted pass) | – | runs/practice/patch-etched/20261217T130107 |
-| particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | 13:09 no overview candidate (small particle); 13:13 none confirmed at mid mag; 13:18 failed: 2× "not at the target" (−324,+189), (−477,−31) µm then "target not sharp" at (+519,−383) µm; 13:23 "target not sharp" at (+451,−379) µm (open) | – | Position near (+0.45..0.52, −0.38) mm looks right; the answer frame is not sharp enough → fix focus at the answer mag, not search |
+| particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | **correct** 13:33 scripted fresh sample, 1st submit, 52 actions / 47 s. Earlier failures: no overview candidate; none confirmed at mid mag; "not at the target" (picked a false blob); "target not sharp" (spot 6). Re-run started 14:35 | – | the answer frame needs spot 3 |
 | particle-size | varies | (shares particle core) | **correct** 13:52 fresh sample, 1st submit, 52 actions / 48 s; earlier 10.56/8.51/11.09 µm out of tol | – | diameter = 50 % fall-off of rim profile (radial_edge) |
 | patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | – | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
 | pad-crack | soimems | n/a (explore on practice) | **correct** 14:03 fresh sample, 1st submit, 52 actions / 46 s | – | crack = thin dark line inside a left-column pad; 500x pad survey |
