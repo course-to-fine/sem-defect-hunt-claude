@@ -138,7 +138,7 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
         if i == 0:
             focus_here(inst, log, half=2e-4, n_coarse=5, rounds=0, label="af1")
         img, ro = inst.acquire(f"mid{i}")
-        sil = detect.silhouette(img)
+        sil = detect.best_silhouette(img)
         px = float(ro["hfw"]) / img.shape[1]
         if sil is None or sil["edge"] or sil["d_eq"] < 8:
             visited.append({**c, "mid": None})
@@ -163,7 +163,7 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
     inst.set(mag=mag_ans)
     img, ro = answer_frame(inst, log)
     px = float(ro["hfw"]) / img.shape[1]
-    sil = detect.silhouette(img)
+    sil = detect.best_silhouette(img)
     if sil is not None and not sil["edge"] and sil["d_eq"] > 20:
         u, v = sil["u"], sil["v"]
         dia = {"diameter_px": sil["d_eq"], "feret_max_px": sil["feret_max"], "feret_mean_px": sil["feret_mean"],
@@ -281,6 +281,8 @@ def _squares_in_lens(img: np.ndarray, ro: dict, lens: tuple[float, float, float]
         x, y = ops.pix_to_stage(sq["u"], sq["v"], ro, img.shape)
         if math.hypot(x - lx, y - ly) > lr - 0.5 * max(sq["w"], sq["h"]) * px:
             continue  # must lie inside the lens
+        if math.hypot(x - lx, y - ly) < 0.15 * lr:
+            continue  # the central Fresnel zone is a dark disc at the lens centre
         out.append({**sq, "x": x, "y": y, "side_m": 0.5 * (sq["w"] + sq["h"]) * px})
     return out
 
@@ -345,7 +347,7 @@ def patch_etched(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
 
 @task("patch-unetched", "measure", 0.03, "metalens", hv=3000.0, detector="etd")
 def patch_unetched(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
-    p = patch_core(inst, log, polarity="dark", hv=spec.hv, detector=spec.detector)
+    p = patch_core(inst, log, polarity="bright", hv=spec.hv, detector=spec.detector)
     e, px = p["edges"], p["px"]
     if "w" not in e or "h" not in e:
         raise RuntimeError(f"edge fit incomplete: {e}")

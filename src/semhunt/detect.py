@@ -493,3 +493,19 @@ def silhouette(img: np.ndarray, *, u0: float | None = None, v0: float | None = N
     return {"u": cu, "v": cv, "area": area, "d_eq": float(2 * np.sqrt(area / np.pi)),
             "feret_max": float(fer.max()), "feret_min": float(fer.min()), "feret_mean": float(fer.mean()),
             "bbox": [int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())], "edge": edge}
+
+
+def best_silhouette(img: np.ndarray, **kw: Any) -> dict | None:
+    """Roundest silhouette over several closing sizes (a large closing can merge shadows/lines)."""
+    outs = []
+    for cp in (2, 3, 4, 6):
+        s = silhouette(img, close_px=cp, **kw)
+        if s is not None and not s["edge"]:
+            s["round"] = s["d_eq"] / max(s["feret_max"], 1e-9)
+            s["close_px"] = cp
+            outs.append(s)
+    if not outs:
+        return silhouette(img, **kw)
+    big = max(o["d_eq"] for o in outs if o["round"] >= 0.7) if any(o["round"] >= 0.7 for o in outs) else max(o["d_eq"] for o in outs)
+    pool = [o for o in outs if o["d_eq"] >= 0.6 * big and o["d_eq"] <= 1.3 * big] or outs
+    return max(pool, key=lambda o: o["round"])

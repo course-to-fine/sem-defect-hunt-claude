@@ -16,9 +16,9 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 | Task | Specimen | Sandbox gate | Practice verdict (reason) | Scored result | Notes |
 | --- | --- | --- | --- | --- | --- |
 | patch-etched | metalens | n/a (sandbox has no target; explore on practice sample) | **correct** 13:04 (1st submit; run total 142 s / 48 actions incl. an aborted pass) | – | runs/practice/patch-etched/20261217T130107 |
-| particle-find | varies | – | – | – | |
+| particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | running 13:08 | – | |
 | particle-size | varies | – | – | – | |
-| patch-unetched | metalens | – | – | – | prior 59.9 µm out of tolerance |
+| patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | – | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
 | pad-crack | soimems | – | – | – | |
 | track-crack | asic | – | – | – | |
 | track-short | asic | – | – | – | |
