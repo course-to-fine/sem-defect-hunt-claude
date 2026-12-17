@@ -18,7 +18,7 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 | --- | --- | --- | --- | --- | --- |
 | patch-etched | metalens | n/a (sandbox has no target; explore on practice sample) | **correct** 13:04 (1st submit; run total 142 s / 48 actions incl. an aborted pass) | – | runs/practice/patch-etched/20261217T130107 |
 | particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | 13:09 no overview candidate (small particle); 13:13 none confirmed at mid mag; 13:18 failed: 2× "not at the target" (−324,+189), (−477,−31) µm then "target not sharp" at (+519,−383) µm; 13:23 "target not sharp" at (+451,−379) µm (open) | – | Position near (+0.45..0.52, −0.38) mm looks right; the answer frame is not sharp enough → fix focus at the answer mag, not search |
-| particle-size | varies | – | – | – | |
+| particle-size | varies | (shares particle core) | **correct** 13:52 fresh sample, 1st submit, 52 actions / 48 s; earlier 10.56/8.51/11.09 µm out of tol | – | diameter = 50 % fall-off of rim profile (radial_edge) |
 | patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | – | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
 | pad-crack | soimems | – | – | – | |
 | track-crack | asic | – | – | – | |

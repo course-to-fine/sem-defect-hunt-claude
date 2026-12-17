@@ -540,3 +540,36 @@ def disc_contrast(img: np.ndarray, s: dict, sigma: float = 2.0) -> float:
     bg = a[ring]
     sd = 1.4826 * np.median(np.abs(bg - np.median(bg))) + 1e-9
     return float((a[inner].mean() - np.median(bg)) / sd)
+
+
+def radial_edge(img: np.ndarray, u: float, v: float, r0: float, n_ang: int = 72, sigma: float = 1.5) -> dict:
+    """Particle edge from radial profiles: per ray, the bright-rim peak radius and the outward 50 % crossing
+    between that peak and the local background. Returns median diameters (px) for both, and their midpoint."""
+    a = ndimage.gaussian_filter(img.astype(float), sigma)
+    rr = np.arange(0.4 * r0, 1.8 * r0, 0.5)
+    pk, half = [], []
+    for th in np.linspace(0, 2 * np.pi, n_ang, endpoint=False):
+        prof = np.zeros_like(rr)
+        for dth in (-0.03, 0.0, 0.03):
+            xs = u + rr * np.cos(th + dth)
+            ys = v + rr * np.sin(th + dth)
+            prof += ndimage.map_coordinates(a, [ys, xs], order=1, mode="nearest")
+        prof /= 3
+        bg = np.median(prof[rr > 1.4 * r0])
+        win = (rr > 0.6 * r0) & (rr < 1.3 * r0)
+        i_pk = int(np.argmax(np.where(win, prof, -np.inf)))
+        if prof[i_pk] - bg < 3 * np.std(prof[rr > 1.4 * r0]) + 1e-9:
+            continue
+        lvl = bg + 0.5 * (prof[i_pk] - bg)
+        out = np.where(prof[i_pk:] < lvl)[0]
+        if not len(out):
+            continue
+        j = i_pk + out[0]
+        f = (prof[j - 1] - lvl) / max(prof[j - 1] - prof[j], 1e-9)
+        pk.append(rr[i_pk])
+        half.append(rr[j - 1] + f * (rr[j] - rr[j - 1]))
+    if len(half) < n_ang // 4:
+        return {"n": len(half)}
+    d_pk, d_half = 2 * float(np.median(pk)), 2 * float(np.median(half))
+    return {"n": len(half), "d_peak_px": d_pk, "d_half_px": d_half, "d_mid_px": 0.5 * (d_pk + d_half),
+            "half_spread_px": float(np.std(half))}

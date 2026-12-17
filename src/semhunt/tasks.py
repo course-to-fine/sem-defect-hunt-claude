@@ -103,19 +103,39 @@ def answer_frame(inst: Instrument, log: Log, *, dwell: float = 2e-6, tag: str = 
 
 
 # ------------------------------------------------------------------ particle
-def _overview_candidates(inst: Instrument, log: Log, img: np.ndarray, ro: dict, k: int = 3) -> list[dict]:
-    bs = [b for b in detect.particle_candidates(img) if b.circ >= 0.65]
-    if not bs:  # small particle (a few px at 100x): relax the size floor, keep a contrast floor
-        bs = [b for b in detect.particle_candidates(img, r_min=2) if b.circ >= 0.6 and b.contrast >= 0.15]
+def _overview_candidates(inst: Instrument, log: Log, img: np.ndarray, ro: dict, k: int = 3,
+                         tag: str = "") -> list[dict]:
+    """Particle candidates in one 100x frame: regular (r ≥ 3 px, round) first, then small strong dots."""
+    seen: list = []
+    big = [b for b in detect.particle_candidates(img) if b.circ >= 0.65]
+    small = [b for b in detect.particle_candidates(img, r_min=2) if b.circ >= 0.6 and b.contrast >= 0.15]
+    for b in big + small:
+        if all(math.hypot(b.u - o.u, b.v - o.v) > 6 for o in seen):
+            seen.append(b)
+    bs = [b for b in seen if b.u > 8 and b.u < img.shape[1] - 8 and b.v > 8 and b.v < img.shape[0] - 8]
     px = float(ro["hfw"]) / img.shape[1]
     out = []
-    for b in bs[:k]:
+    for rank, b in enumerate(bs[:k]):
         x, y = ops.pix_to_stage(b.u, b.v, ro, img.shape)
-        out.append({"x": x, "y": y, "r_m": b.r * px, "blob": b.as_dict()})
-    log("overview_candidates", n=len(bs), top=out)
+        out.append({"x": x, "y": y, "r_m": b.r * px, "blob": b.as_dict(), "big": b in big, "rank": rank})
+    log("overview_candidates", tag=tag, n=len(bs), top=out)
     if inst.out_dir:
-        save_annotated(img, inst.out_dir / f"{inst.frames:03d}_cands.png", marks=[(b.u, b.v, b.r) for b in bs[:k]])
+        save_annotated(img, inst.out_dir / f"{inst.frames:03d}_cands{tag}.png", marks=[(b.u, b.v, b.r) for b in bs[:k]])
     return out
+
+
+def _survey_particles(inst: Instrument, log: Log, k: int = 4) -> list[dict]:
+    """Two 100x frames at y = ±0.28 mm cover the whole ±0.6 mm stage; merged, de-duplicated candidates."""
+    cands: list[dict] = []
+    for j, ys in enumerate((2.8e-4, -2.8e-4)):
+        inst.set(stageX=0.0, stageY=ys, dwell=6e-6)
+        img, ro = inst.acquire(f"overview{j}")
+        for c in _overview_candidates(inst, log, img, ro, k=k, tag=str(j)):
+            if all(math.hypot(c["x"] - o["x"], c["y"] - o["y"]) > 15e-6 for o in cands):
+                cands.append(c)
+    cands.sort(key=lambda c: (not c["big"], -c["blob"]["contrast"] * min(c["blob"]["r"], 6.0)))
+    log("survey_candidates", n=len(cands), top=cands[:k])
+    return cands[:k]
 
 
 def _central_blob(img: np.ndarray, *, min_circ: float = 0.0) -> detect.Blob | None:
@@ -135,9 +155,7 @@ def _central_blob(img: np.ndarray, *, min_circ: float = 0.0) -> detect.Blob | No
 def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> dict:
     img, ro = start(inst, log, mag=100, hv=hv, detector=detector, stage=(0.0, 0.0))
     focus_here(inst, log, half=8e-4, n_coarse=5, rounds=0, label="af0")
-    inst.set(dwell=3e-6)
-    img, ro = inst.acquire("overview")
-    cands = _overview_candidates(inst, log, img, ro)
+    cands = _survey_particles(inst, log)
     if not cands:
         raise RuntimeError("no particle candidate in overview")
     visited = []
@@ -148,24 +166,29 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
         if i == 0:
             focus_here(inst, log, half=2e-4, n_coarse=5, rounds=0, label="af1")
         img, ro = inst.acquire(f"mid{i}")
-        sil = detect.find_silhouette(img)
         px = float(ro["hfw"]) / img.shape[1]
-        if sil is None or sil["edge"] or sil["d_eq"] < 8:
+        exp_px = max(2 * c["r_m"] / px, 1e-9)
+        meas = []  # (u, v, d_px, round, method)
+        disc = detect.largest_bright_disc(img)
+        if disc is not None and not disc.edge:
+            meas.append((disc.u, disc.v, 2 * disc.r, 1.0, "disc"))
+        sil = detect.find_silhouette(img)
+        if sil is not None and not sil["edge"] and sil["d_eq"] >= 8:
+            meas.append((sil["u"], sil["v"], sil["d_eq"], sil["d_eq"] / max(sil["feret_max"], 1e-9), "sil"))
+        ok = [m for m in meas if 0.4 <= m[2] / exp_px <= 2.5]
+        if not ok:
             visited.append({**c, "mid": None})
-            log("mid_check", i=i, sil=None)
+            log("mid_check", i=i, valid=False, meas=[(round(m[2] / exp_px, 2), m[4]) for m in meas])
             continue
-        x, y = ops.pix_to_stage(sil["u"], sil["v"], ro, img.shape)
-        roundness = sil["d_eq"] / max(sil["feret_max"], 1e-9)
-        size_ratio = sil["d_eq"] / max(2 * c["r_m"] / px, 1e-9)  # vs the overview estimate
-        visited.append({**c, "x": x, "y": y, "r_m": sil["d_eq"] / 2 * px, "d_m": sil["d_eq"] * px,
-                        "round": roundness, "size_ratio": size_ratio,
-                        "mid": {k: sil[k] for k in ("u", "v", "d_eq", "feret_max")}})
-        log("mid_check", i=i, x=x, y=y, d_um=sil["d_eq"] * px * 1e6, round=roundness, size_ratio=size_ratio)
-    sized = [v for v in visited if v.get("mid") and 0.4 <= v["size_ratio"] <= 2.5]
-    pool = ([v for v in sized if v["round"] >= 0.75] or sized
-            or [v for v in visited if v.get("mid") and v["round"] >= 0.75] or [v for v in visited if v.get("mid")])
+        u, v, d_px, roundness, how = ok[0]
+        x, y = ops.pix_to_stage(u, v, ro, img.shape)
+        visited.append({**c, "x": x, "y": y, "r_m": d_px / 2 * px, "d_m": d_px * px, "round": roundness,
+                        "size_ratio": d_px / exp_px, "mid": {"u": u, "v": v, "d_px": d_px, "how": how}})
+        log("mid_check", i=i, valid=True, x=x, y=y, d_um=d_px * px * 1e6, round=roundness, size_ratio=d_px / exp_px, how=how)
+    pool = [v for v in visited if v.get("mid") and v["round"] >= 0.75] or [v for v in visited if v.get("mid")]
     if not pool:
-        raise RuntimeError("no candidate confirmed at mid mag")
+        pool = [{**cands[0], "d_m": 2 * cands[0]["r_m"]}]  # never withhold: overview position of the top candidate
+        log("mid_fallback", x=pool[0]["x"], y=pool[0]["y"])
     pool.sort(key=lambda v: v["d_m"], reverse=True)
     best = pool[0]
     rest = [v for v in visited if v is not best and v.get("mid")]
@@ -191,6 +214,10 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
         u, v = c.u, c.v
         dia = {**detect.disc_diameter_px(img, c.u, c.v, c.r), "method": "rays"}
         blob = c.as_dict()
+    disc = detect.largest_bright_disc(img)
+    if disc is not None and not disc.edge and math.hypot(disc.u - u, disc.v - v) < 0.5 * dia["diameter_px"]:
+        dia["disc_px"] = 2 * disc.r
+    dia.update(detect.radial_edge(img, u, v, 0.5 * dia["diameter_px"]))
     x, y = ops.pix_to_stage(u, v, ro, img.shape)
     if inst.out_dir:
         save_annotated(img, inst.out_dir / "answer_annot.png", marks=[(u, v, dia["diameter_px"] / 2)])
@@ -211,8 +238,12 @@ def particle_find(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
 @task("particle-size", "measure", 0.04, "varies", hv=5000.0, detector="etd")
 def particle_size(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     p = particle_core(inst, log, hv=spec.hv, detector=spec.detector)
-    d = p["dia"]["diameter_px"] * p["px"]
-    alts = [{"value": p["dia"][k] * p["px"]} for k in ("feret_max_px", "feret_mean_px") if k in p["dia"]]
+    # Twin verdicts 13:48 (one particle, px 35 nm): silhouette 10.56, disc 8.51, Feret-max 11.09 µm all out of 4 %.
+    # Radial rim profile: 50 % fall-off 9.95, rim peak 9.22 µm → try those first.
+    keys = [k for k in ("d_half_px", "d_mid_px", "d_peak_px", "diameter_px") if k in p["dia"]]
+    vals = [p["dia"][k] * p["px"] for k in keys]
+    log("size_answers", keys=keys, um=[v * 1e6 for v in vals])
+    d, alts = vals[0], [{"value": v} for v in vals[1:3]]
     return {"answer": {"value": d}, "alts": alts}
 
 
