@@ -10,7 +10,7 @@ import numpy as np
 
 from semhunt.imaging import hist_stats
 from semhunt.instrument import Instrument
-from semhunt.metrics import cross_gradient_energy, focus_peak_centroid
+from semhunt.metrics import cross_gradient_energy, focus_peak_centroid, gradient_energy
 
 STAGE_LIM = 6.0e-4
 
@@ -72,7 +72,7 @@ def centre_on(inst: Instrument, u: float, v: float, ro: dict, shape: tuple[int, 
 
 
 # ---------------------------------------------------------------- brightness / contrast
-def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.08, target_hi: float = 0.92,
+def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.10, target_hi: float = 0.82,
            max_iter: int = 3, tag: str = "cb") -> tuple[np.ndarray, dict]:
     """Manual ABC: iterate brightness/contrast until p1/p99 sit inside the range, unclipped.
 
@@ -90,7 +90,7 @@ def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.08, target
     for _ in range(max_iter):
         span = s["p99"] - s["p1"]
         mid = 0.5 * (s["p99"] + s["p1"])
-        clipped = s["clip_lo"] > 0.002 or s["clip_hi"] > 0.002
+        clipped = s["clip_lo"] > 0.001 or s["clip_hi"] > 0.001
         want_span = target_hi - target_lo
         want_mid = 0.5 * (target_hi + target_lo)
         ok_span = 0.55 * want_span <= span <= 1.0 * want_span
@@ -105,6 +105,8 @@ def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.08, target
         else:
             dc = (0.8 * want_span - span) / gain_c if abs(gain_c) > 1e-4 else 8.0
         dc = float(np.clip(dc, -25, 25))
+        if s["clip_hi"] > 0.001 and dc > -4:
+            dc = -6.0
         if gain_b is None:
             db = (want_mid - mid) * 60.0
         else:
@@ -134,10 +136,13 @@ class FocusResult:
                 "points": [[round(f, 9), round(s, 3), round(g, 3)] for f, s, g in self.points]}
 
 
-def _score_here(inst: Instrument, bin_px: int, tag: str | None) -> tuple[float, float, np.ndarray]:
+def _score_here(inst: Instrument, bin_px: int, tag: str | None, two: bool = False) -> tuple[float, float, np.ndarray]:
     a, _ = inst.acquire(tag, save=bool(tag))
-    b, _ = inst.acquire(None, save=False)
-    s, g = cross_gradient_energy(a, b, roi_frac=0.6, bin_px=bin_px)
+    if two:
+        b, _ = inst.acquire(None, save=False)
+        s, g = cross_gradient_energy(a, b, roi_frac=0.6, bin_px=bin_px)
+        return s, g, a
+    s, g = gradient_energy(a, roi_frac=0.6, bin_px=bin_px)
     return s, g, a
 
 
@@ -171,10 +176,12 @@ def focus_ladder(inst: Instrument, centre: float, half_range: float, n: int, *, 
     scores = np.array([p[1] for p in pts])
     sig = np.array([p[2] for p in pts])
     top = int(np.argmax(scores))
-    best = focus_peak_centroid([(p[0], p[1]) for p in pts])
+    base = float(scores.min())
+    best = focus_peak_centroid([(p[0], p[1] - base) for p in pts])
     if best is None or not (vals[0] <= best <= vals[-1]):
         best = pts[top][0]
-    moved = scores[top] > 3.0 * max(sig[top], 1e-12)
+    lo = float(scores.min())
+    moved = (scores[top] - lo) > max(6.0 * float(sig.max()), 0.03 * abs(scores[top]))
     if not moved:
         best = centre
     inst.set(**{key: float(best)}, **restore)
@@ -213,7 +220,8 @@ def stig_correct(inst: Instrument, *, half: float = 0.04, n: int = 5, bin_px: in
 
 
 def sharpness(inst: Instrument, bin_px: int = 2) -> tuple[float, float]:
-    s, g, _ = _score_here(inst, bin_px, None)
+    """Two-frame (bias-free) sharpness: positive and >> sigma only when real structure is resolved."""
+    s, g, _ = _score_here(inst, bin_px, None, two=True)
     return s, g
 
 

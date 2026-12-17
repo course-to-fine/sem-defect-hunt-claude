@@ -124,51 +124,63 @@ def _central_blob(img: np.ndarray, *, min_circ: float = 0.0) -> detect.Blob | No
 
 def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> dict:
     img, ro = start(inst, log, mag=100, hv=hv, detector=detector, stage=(0.0, 0.0))
-    focus_here(inst, log, half=8e-4, n_coarse=7, rounds=0, label="af0")
+    focus_here(inst, log, half=8e-4, n_coarse=5, rounds=0, label="af0")
+    inst.set(dwell=3e-6)
     img, ro = inst.acquire("overview")
     cands = _overview_candidates(inst, log, img, ro)
     if not cands:
         raise RuntimeError("no particle candidate in overview")
     visited = []
     for i, c in enumerate(cands):
-        ops.move_to(inst, c["x"], c["y"])
         mag_mid = min(max(ops.mag_for_size(2 * c["r_m"], 1 / 6), 300), 20000)
-        inst.set(mag=mag_mid)
+        cx, cy = ops.clamp_stage(c["x"], c["y"])
+        inst.set(stageX=cx, stageY=cy, mag=mag_mid, dwell=1e-6)
         if i == 0:
-            focus_here(inst, log, half=2e-4, n_coarse=5, rounds=1, label="af1")
+            focus_here(inst, log, half=2e-4, n_coarse=5, rounds=0, label="af1")
         img, ro = inst.acquire(f"mid{i}")
-        b = _central_blob(img)
-        if b is None:
-            visited.append({**c, "mid": None})
-            continue
-        x, y = ops.pix_to_stage(b.u, b.v, ro, img.shape)
+        sil = detect.silhouette(img)
         px = float(ro["hfw"]) / img.shape[1]
-        visited.append({**c, "x": x, "y": y, "r_m": b.r * px, "mid": b.as_dict()})
-        log("mid_check", i=i, blob=b.as_dict())
-        if b.circ >= 0.7:
-            break
-    good = [v for v in visited if v.get("mid") and v["mid"]["circ"] >= 0.7]
-    pool = good or [v for v in visited if v.get("mid")]
+        if sil is None or sil["edge"] or sil["d_eq"] < 8:
+            visited.append({**c, "mid": None})
+            log("mid_check", i=i, sil=None)
+            continue
+        x, y = ops.pix_to_stage(sil["u"], sil["v"], ro, img.shape)
+        roundness = sil["d_eq"] / max(sil["feret_max"], 1e-9)
+        visited.append({**c, "x": x, "y": y, "r_m": sil["d_eq"] / 2 * px, "d_m": sil["d_eq"] * px,
+                        "round": roundness, "mid": {k: sil[k] for k in ("u", "v", "d_eq", "feret_max")}})
+        log("mid_check", i=i, x=x, y=y, d_um=sil["d_eq"] * px * 1e6, round=roundness)
+    pool = [v for v in visited if v.get("mid") and v["round"] >= 0.75] or [v for v in visited if v.get("mid")]
     if not pool:
         raise RuntimeError("no candidate confirmed at mid mag")
-    best = max(pool, key=lambda v: (v["mid"]["circ"] >= 0.7, v["mid"]["circ"] if not good else v["r_m"]))
-    alts = [v for v in visited if v is not best and v.get("mid")]
-    ops.move_to(inst, best["x"], best["y"])
+    pool.sort(key=lambda v: v["d_m"], reverse=True)
+    best = pool[0]
+    alts = pool[1:]
+    log("choice", x=best["x"], y=best["y"], d_um=best["d_m"] * 1e6, n_pool=len(pool))
     mag_ans = min(max(ops.mag_for_size(2 * best["r_m"], 1 / 4), 400), 50000)
-    inst.set(mag=mag_ans * 2)
+    bx, by = ops.clamp_stage(best["x"], best["y"])
+    inst.set(stageX=bx, stageY=by, mag=mag_ans * 2)
     focus_here(inst, log, half=5e-5, n_coarse=5, rounds=1, stig=True, label="af2")
     inst.set(mag=mag_ans)
     img, ro = answer_frame(inst, log)
-    c = _central_blob(img)
-    if c is None:
-        raise RuntimeError("particle lost in answer frame")
-    x, y = ops.pix_to_stage(c.u, c.v, ro, img.shape)
     px = float(ro["hfw"]) / img.shape[1]
-    dia = detect.disc_diameter_px(img, c.u, c.v, c.r)
+    sil = detect.silhouette(img)
+    if sil is not None and not sil["edge"] and sil["d_eq"] > 20:
+        u, v = sil["u"], sil["v"]
+        dia = {"diameter_px": sil["d_eq"], "feret_max_px": sil["feret_max"], "feret_mean_px": sil["feret_mean"],
+               "feret_min_px": sil["feret_min"], "method": "silhouette"}
+        blob = {"u": u, "v": v, "r": sil["d_eq"] / 2}
+    else:
+        c = _central_blob(img)
+        if c is None:
+            raise RuntimeError("particle lost in answer frame")
+        u, v = c.u, c.v
+        dia = {**detect.disc_diameter_px(img, c.u, c.v, c.r), "method": "rays"}
+        blob = c.as_dict()
+    x, y = ops.pix_to_stage(u, v, ro, img.shape)
     if inst.out_dir:
-        save_annotated(img, inst.out_dir / "answer_annot.png", marks=[(c.u, c.v, dia["diameter_px"] / 2)])
-    log("particle", u=c.u, v=c.v, r_px=c.r, x=x, y=y, px=px, **dia)
-    return {"x": x, "y": y, "px": px, "blob": c.as_dict(), "dia": dia, "img": img, "ro": ro, "alts": alts}
+        save_annotated(img, inst.out_dir / "answer_annot.png", marks=[(u, v, dia["diameter_px"] / 2)])
+    log("particle", u=u, v=v, x=x, y=y, px=px, **dia)
+    return {"x": x, "y": y, "px": px, "blob": blob, "dia": dia, "img": img, "ro": ro, "alts": alts}
 
 
 @task("particle-find", "locate", 2e-6, "varies", hv=5000.0, detector="etd")
@@ -185,7 +197,8 @@ def particle_find(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
 def particle_size(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     p = particle_core(inst, log, hv=spec.hv, detector=spec.detector)
     d = p["dia"]["diameter_px"] * p["px"]
-    return {"answer": {"value": d}, "alts": [{"value": 2 * p["blob"]["r"] * p["px"]}]}
+    alts = [{"value": p["dia"][k] * p["px"]} for k in ("feret_max_px", "feret_mean_px") if k in p["dia"]]
+    return {"answer": {"value": d}, "alts": alts}
 
 
 def run_task(inst: Instrument, key: str) -> dict:
@@ -205,3 +218,46 @@ def run_task(inst: Instrument, key: str) -> dict:
     out["actions"] = inst.actions_used
     out["time_used"] = round(inst.time_used, 1)
     return out
+
+
+# ------------------------------------------------------------------ survey helpers
+def tile_centres(cx: float, cy: float, half_w: float, half_h: float, mag: float, overlap: float = 0.1) -> list[tuple[float, float]]:
+    """Stage centres of tiles at ``mag`` covering [cx±half_w] × [cy±half_h] (m)."""
+    hfw = 0.127 / mag
+    vfw = hfw * 0.75
+    sx, sy = hfw * (1 - overlap), vfw * (1 - overlap)
+    nx = max(1, int(math.ceil((2 * half_w - hfw) / sx)) + 1) if 2 * half_w > hfw else 1
+    ny = max(1, int(math.ceil((2 * half_h - vfw) / sy)) + 1) if 2 * half_h > vfw else 1
+    xs = [cx] if nx == 1 else list(np.linspace(cx - half_w + hfw / 2, cx + half_w - hfw / 2, nx))
+    ys = [cy] if ny == 1 else list(np.linspace(cy + half_h - vfw / 2, cy - half_h + vfw / 2, ny))
+    out = []
+    for j, y in enumerate(ys):  # serpentine
+        row = xs if j % 2 == 0 else xs[::-1]
+        out += [ops.clamp_stage(x, y) for x in row]
+    return out
+
+
+def survey(inst: Instrument, centres: list[tuple[float, float]], mag: float, *, tag: str = "tile",
+           first_set: dict | None = None) -> list[tuple[np.ndarray, dict]]:
+    tiles = []
+    for i, (x, y) in enumerate(centres):
+        w = {"stageX": x, "stageY": y}
+        if i == 0:
+            w["mag"] = mag
+            if first_set:
+                w.update(first_set)
+        inst.set(**w)
+        img, ro = inst.acquire(f"{tag}{i:02d}")
+        tiles.append((img, ro))
+    return tiles
+
+
+def lens_geometry(inst: Instrument, log: Log, img: np.ndarray, ro: dict) -> tuple[float, float, float]:
+    d = detect.largest_bright_disc(img)
+    if d is None:
+        raise RuntimeError("metalens disc not found")
+    x, y = ops.pix_to_stage(d.u, d.v, ro, img.shape)
+    px = float(ro["hfw"]) / img.shape[1]
+    r = d.r * px
+    log("lens", x=x, y=y, r=r, circ=d.circ)
+    return x, y, r

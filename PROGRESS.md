@@ -6,8 +6,10 @@ Plan: /home/plastic/.claude/plans/pasted-content-id-05e6-we-are-shimmying-dewdro
 
 ## Current stage
 
-Stage 1 (instrument smoke + specimen imaging). Stage 0 gate PASS 12:07. smoke-live PASS 12:08 (runs/smoke/20261217T120753).
-Next: finish `semhunt image soimems|asic`, `semhunt look metalens …` for squares, then Stage 2 rehearse particle-find.
+Stage 1 done 12:47 (report runs/stage1/report.md: mems/asic/metalens PASS, soimems clip-only FAIL, CB fixed). Stage 2 started.
+Running: `look metalens quad` then `rehearse particle-find --seed 11` (q2 script in scratchpad).
+Speed facts: acquire ≈1.8 s median regardless of frame time (2 requests), set ≈0.6 s; focus ladders now 1 frame/point.
+particle-find design: overview mag100 3µs → top-3 particle_candidates → visit all at mid mag (silhouette d_eq, roundness) → largest round → 2× mag focus+stig → answer frame → silhouette centroid.
 
 ## Per-task status
 

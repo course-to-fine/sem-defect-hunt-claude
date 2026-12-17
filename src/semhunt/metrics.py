@@ -136,3 +136,17 @@ def focus_peak_centroid(
         return None
     moment = float(np.sum(0.5 * (fy[1:] * fx[1:] + fy[:-1] * fx[:-1]) * df))
     return moment / area
+
+
+def gradient_energy(frame: np.ndarray, *, roi_frac: float = 0.6, bin_px: int = DEFAULT_BIN_PX) -> tuple[float, float]:
+    """Single-frame sharpness: mean squared gradient of a binned centre ROI, and its standard error.
+
+    Shot noise adds a constant bias at fixed dwell/raster/gain, so within one focus ladder the
+    argmax is unbiased; binning keeps the estimate's scatter small. The returned sigma is the
+    standard error of the mean, for significance tests between ladder points.
+    """
+    a = _bin_mean(_centre_roi(np.asarray(frame, dtype=np.float64), roi_frac), bin_px)
+    gx = a[:, 1:] - a[:, :-1]
+    gy = a[1:, :] - a[:-1, :]
+    g2 = np.concatenate([(gx * gx).ravel(), (gy * gy).ravel()])
+    return float(g2.mean()), float(g2.std() / np.sqrt(g2.size))

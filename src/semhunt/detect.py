@@ -342,3 +342,154 @@ def particle_candidates(img: np.ndarray, *, r_min: float = 3.0, min_circ: float 
             keep.append(b)
     keep.sort(key=lambda b: b.area, reverse=True)
     return keep
+
+
+def largest_bright_disc(img: np.ndarray, sigma: float = 4.0) -> Blob | None:
+    """The metalens disc at low magnification: the largest bright Otsu component."""
+    a = ndimage.gaussian_filter(norm01(img), sigma)
+    m = a > otsu(a)
+    m = ndimage.binary_opening(m, iterations=3)
+    lab, n = ndimage.label(m)
+    if n == 0:
+        return None
+    sizes = ndimage.sum(m, lab, range(1, n + 1))
+    i = int(np.argmax(sizes))
+    sub = lab == i + 1
+    yy, xx = np.nonzero(sub)
+    cy, cx = yy.mean(), xx.mean()
+    rmax = float(np.sqrt(((yy - cy) ** 2 + (xx - cx) ** 2).max())) + 0.5
+    h, w = a.shape
+    edge = bool(yy.min() == 0 or xx.min() == 0 or yy.max() == h - 1 or xx.max() == w - 1)
+    return Blob(float(cx), float(cy), float(np.sqrt(sizes[i] / np.pi)), 0.0, int(sizes[i]),
+                float(min(1.0, sizes[i] / (np.pi * rmax * rmax))), edge)
+
+
+def square_objects(img: np.ndarray, *, sigma: float = 2.0, min_side: float = 12.0, polarity: str = "both") -> list[dict]:
+    """Axis-aligned square-ish regions that differ in mean level from their surroundings.
+
+    Returns dicts with centre (u, v), side (w, h), fill (area / bbox), level (inside − ring), sorted by |level|·area.
+    """
+    a = ndimage.gaussian_filter(norm01(img), sigma)
+    bg = ndimage.median_filter(a[::4, ::4], size=25)
+    bg = ndimage.zoom(bg, (a.shape[0] / bg.shape[0], a.shape[1] / bg.shape[1]), order=1)[: a.shape[0], : a.shape[1]]
+    res = a - bg
+    mad = float(np.median(np.abs(res - np.median(res))) * 1.4826) + 1e-9
+    out = []
+    for pol in (("bright", "dark") if polarity == "both" else (polarity,)):
+        m = res > 4 * mad if pol == "bright" else res < -4 * mad
+        m = ndimage.binary_opening(m, iterations=2)
+        m = ndimage.binary_fill_holes(m)
+        lab, n = ndimage.label(m)
+        h, w = a.shape
+        for i, sl in enumerate(ndimage.find_objects(lab)):
+            sub = lab[sl] == i + 1
+            hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if min(hh, ww) < min_side:
+                continue
+            ar = int(sub.sum())
+            fill = ar / float(hh * ww)
+            if fill < 0.75 or not (0.6 < ww / hh < 1.6):
+                continue
+            edge = sl[0].start == 0 or sl[1].start == 0 or sl[0].stop >= h or sl[1].stop >= w
+            yy, xx = np.nonzero(sub)
+            out.append({"u": float(sl[1].start + xx.mean()), "v": float(sl[0].start + yy.mean()), "w": float(ww),
+                        "h": float(hh), "fill": round(fill, 3), "level": round(float(res[sl][sub].mean()), 4),
+                        "polarity": pol, "edge": bool(edge), "area": ar})
+    out.sort(key=lambda d: abs(d["level"]) * d["area"], reverse=True)
+    return out
+
+
+def edge_positions_1d(prof: np.ndarray, lo: int, hi: int) -> tuple[float, float]:
+    """Sub-pixel positions of the strongest rising and falling edges of a smoothed 1-D profile in [lo, hi)."""
+    g = np.gradient(prof)
+    seg = g[lo:hi]
+    out = []
+    for sgn in (1, -1):
+        i = int(np.argmax(sgn * seg))
+        if 0 < i < len(seg) - 1:
+            y0, y1, y2 = sgn * seg[i - 1], sgn * seg[i], sgn * seg[i + 1]
+            den = y0 - 2 * y1 + y2
+            off = 0.5 * (y0 - y2) / den if abs(den) > 1e-12 else 0.0
+        else:
+            off = 0.0
+        out.append(lo + i + off)
+    return out[0], out[1]
+
+
+def square_edges(img: np.ndarray, u: float, v: float, half: float, *, band: float = 0.6, smooth: float = 1.5) -> dict:
+    """Side lengths of an axis-aligned square by averaging profiles across a central band, then
+    locating both edges (max |gradient|, either polarity) on each side of the centre.
+
+    Averages ``2*band*half`` rows (for width) and columns (for height) to beat noise. Returns
+    left/right/top/bottom edge positions [px], width, height, centre.
+    """
+    a = ndimage.gaussian_filter(np.asarray(img, dtype=np.float64), smooth)
+    h, w = a.shape
+    r0, r1 = int(max(0, v - band * half)), int(min(h, v + band * half))
+    c0, c1 = int(max(0, u - band * half)), int(min(w, u + band * half))
+    row = a[r0:r1, :].mean(axis=0)
+    col = a[:, c0:c1].mean(axis=1)
+    out = {}
+    for name, prof, c in (("x", row, u), ("y", col, v)):
+        g = np.abs(np.gradient(prof))
+        lo = int(max(1, c - 1.7 * half))
+        hi = int(min(len(prof) - 1, c + 1.7 * half))
+        mid = int(c)
+        lseg, rseg = g[lo:mid - int(0.3 * half)], g[mid + int(0.3 * half):hi]
+        if len(lseg) < 3 or len(rseg) < 3:
+            continue
+
+        def subpix(seg: np.ndarray, base: int) -> float:
+            i = int(np.argmax(seg))
+            if 0 < i < len(seg) - 1:
+                y0, y1, y2 = seg[i - 1], seg[i], seg[i + 1]
+                den = y0 - 2 * y1 + y2
+                return base + i + (0.5 * (y0 - y2) / den if abs(den) > 1e-12 else 0.0)
+            return float(base + i)
+
+        e0 = subpix(lseg, lo)
+        e1 = subpix(rseg, mid + int(0.3 * half))
+        out[name + "0"], out[name + "1"] = e0, e1
+        out["w" if name == "x" else "h"] = e1 - e0
+        out["c" + name] = 0.5 * (e0 + e1)
+    return out
+
+
+def silhouette(img: np.ndarray, *, u0: float | None = None, v0: float | None = None, sigma: float = 2.5,
+               close_px: int = 6) -> dict | None:
+    """Filled outline of the object nearest (u0, v0): edge magnitude → threshold → close → fill.
+
+    Robust to shading: a 3-D particle with dark facets still has a continuous edge rim.
+    Returns centroid, equivalent diameter, Feret min/max, area and the bbox.
+    """
+    a = ndimage.gaussian_filter(norm01(img), sigma)
+    g = np.hypot(ndimage.sobel(a, 0), ndimage.sobel(a, 1))
+    t = np.percentile(g, 90)
+    t = max(t, otsu(g))
+    m = g > t
+    m = ndimage.binary_closing(m, structure=np.ones((3, 3)), iterations=close_px)
+    m = ndimage.binary_fill_holes(m)
+    m = ndimage.binary_opening(m, iterations=2)
+    lab, n = ndimage.label(m)
+    if n == 0:
+        return None
+    h, w = a.shape
+    u0 = w / 2 if u0 is None else u0
+    v0 = h / 2 if v0 is None else v0
+    i0 = lab[int(np.clip(v0, 0, h - 1)), int(np.clip(u0, 0, w - 1))]
+    if i0 == 0:
+        coms = ndimage.center_of_mass(m, lab, range(1, n + 1))
+        d = [(c[1] - u0) ** 2 + (c[0] - v0) ** 2 for c in coms]
+        i0 = int(np.argmin(d)) + 1
+    sub = lab == i0
+    yy, xx = np.nonzero(sub)
+    area = int(sub.sum())
+    cu, cv = float(xx.mean()), float(yy.mean())
+    # Feret diameters over 36 directions
+    ang = np.linspace(0, np.pi, 36, endpoint=False)
+    proj = np.outer(np.cos(ang), xx) + np.outer(np.sin(ang), yy)
+    fer = proj.max(axis=1) - proj.min(axis=1) + 1
+    edge = bool(yy.min() == 0 or xx.min() == 0 or yy.max() == h - 1 or xx.max() == w - 1)
+    return {"u": cu, "v": cv, "area": area, "d_eq": float(2 * np.sqrt(area / np.pi)),
+            "feret_max": float(fer.max()), "feret_min": float(fer.min()), "feret_mean": float(fer.mean()),
+            "bbox": [int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())], "edge": edge}

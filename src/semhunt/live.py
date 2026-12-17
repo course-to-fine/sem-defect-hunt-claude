@@ -436,7 +436,7 @@ def cmd_look(args: argparse.Namespace) -> int:
     inst = open_sandbox(c, args.specimen, args.seed, out)
     rows = []
     try:
-        views = [v.split(",") for v in args.views]
+        views = [v.strip().split(",") for v in args.views.split(";") if v.strip()]
         x0, y0, m0 = float(views[0][0]) * 1e-6, float(views[0][1]) * 1e-6, float(views[0][2])
         ops.recover(inst, hv=args.hv, detector=args.detector, mag=m0, dwell=1e-6,
                     extra={"stageX": x0, "stageY": y0, **({"spot": args.spot} if args.spot else {})})
@@ -470,7 +470,7 @@ def add_look(sub) -> None:
     s = sub.add_parser("look")
     s.add_argument("specimen")
     s.add_argument("name")
-    s.add_argument("views", nargs="+")
+    s.add_argument("--views", required=True, help="'x_um,y_um,mag[,fc];...'")
     s.add_argument("--seed", type=int, default=1)
     s.add_argument("--hv", type=float, default=5000.0)
     s.add_argument("--detector", default="etd")
