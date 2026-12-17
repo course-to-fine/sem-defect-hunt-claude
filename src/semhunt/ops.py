@@ -1,0 +1,207 @@
+"""Operator primitives with known action costs. No ``auto*`` action is ever called here."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import Any
+
+import numpy as np
+
+from semhunt.imaging import hist_stats
+from semhunt.instrument import Instrument
+from semhunt.metrics import cross_gradient_energy, focus_peak_centroid
+
+STAGE_LIM = 6.0e-4
+
+
+# ---------------------------------------------------------------- recover (1 action)
+def recover(inst: Instrument, *, hv: float | None = None, detector: str | None = None,
+            mag: float | None = None, dwell: float | None = None, extra: dict | None = None) -> dict:
+    """Untilt, unrotate, zero beam shift and stig, focus=wd, all in ONE batched set."""
+    ctl = inst.get()
+    names = inst.control_names()
+    want: dict[str, Any] = {}
+    for k in ("tilt", "rot", "srot", "bsX", "bsY", "stigX", "stigY"):
+        if k in names and abs(float(ctl.get(k, 0.0) or 0.0)) > 0:
+            want[k] = 0.0
+    if "wd" in ctl and "focus" in names:
+        want["focus"] = float(ctl["wd"])
+    if hv is not None:
+        want["hv"] = hv
+    if detector is not None:
+        want["detector"] = detector
+    if mag is not None:
+        want["mag"] = mag
+    if dwell is not None:
+        want["dwell"] = dwell
+    if "res" in names or "res" in ctl:
+        want["res"] = "1024x768"
+    if extra:
+        want.update(extra)
+    applied = inst.set(**want) if want else {}
+    return applied
+
+
+# ---------------------------------------------------------------- stage
+def move_to(inst: Instrument, x: float, y: float) -> tuple[float, float]:
+    """Move the stage (1 action). Refuses targets outside travel; returns the readback."""
+    if abs(x) > STAGE_LIM or abs(y) > STAGE_LIM:
+        raise ValueError(f"target outside stage travel: {x:.3e}, {y:.3e}")
+    inst.set(stageX=float(x), stageY=float(y))
+    inst.readouts()
+    return inst.stage_xy()
+
+
+def pix_to_stage(u: float, v: float, ro: dict, shape: tuple[int, int]) -> tuple[float, float]:
+    """Stage position that centres image pixel (u, v), from the readback stage and readout hfw.
+
+    Valid at srot = 0 and tilt = 0 (``recover`` guarantees both).
+    """
+    h, w = shape
+    px = float(ro["hfw"]) / float(w)
+    x0, y0 = float(ro["stageX"]), float(ro["stageY"])
+    return x0 - (u - (w - 1) / 2.0) * px, y0 - (v - (h - 1) / 2.0) * px
+
+
+def centre_on(inst: Instrument, u: float, v: float, ro: dict, shape: tuple[int, int]) -> tuple[float, float]:
+    x, y = pix_to_stage(u, v, ro, shape)
+    x = min(max(x, -STAGE_LIM), STAGE_LIM)
+    y = min(max(y, -STAGE_LIM), STAGE_LIM)
+    return move_to(inst, x, y)
+
+
+# ---------------------------------------------------------------- brightness / contrast
+def set_cb(inst: Instrument, img: np.ndarray, *, target_lo: float = 0.08, target_hi: float = 0.92,
+           max_iter: int = 3, tag: str = "cb") -> tuple[np.ndarray, dict]:
+    """Manual ABC: iterate brightness/contrast until p1/p99 sit inside the range, unclipped.
+
+    Uses a measured gain per step: after the first change we know d(span)/d(contrast) and
+    d(mid)/d(brightness) locally, so later steps are secant steps.
+    """
+    ctl = inst.controls or inst.get()
+    b, c = float(ctl.get("brightness", 50.0)), float(ctl.get("contrast", 50.0))
+    s = hist_stats(img)
+    ro: dict = dict(inst.last_readouts)
+    gain_c = None  # d(span)/d(contrast)
+    gain_b = None  # d(mid)/d(brightness)
+    for _ in range(max_iter):
+        span = s["p99"] - s["p1"]
+        mid = 0.5 * (s["p99"] + s["p1"])
+        clipped = s["clip_lo"] > 0.002 or s["clip_hi"] > 0.002
+        want_span = target_hi - target_lo
+        want_mid = 0.5 * (target_hi + target_lo)
+        ok_span = 0.55 * want_span <= span <= 1.0 * want_span
+        ok_mid = abs(mid - want_mid) < 0.12
+        if ok_span and ok_mid and not clipped:
+            break
+        # contrast step
+        if gain_c is None:
+            dc = 8.0 if span < 0.7 * want_span else -8.0
+            if span < 0.05:
+                dc = 20.0
+        else:
+            dc = (0.8 * want_span - span) / gain_c if abs(gain_c) > 1e-4 else 8.0
+        dc = float(np.clip(dc, -25, 25))
+        if gain_b is None:
+            db = (want_mid - mid) * 60.0
+        else:
+            db = (want_mid - mid) / gain_b if abs(gain_b) > 1e-4 else (want_mid - mid) * 60.0
+        db = float(np.clip(db, -25, 25))
+        nb, nc = float(np.clip(b + db, 0, 100)), float(np.clip(c + dc, 0, 100))
+        inst.set(brightness=nb, contrast=nc)
+        img, ro = inst.acquire(tag)
+        s2 = hist_stats(img)
+        if abs(nc - c) > 0.5:
+            gain_c = ((s2["p99"] - s2["p1"]) - span) / (nc - c)
+        if abs(nb - b) > 0.5:
+            gain_b = (0.5 * (s2["p99"] + s2["p1"]) - mid) / (nb - b)
+        b, c, s = nb, nc, s2
+    return img, ro
+
+
+# ---------------------------------------------------------------- focus
+@dataclass
+class FocusResult:
+    best: float
+    points: list[tuple[float, float, float]] = field(default_factory=list)  # (focus, score, sigma)
+    moved: bool = True
+
+    def as_dict(self) -> dict:
+        return {"best": self.best, "moved": self.moved,
+                "points": [[round(f, 9), round(s, 3), round(g, 3)] for f, s, g in self.points]}
+
+
+def _score_here(inst: Instrument, bin_px: int, tag: str | None) -> tuple[float, float, np.ndarray]:
+    a, _ = inst.acquire(tag, save=bool(tag))
+    b, _ = inst.acquire(None, save=False)
+    s, g = cross_gradient_energy(a, b, roi_frac=0.6, bin_px=bin_px)
+    return s, g, a
+
+
+def focus_ladder(inst: Instrument, centre: float, half_range: float, n: int, *, key: str = "focus",
+                 bin_px: int = 4, tag: str = "focus") -> FocusResult:
+    """Evaluate n settings of ``key`` across centre±half_range; park on the peak centroid."""
+    vals = list(np.linspace(centre - half_range, centre + half_range, n))
+    pts: list[tuple[float, float, float]] = []
+    for i, f in enumerate(vals):
+        inst.set(**{key: float(f)})
+        s, g, _ = _score_here(inst, bin_px, f"{tag}{i:02d}" if i in (0, n // 2, n - 1) else None)
+        pts.append((float(f), s, g))
+    scores = np.array([p[1] for p in pts])
+    sig = np.array([p[2] for p in pts])
+    top = int(np.argmax(scores))
+    best = focus_peak_centroid([(p[0], p[1]) for p in pts])
+    if best is None or not (vals[0] <= best <= vals[-1]):
+        best = pts[top][0]
+    moved = scores[top] > 3.0 * max(sig[top], 1e-12)
+    if not moved:
+        best = centre
+    inst.set(**{key: float(best)})
+    return FocusResult(best=float(best), points=pts, moved=bool(moved))
+
+
+def autofocus_manual(inst: Instrument, *, wd: float | None = None, coarse_half: float = 6e-4,
+                     n_coarse: int = 7, n_fine: int = 5, rounds: int = 2, bin_px: int = 4,
+                     tag: str = "af") -> FocusResult:
+    """Coarse ladder around wd, then progressively finer ladders around the peak."""
+    ctl = inst.controls or inst.get()
+    centre = float(wd if wd is not None else ctl.get("wd", ctl.get("focus")))
+    half = coarse_half
+    res = focus_ladder(inst, centre, half, n_coarse, bin_px=bin_px, tag=f"{tag}c")
+    allpts = list(res.points)
+    step = 2 * half / (n_coarse - 1)
+    for r in range(rounds):
+        half = step * 1.0
+        res = focus_ladder(inst, res.best, half, n_fine, bin_px=max(1, bin_px // (r + 1)), tag=f"{tag}f{r}")
+        allpts += res.points
+        step = 2 * half / (n_fine - 1)
+    res.points = allpts
+    return res
+
+
+def stig_correct(inst: Instrument, *, half: float = 0.04, n: int = 5, bin_px: int = 2, tag: str = "stig") -> dict:
+    ctl = inst.controls or inst.get()
+    out = {}
+    for key in ("stigX", "stigY"):
+        r = focus_ladder(inst, float(ctl.get(key, 0.0) or 0.0), half, n, key=key, bin_px=bin_px, tag=f"{tag}{key[-1]}")
+        out[key] = r.as_dict()
+    return out
+
+
+def sharpness(inst: Instrument, bin_px: int = 2) -> tuple[float, float]:
+    s, g, _ = _score_here(inst, bin_px, None)
+    return s, g
+
+
+def mag_for_size(size_m: float, frac_of_hfw: float) -> float:
+    """Magnification at which ``size_m`` fills ``frac_of_hfw`` of the horizontal field width."""
+    return 0.127 * frac_of_hfw / max(size_m, 1e-12)
+
+
+def clamp_stage(x: float, y: float) -> tuple[float, float]:
+    return min(max(x, -STAGE_LIM), STAGE_LIM), min(max(y, -STAGE_LIM), STAGE_LIM)
+
+
+def hypot(a: float, b: float) -> float:
+    return math.hypot(a, b)
