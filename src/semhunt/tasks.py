@@ -73,8 +73,11 @@ def focus_here(inst: Instrument, log: Log, *, half: float, n_coarse: int = 7, ro
     dwell0 = ctl.get("dwell")
     if dwell_focus is not None:
         inst.set(dwell=dwell_focus)
+    mag = float(ctl.get("mag", 0) or 0)
+    if mag >= 2000:  # a just-commanded stage move may not have settled: the first frame can show the old spot
+        inst.acquire(None, save=False)
     r = ops.autofocus_manual(inst, coarse_half=half, n_coarse=n_coarse, rounds=rounds, tag=label,
-                             wd=float(ctl.get("focus", ctl.get("wd"))))
+                             wd=float(ctl.get("focus", ctl.get("wd"))), fast=mag < 3000)
     log("focus", label=label, best=r.best, moved=r.moved, n=len(r.points))
     if stig:
         s = ops.stig_correct(inst, half=0.03, n=5)
@@ -500,4 +503,112 @@ def pad_crack(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
         x, y = best["x"], best["y"]
         log("crack_lost_at_answer", x=x, y=y)
     alts = [{"x": best["x"], "y": best["y"]}] + [{"x": c["x"], "y": c["y"]} for c in cands[1:2]]
+    return {"answer": {"x": x, "y": y}, "alts": alts}
+
+
+# ------------------------------------------------------------------ particle in a comb gap
+def _comb_boxes(img: np.ndarray, ro: dict) -> list[tuple[float, float, float, float]]:
+    """Comb-finger regions at low mag: strong horizontal-stripe texture (|d/dy| ≫ |d/dx|). Stage boxes (x0,x1,y0,y1)."""
+    from scipy import ndimage
+    from semhunt.imaging import norm01
+    s = ndimage.gaussian_filter(norm01(img), 1.0)
+    gy = np.abs(ndimage.sobel(s, 0))
+    gx = np.abs(ndimage.sobel(s, 1))
+    t = ndimage.uniform_filter(gy, 25) - ndimage.uniform_filter(gx, 25)
+    m = ndimage.binary_opening(t > np.percentile(t, 97), iterations=2)
+    lab, n = ndimage.label(m)
+    comps = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        ar = int((lab[sl] == i).sum())
+        hh = sl[0].stop - sl[0].start
+        if ar > 2000 and hh > 0.6 * (sl[1].stop - sl[1].start):
+            comps.append((ar, sl))
+    comps.sort(key=lambda c: -c[0])
+    boxes = []
+    for ar, sl in comps[:2]:
+        xa, ya = ops.pix_to_stage(sl[1].start, sl[0].start, ro, img.shape)
+        xb, yb = ops.pix_to_stage(sl[1].stop, sl[0].stop, ro, img.shape)
+        boxes.append((min(xa, xb), max(xa, xb), min(ya, yb), max(ya, yb)))
+    return boxes
+
+
+def _tiles(box: tuple[float, float, float, float], hfw: float, margin: float = 4e-6) -> list[tuple[float, float]]:
+    x0, x1, y0, y1 = box
+    vfw = hfw * 0.75
+    w, h = x1 - x0 + 2 * margin, y1 - y0 + 2 * margin
+    nx, ny = max(1, math.ceil(w / (0.95 * hfw))), max(1, math.ceil(h / (0.95 * vfw)))
+    xs = [x0 - margin + (i + 0.5) * w / nx for i in range(nx)]
+    ys = [y1 + margin - (j + 0.5) * h / ny for j in range(ny)]
+    return [(x, y) for y in ys for x in xs]
+
+
+@task("gap-particle", "locate", 2e-6, "soimems", hv=5000.0, detector="etd")
+def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
+    img, ro = start(inst, log, mag=100, hv=spec.hv, detector=spec.detector, stage=(0.0, 0.0))
+    focus_here(inst, log, half=8e-4, n_coarse=5, rounds=0, label="af0")
+    inst.set(dwell=3e-6)
+    img, ro = inst.acquire("overview")
+    boxes = _comb_boxes(img, ro)
+    log("combs", boxes=boxes)
+    if not boxes:
+        raise RuntimeError("no comb regions found")
+    mag_s = 1200.0
+    tiles = [t for b in boxes for t in _tiles(b, 0.127 / mag_s)]
+    log("tiles", n=len(tiles))
+    cands: list[dict] = []
+    for i, (tx, ty) in enumerate(tiles):
+        if not inst.can_spend(16, 80):
+            break
+        tx, ty = ops.clamp_stage(tx, ty)
+        inst.set(stageX=tx, stageY=ty, mag=mag_s, dwell=3e-6)
+        if i == 0:
+            focus_here(inst, log, half=1.5e-4, n_coarse=5, rounds=0, label="af1")
+        img, ro = inst.acquire(f"comb{i}")
+        px = float(ro["hfw"]) / img.shape[1]
+        for g in detect.gap_particles(img, min_area=max(6, int(0.15e-12 / px**2)), max_area=int(4e-12 / px**2)):
+            x, y = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
+            cands.append({**g, "x": x, "y": y, "tile": i, "score": g["zmax"] * math.sqrt(g["area"]),
+                          "d_m": 2 * math.sqrt(g["area"] / math.pi) * px})
+        log("tile_hits", i=i, top=[{k: c[k] for k in ("x", "y", "zmax", "area", "score")} for c in cands if c["tile"] == i][:3])
+    dedup: list[dict] = []
+    for c in sorted(cands, key=lambda c: -c["score"]):
+        if all(math.hypot(c["x"] - d["x"], c["y"] - d["y"]) > 2e-6 for d in dedup):
+            dedup.append(c)
+    if not dedup:
+        raise RuntimeError("no gap particle found")
+    best = dedup[0]
+    log("choice", **{k: best[k] for k in ("x", "y", "zmax", "area", "score", "d_m")}, n=len(dedup))
+    d = min(max(best["d_m"], 0.4e-6), 1.5e-6)
+    mag_ans = min(max(ops.mag_for_size(d, 1 / 20), 4000), 12000)
+    bx, by = ops.clamp_stage(best["x"], best["y"])
+    inst.set(stageX=bx, stageY=by, mag=mag_ans / 2, dwell=1e-6)
+    focus_here(inst, log, half=max(6e-5, 830 * 0.127 / (mag_ans / 2) / 1024), n_coarse=9, rounds=1, label="af2")
+    img, ro = inst.acquire("mid")
+    px = float(ro["hfw"]) / img.shape[1]
+    g2 = detect.gap_particles(img, sigma=2.0, run_px=max(41, int(6 * d / px)), min_area=int(0.1 * (d / px) ** 2),
+                              max_area=int(4 * (d / px) ** 2))
+    h, w = img.shape
+    g2 = [g for g in g2 if math.hypot(g["u"] - w / 2, g["v"] - h / 2) < 0.35 * w]
+    if g2:
+        g = max(g2, key=lambda g: g["zmax"] * math.sqrt(g["area"]))
+        bx, by = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
+        log("recentre_mid", u=g["u"], v=g["v"], x=bx, y=by)
+    inst.set(stageX=bx, stageY=by, mag=mag_ans)
+    focus_here(inst, log, half=830 * 0.127 / mag_ans / 1024, n_coarse=7, rounds=1, stig=True, label="af3")
+    img, ro = answer_frame(inst, log)
+    px = float(ro["hfw"]) / img.shape[1]
+    g3 = detect.gap_particles(img, sigma=3.0, run_px=max(61, int(6 * d / px)), min_area=int(0.1 * (d / px) ** 2),
+                              max_area=int(4 * (d / px) ** 2))
+    g3 = [g for g in g3 if math.hypot(g["u"] - w / 2, g["v"] - h / 2) < 0.4 * w]
+    x, y = bx, by
+    if g3:
+        g = max(g3, key=lambda g: g["zmax"] * math.sqrt(g["area"]))
+        x, y = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
+        log("particle", u=g["u"], v=g["v"], x=x, y=y, area=g["area"])
+        if inst.out_dir:
+            save_annotated(img, inst.out_dir / "answer_annot.png", marks=[(g["u"], g["v"], math.sqrt(g["area"] / math.pi))])
+        if math.hypot(x - bx, y - by) > 0.15e-6:
+            inst.set(stageX=x, stageY=y)
+            answer_frame(inst, log, tag="final")
+    alts = [{"x": c["x"], "y": c["y"]} for c in dedup[1:3]]
     return {"answer": {"x": x, "y": y}, "alts": alts}

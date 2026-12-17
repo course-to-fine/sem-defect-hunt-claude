@@ -20,10 +20,10 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 | particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | 13:09 no overview candidate (small particle); 13:13 none confirmed at mid mag; 13:18 failed: 2× "not at the target" (−324,+189), (−477,−31) µm then "target not sharp" at (+519,−383) µm; 13:23 "target not sharp" at (+451,−379) µm (open) | – | Position near (+0.45..0.52, −0.38) mm looks right; the answer frame is not sharp enough → fix focus at the answer mag, not search |
 | particle-size | varies | (shares particle core) | **correct** 13:52 fresh sample, 1st submit, 52 actions / 48 s; earlier 10.56/8.51/11.09 µm out of tol | – | diameter = 50 % fall-off of rim profile (radial_edge) |
 | patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | – | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
-| pad-crack | soimems | – | – | – | |
-| track-crack | asic | – | – | – | |
-| track-short | asic | – | – | – | |
-| gap-particle | soimems | – | – | – | |
+| pad-crack | soimems | n/a (explore on practice) | **correct** 14:03 fresh sample, 1st submit, 52 actions / 46 s | – | crack = thin dark line inside a left-column pad; 500x pad survey |
+| track-crack | asic | n/a | PARKED 14:16: 2 wrong ("not at the target") at a wire gap in the vertical-fine band (≈-461.9,+51.2 µm, that sample) → that feature is NOT the M4 break (likely the M3 short). 1500x row-residual scan of horizontal band C (x -396…-444) found nothing | – | runs/explore/track-crack-*, runs/probe/tc* |
+| track-short | asic | n/a | PARKED 14:22: 1500x column-residual scan of vertical-fine band found nothing; band layout differs between samples (B thick bars vs fine lines) | – | runs/explore/track-short-* |
+| gap-particle | soimems | n/a (explore) | PARKED 14:41: run1 reached target but "target not sharp" ×3 (high-mag focus/contamination); run2 sharp (ratio 3.9) but top hit was a false blob → "not at the target" ×3 | – | comb boxes by stripe texture, 1200x tiles, gap_particles z·√area; settle frame + MID_SCAN ladders at ≥3000x now in focus_here |
 | cone-angle | metalens | – | – | – | coat locked |
 
 ## Facts learned live
@@ -48,6 +48,9 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 - "target not sharp" = probe too big: challenge start leaves spot 5–6. Survey at spot 6, answer frame at spot 3 (+CB). Same frame/focus, spot 3 → correct.
 - Column alignment knobs (gt/gs/ap/sc) are 0 at challenge start.
+
+- asic window (15 kV BSE) at 100x stage(0,0): u 753–946, v 182–505 → x −300…−540 µm, y −150…+250 µm. 400x bands L→R: A horiz-fine (x≈−300…−348), B thick vertical bars, C horizontal (x −396…−444), D vertical-fine (x −444…−487), then blank.
+- Focus at 15000x: ladders with half ≤ 6e-5 landed 9.19–9.23 mm and looked soft; explore focus 9.363 mm gave a crisp 15000x frame. Repeated high-mag scans contaminate a spot (contrast loss).
 
 ## Runs
 

@@ -640,3 +640,43 @@ def pad_masks(img: np.ndarray, *, min_side: float, max_side: float, erode: int =
         out.append({"u": float(sl[1].start + ww / 2), "v": float(sl[0].start + hh / 2), "w": float(ww), "h": float(hh),
                     "side": side, "fill": round(float(fill), 3), "edge": bool(edge), "mask": mm})
     return out
+
+
+def gap_particles(img: np.ndarray, *, sigma: float = 1.5, run_px: int = 41, k: float = 6.0,
+                  min_area: int = 6, max_area: int = 400) -> list[dict]:
+    """Small bright blobs inside dark gaps of a line/finger pattern: residual against a median along the
+    pattern direction (both axes tried), restricted to the dark (gap) phase. Sorted by peak z."""
+    a = ndimage.gaussian_filter(img.astype(float), sigma)
+    dark = a < otsu(a)
+    dark = ndimage.binary_opening(dark, iterations=1)
+    out = []
+    for size in ((1, run_px), (run_px, 1)):
+        bg = ndimage.median_filter(a, size=size)
+        r = a - bg
+        ref = r[dark]
+        if ref.size < 100:
+            continue
+        sd = 1.4826 * np.median(np.abs(ref - np.median(ref))) + 1e-9
+        z = r / sd
+        gapz = ndimage.binary_dilation(dark, iterations=2)
+        m = (z > k) & gapz
+        lab, n = ndimage.label(m)
+        h, w = img.shape
+        for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+            ys, xs = np.nonzero(lab[sl] == i)
+            if not (min_area <= len(xs) <= max_area):
+                continue
+            ys = ys + sl[0].start
+            xs = xs + sl[1].start
+            u, v = float(xs.mean()), float(ys.mean())
+            if u < 10 or v < 10 or u > w - 10 or v > h - 10:
+                continue
+            ext = max(xs.max() - xs.min(), ys.max() - ys.min()) + 1
+            if ext > 3 * math.sqrt(len(xs)) + 2:   # elongated: an edge, not a particle
+                continue
+            out.append({"u": u, "v": v, "area": int(len(xs)), "zmax": float(z[ys, xs].max()), "dir": size})
+    dedup = []
+    for o in sorted(out, key=lambda d: -d["zmax"]):
+        if all(math.hypot(o["u"] - d["u"], o["v"] - d["v"]) > 8 for d in dedup):
+            dedup.append(o)
+    return dedup
