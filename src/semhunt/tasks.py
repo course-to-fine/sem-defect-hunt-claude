@@ -86,8 +86,16 @@ def focus_here(inst: Instrument, log: Log, *, half: float, n_coarse: int = 7, ro
 
 
 def answer_frame(inst: Instrument, log: Log, *, dwell: float = 2e-6, tag: str = "answer") -> tuple[np.ndarray, dict]:
-    if abs(float(inst.controls.get("dwell", 0)) - dwell) > 1e-9:
-        inst.set(dwell=dwell)
+    want: dict = {}
+    if abs(float(inst.controls.get("dwell", 0) or 0) - dwell) > 1e-9:
+        want["dwell"] = dwell
+    if "spot" in inst.control_names() and float(inst.controls.get("spot", 0) or 0) != ops.ANSWER_SPOT:
+        want["spot"] = ops.ANSWER_SPOT
+    if want:
+        inst.set(**want)
+    if "spot" in want:  # less current: re-level brightness/contrast before the graded frame
+        img, ro = inst.acquire(None, save=False)
+        ops.set_cb(inst, img, tag="cbA")
     img, ro = inst.acquire(tag)
     s, g = ops.sharpness(inst)
     log("answer_frame", sharp=s, sigma=g, sharp_ratio=s / max(g, 1e-12), hist=summary(img))

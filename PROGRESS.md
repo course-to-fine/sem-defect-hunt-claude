@@ -46,6 +46,9 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 - Verdict reasons seen: "not at the target" (wrong position), "target not sharp" (right place, focus/stig fails the sharpness check), "value out of tolerance".
 - patch-etched practice sample: lens position/size varies per sample; etched square is DARK inside the lens (≈21–31 µm), zone rings also dark-banded at 1400× → answer uses edge fit seeded by the expected size.
 
+- "target not sharp" = probe too big: challenge start leaves spot 5–6. Survey at spot 6, answer frame at spot 3 (+CB). Same frame/focus, spot 3 → correct.
+- Column alignment knobs (gt/gs/ap/sc) are 0 at challenge start.
+
 ## Runs
 
 Traces: `runs/<kind>/<stamp>/trace.jsonl` (gitignored).
