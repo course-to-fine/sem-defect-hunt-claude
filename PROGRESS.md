@@ -15,7 +15,7 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 | Task | Specimen | Sandbox gate | Practice verdict (reason) | Scored result | Notes |
 | --- | --- | --- | --- | --- | --- |
-| patch-etched | metalens | – | – | – | |
+| patch-etched | metalens | n/a (sandbox has no target; explore on practice sample) | **correct** 13:04 (1st submit; run total 142 s / 48 actions incl. an aborted pass) | – | runs/practice/patch-etched/20261217T130107 |
 | particle-find | varies | – | – | – | |
 | particle-size | varies | – | – | – | |
 | patch-unetched | metalens | – | – | – | prior 59.9 µm out of tolerance |
@@ -35,6 +35,14 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 - Beam dose leaves a dark footprint where we focused at high mag.
 - mems seed1 overview (mag 100, 5 kV ETD): ~10 round particles r≈7–11 px (9–14 µm), a fibre, gears, comb drive, bond pads.
 - metalens seed1 overview (mag 100, 3 kV ETD): lens disc ≈ 370 px (≈460 µm) centred ≈ (+17, +10) µm; ~60 µm bright square beside it at ≈ (−283, −107) µm. Hypothesis: that square is the cone-angle "test area" and the prior 59.9 µm unetched answer measured it, not the unetched film.
+
+- metalens seed1 look (runs/look/metalens-quad): lens interior at 400× has only zone rings + specks, NO etched/unetched square → sandbox lacks the planted patch defects; use practice `explore` to see them (documented deviation: sandbox gate for patch tasks covers navigation/timing only).
+- Side square at (−283,−107) µm is a ≈60 µm PILLAR field (texture at 1500×) → the "test area"; prior 59.9 µm unetched answer very likely measured this wrong square.
+- 20000× on metalens at 3 kV ETD: heavy charging streaks + dose band, pillars unresolved → cone-angle needs ≈1 kV / short dwell / maybe BSE. Parked (rank 9).
+
+- Challenge `state` has `run` {time_used, wall_used, sim_used, actions_used, attempts_used}; time_used excludes most engine wait (27 s charged for ~240 s real in explore).
+- Do NOT close sandboxes from challenge runners (killed a rehearsal once). 1 sandbox + 1 challenge run concurrently is fine.
+- patch-etched practice sample: lens position/size varies per sample; etched square is DARK inside the lens (≈21–31 µm), zone rings also dark-banded at 1400× → answer uses edge fit seeded by the expected size.
 
 ## Runs
 

@@ -33,15 +33,18 @@ class Feature:
 
 def default_scene(rng: np.random.Generator) -> list[Feature]:
     f: list[Feature] = []
-    # the large loose particle (target of particle-find / particle-size)
-    px, py = rng.uniform(-3e-4, 3e-4), rng.uniform(-3e-4, 3e-4)
+    fx, fy = rng.uniform(-2e-4, 2e-4), rng.uniform(-2e-4, 2e-4)
+    # the large loose particle (target of particle-find / particle-size), outside the pillar field
+    while True:
+        px, py = rng.uniform(-3e-4, 3e-4), rng.uniform(-3e-4, 3e-4)
+        if abs(px - fx) > 1.3e-4 or abs(py - fy) > 1.3e-4:
+            break
     f.append(Feature("disc", px, py, rng.uniform(4e-6, 8e-6), 0.95, {"role": "particle"}))
     # dust: many small specks
     for _ in range(60):
         f.append(Feature("disc", rng.uniform(-5.5e-4, 5.5e-4), rng.uniform(-5.5e-4, 5.5e-4),
                          rng.uniform(0.3e-6, 1.2e-6), 0.8, {"role": "dust"}))
     # a pillar field with an etched (missing) square and an unetched square
-    fx, fy = rng.uniform(-2e-4, 2e-4), rng.uniform(-2e-4, 2e-4)
     f.append(Feature("pillars", fx, fy, 2.0e-4, 0.7, {"pitch": 1.2e-6, "r": 0.35e-6}))
     f.append(Feature("hole_square", fx + 4e-5, fy - 3e-5, 2.0e-5, 0.15, {"role": "etched"}))
     f.append(Feature("square", fx - 5e-5, fy + 4e-5, 3.0e-5, 0.55, {"role": "unetched"}))

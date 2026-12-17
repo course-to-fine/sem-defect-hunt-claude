@@ -244,6 +244,7 @@ def add_commands(sub) -> None:
     s.set_defaults(func=cmd_image)
     add_run_commands(sub)
     add_look(sub)
+    add_explore(sub)
 
 
 # ------------------------------------------------------------------ rehearse (sandbox, challenge-like start)
@@ -281,7 +282,10 @@ def _run_one_pose(c, key: str, specimen: str, seed: int, pose: int, out: Path) -
         inst.local_actions = 0
         res = run_task(inst, key)
     finally:
-        inst.s.close()
+        try:
+            inst.s.close()
+        except Exception as exc:  # noqa: BLE001
+            print(f"close: {getattr(exc, 'code', type(exc).__name__)}")
     res["pose"] = pose
     jdump(out / "result.json", res)
     return res
@@ -339,8 +343,7 @@ def run_challenge(task_key: str, *, scored: bool, restart: bool, alts: int) -> i
     from semhunt.tasks import TASKS, run_task
 
     cid = ("hunt-" if scored else "try-hunt-") + task_key
-    c = client()
-    close_orphan_sandboxes(c)
+    c = client()  # one sandbox + one challenge fit in the 2-session limit: never close a running sandbox here
     out = RUNS / ("scored" if scored else "practice") / task_key / stamp()
     out.mkdir(parents=True, exist_ok=True)
     if restart and not scored:
@@ -478,3 +481,59 @@ def add_look(sub) -> None:
     s.add_argument("--spot", type=float, default=None)
     s.add_argument("--focus-half", type=float, default=6e-4)
     s.set_defaults(func=cmd_look)
+
+
+def cmd_explore(args: argparse.Namespace) -> int:
+    """Practice run used as a microscope: recover, then grab views. Never submits; leaves the run open."""
+    cid = "try-hunt-" + args.task
+    c = client()
+    out = RUNS / "explore" / f"{args.task}-{stamp()}"
+    out.mkdir(parents=True, exist_ok=True)
+    if args.restart:
+        try:
+            c.request("POST", f"/v1/challenges/{cid}/restart")
+        except Exception as exc:  # noqa: BLE001
+            print(f"restart refused ({getattr(exc, 'code', type(exc).__name__)}); starting instead")
+    sess = c.start(cid)
+    inst = Instrument(sess, mode="practice", trace=Trace(out / "trace.jsonl"), envelope=PRACTICE, out_dir=out, state_every=5)
+    jdump(out / "challenge.json", sess.challenge)
+    inst.refresh_state()
+    print("server run:", inst.server, flush=True)
+    rows = []
+    views = [v.strip().split(",") for v in args.views.split(";") if v.strip()]
+    x0, y0, m0 = float(views[0][0]) * 1e-6, float(views[0][1]) * 1e-6, float(views[0][2])
+    ops.recover(inst, hv=args.hv, detector=args.detector, mag=m0, dwell=1e-6, extra={"stageX": x0, "stageY": y0})
+    img, ro = inst.acquire("start")
+    img, ro = ops.set_cb(inst, img, tag="cb")
+    ops.autofocus_manual(inst, coarse_half=args.focus_half, rounds=1, tag="af")
+    for i, v in enumerate(views):
+        x, y, m = float(v[0]) * 1e-6, float(v[1]) * 1e-6, float(v[2])
+        inst.set(stageX=x, stageY=y, mag=m, dwell=1e-6)
+        if len(v) > 3 and "f" in v[3]:
+            ops.autofocus_manual(inst, coarse_half=args.focus_half / 4, n_coarse=5, rounds=1, tag=f"af{i}")
+        if len(v) > 3 and "c" in v[3]:
+            img, ro = inst.acquire(None)
+            ops.set_cb(inst, img, tag=f"cb{i}")
+        inst.set(dwell=args.dwell)
+        img, ro = inst.acquire(None)
+        name = f"v{i:02d}_{v[0]}_{v[1]}_m{int(m)}"
+        save_png(img, out / f"{name}.png", raw16=True)
+        rows.append({"name": name, "ro": {k: ro.get(k) for k in ("hfw", "pixel", "stageX", "stageY", "mag")}})
+        print(name, flush=True)
+    inst.refresh_state()
+    jdump(out / "views.json", {"views": rows, "server": inst.server})
+    print("server run:", inst.server)
+    print(out)
+    return 0
+
+
+def add_explore(sub) -> None:
+    s = sub.add_parser("explore")
+    s.add_argument("task")
+    s.add_argument("--views", required=True)
+    s.add_argument("--restart", action="store_true")
+    s.add_argument("--hv", type=float, default=3000.0)
+    s.add_argument("--detector", default="etd")
+    s.add_argument("--dwell", type=float, default=3e-6)
+    s.add_argument("--focus-half", type=float, default=6e-4)
+    s.set_defaults(func=cmd_explore)

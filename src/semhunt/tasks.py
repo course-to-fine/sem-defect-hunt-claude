@@ -261,3 +261,96 @@ def lens_geometry(inst: Instrument, log: Log, img: np.ndarray, ro: dict) -> tupl
     r = d.r * px
     log("lens", x=x, y=y, r=r, circ=d.circ)
     return x, y, r
+
+
+# ------------------------------------------------------------------ metalens patches
+def _squares_in_lens(img: np.ndarray, ro: dict, lens: tuple[float, float, float], polarity: str,
+                     min_side_m: float = 5e-6) -> list[dict]:
+    px = float(ro["hfw"]) / img.shape[1]
+    lx, ly, lr = lens
+    out = []
+    found = []
+    for sg in (2.0, 4.0):
+        for sq in detect.square_objects(img, polarity=polarity, sigma=sg, min_side=max(6.0, min_side_m / px)):
+            if any(math.hypot(sq["u"] - f["u"], sq["v"] - f["v"]) < 0.5 * max(sq["w"], f["w"]) for f in found):
+                continue
+            found.append(sq)
+    for sq in found:
+        if sq["edge"]:
+            continue
+        x, y = ops.pix_to_stage(sq["u"], sq["v"], ro, img.shape)
+        if math.hypot(x - lx, y - ly) > lr - 0.5 * max(sq["w"], sq["h"]) * px:
+            continue  # must lie inside the lens
+        out.append({**sq, "x": x, "y": y, "side_m": 0.5 * (sq["w"] + sq["h"]) * px})
+    return out
+
+
+def patch_core(inst: Instrument, log: Log, *, polarity: str, hv: float = 3000.0, detector: str = "etd") -> dict:
+    img, ro = start(inst, log, mag=100, hv=hv, detector=detector, stage=(0.0, 0.0))
+    focus_here(inst, log, half=8e-4, n_coarse=5, rounds=0, label="af0")
+    inst.set(dwell=3e-6)
+    img, ro = inst.acquire("overview")
+    lens = lens_geometry(inst, log, img, ro)
+    cands = _squares_in_lens(img, ro, lens, polarity)
+    log("overview_squares", n=len(cands), top=cands[:3])
+    if not cands:
+        # tile the lens at 400x and look again
+        lx, ly, lr = lens
+        tiles = survey(inst, tile_centres(lx, ly, lr, lr, 400), 400, tag="lens", first_set={"dwell": 3e-6})
+        for timg, tro in tiles:
+            cands += _squares_in_lens(timg, tro, lens, polarity)
+        log("tile_squares", n=len(cands), top=cands[:3])
+    if not cands:
+        raise RuntimeError(f"no {polarity} square inside the lens")
+    cands.sort(key=lambda d: abs(d["level"]) * d["area"], reverse=True)
+    best = cands[0]
+    side = best["side_m"]
+    mag = min(max(ops.mag_for_size(side, 0.4), 300), 20000)
+    bx, by = ops.clamp_stage(best["x"], best["y"])
+    inst.set(stageX=bx, stageY=by, mag=mag, dwell=1e-6)
+    focus_here(inst, log, half=1.5e-4, n_coarse=5, rounds=1, label="af1")
+    img, ro = inst.acquire(None, save=False)
+    img, ro = ops.set_cb(inst, img, tag="cb1")
+    img, ro = answer_frame(inst, log, dwell=3e-6)
+    px = float(ro["hfw"]) / img.shape[1]
+    exp_half = 0.5 * side / px
+    e = detect.square_edges(img, img.shape[1] / 2, img.shape[0] / 2, exp_half, band=0.6, smooth=3.0)
+    ok = ("w" in e and "h" in e and 0.6 * 2 * exp_half < e["w"] < 1.6 * 2 * exp_half
+          and abs(e["w"] - e["h"]) < 0.12 * max(e["w"], e["h"]))
+    s0 = {"u": e.get("cx"), "v": e.get("cy"), "area": float(e.get("w", 0) * e.get("h", 0)), "method": "edges"}
+    if not ok:
+        seg = detect.segment_central(img, sigma=6.0, polarity="dark" if polarity == "dark" else "bright")
+        if seg is None or seg.edge:
+            raise RuntimeError(f"square lost in answer frame (edges {e})")
+        s0 = {**seg.as_dict(), "method": "otsu"}
+        e = detect.square_edges(img, seg.u, seg.v, 0.5 * math.sqrt(seg.area), smooth=3.0)
+    u = e.get("cx", s0["u"])
+    v = e.get("cy", s0["v"])
+    x, y = ops.pix_to_stage(u, v, ro, img.shape)
+    if inst.out_dir:
+        boxes = [(e["x0"], e["y0"], e["x1"], e["y1"])] if all(k in e for k in ("x0", "y0", "x1", "y1")) else []
+        save_annotated(img, inst.out_dir / "answer_annot.png", marks=[(u, v, 4)], boxes=boxes)
+    log("square", u=u, v=v, x=x, y=y, px=px, edges=e, blob=s0)
+    return {"x": x, "y": y, "px": px, "edges": e, "blob": s0, "alts": cands[1:3]}
+
+
+@task("patch-etched", "locate", 3e-6, "metalens", hv=3000.0, detector="etd")
+def patch_etched(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
+    p = patch_core(inst, log, polarity="dark", hv=spec.hv, detector=spec.detector)
+    bx, by = ops.clamp_stage(p["x"], p["y"])
+    inst.set(stageX=bx, stageY=by)
+    answer_frame(inst, log, tag="final")
+    return {"answer": {"x": p["x"], "y": p["y"]}, "alts": [{"x": a["x"], "y": a["y"]} for a in p["alts"]]}
+
+
+@task("patch-unetched", "measure", 0.03, "metalens", hv=3000.0, detector="etd")
+def patch_unetched(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
+    p = patch_core(inst, log, polarity="dark", hv=spec.hv, detector=spec.detector)
+    e, px = p["edges"], p["px"]
+    if "w" not in e or "h" not in e:
+        raise RuntimeError(f"edge fit incomplete: {e}")
+    side = 0.5 * (e["w"] + e["h"]) * px
+    area_side = math.sqrt(p["blob"]["area"]) * px
+    alts = [{"value": area_side}, {"value": max(e["w"], e["h"]) * px}]
+    log("side", w_um=e["w"] * px * 1e6, h_um=e["h"] * px * 1e6, side_um=side * 1e6, area_side_um=area_side * 1e6)
+    return {"answer": {"value": side}, "alts": alts}
