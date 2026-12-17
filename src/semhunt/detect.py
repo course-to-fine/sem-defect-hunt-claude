@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, asdict
 from typing import Any
 
@@ -573,3 +574,69 @@ def radial_edge(img: np.ndarray, u: float, v: float, r0: float, n_ang: int = 72,
     d_pk, d_half = 2 * float(np.median(pk)), 2 * float(np.median(half))
     return {"n": len(half), "d_peak_px": d_pk, "d_half_px": d_half, "d_mid_px": 0.5 * (d_pk + d_half),
             "half_spread_px": float(np.std(half))}
+
+
+def thin_dark_lines(img: np.ndarray, mask: np.ndarray | None = None, *, sigma: float = 1.2, width_px: int = 9,
+                    k_sigma: float = 4.0, min_len: float = 12.0, min_aspect: float = 3.0) -> list[dict]:
+    """Thin dark elongated features (cracks, breaks): black top-hat of the smoothed frame, thresholded at
+    k robust sigmas, components with length ≥ min_len px and aspect ≥ min_aspect. Sorted by strength."""
+    a = ndimage.gaussian_filter(img.astype(float), sigma)
+    th = ndimage.grey_closing(a, size=(width_px, width_px)) - a
+    ref = th[mask] if mask is not None and mask.any() else th.ravel()
+    med = np.median(ref)
+    sd = 1.4826 * np.median(np.abs(ref - med)) + 1e-9
+    m = th > med + k_sigma * sd
+    if mask is not None:
+        m &= mask
+    m = ndimage.binary_opening(m, structure=np.ones((2, 2)))
+    lab, n = ndimage.label(m)
+    out = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None:
+            continue
+        ys, xs = np.nonzero(lab[sl] == i)
+        if len(xs) < 6:
+            continue
+        ys = ys + sl[0].start
+        xs = xs + sl[1].start
+        cov = np.cov(np.vstack([xs, ys])) if len(xs) > 2 else np.eye(2)
+        ev, evec = np.linalg.eigh(cov)
+        length = 4 * math.sqrt(max(ev[1], 0))
+        width = 4 * math.sqrt(max(ev[0], 0)) + 1
+        if length < min_len or length / width < min_aspect:
+            continue
+        strength = float(th[ys, xs].mean() / sd)
+        ang = math.atan2(evec[1, 1], evec[0, 1])
+        out.append({"u": float(xs.mean()), "v": float(ys.mean()), "length": length, "width": width,
+                    "angle": ang, "strength": strength, "n": int(len(xs)),
+                    "score": strength * length})
+    out.sort(key=lambda d: d["score"], reverse=True)
+    return out
+
+
+def pad_masks(img: np.ndarray, *, min_side: float, max_side: float, erode: int = 4) -> list[dict]:
+    """Bright square pads (side in px within [min_side, max_side]) with an eroded interior mask each (Otsu)."""
+    a = ndimage.gaussian_filter(norm01(img), 3.0)
+    m = a > otsu(a)
+    m = ndimage.binary_fill_holes(m)
+    m = ndimage.binary_opening(m, iterations=max(3, int(min_side / 6)))  # cuts traces off their pads
+    lab, n = ndimage.label(m)
+    h, w = img.shape
+    out = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        sub = lab[sl] == i
+        hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        edge = sl[0].start == 0 or sl[1].start == 0 or sl[0].stop >= h or sl[1].stop >= w
+        side = 0.5 * (hh + ww)
+        if not edge and (side < min_side or side > max_side or not (0.7 < ww / hh < 1.4)):
+            continue
+        if edge and max(hh, ww) < min_side:
+            continue
+        fill = sub.sum() / float(hh * ww)
+        if fill < 0.8:
+            continue
+        mm = np.zeros((h, w), bool)
+        mm[sl] = ndimage.binary_erosion(sub, iterations=erode)
+        out.append({"u": float(sl[1].start + ww / 2), "v": float(sl[0].start + hh / 2), "w": float(ww), "h": float(hh),
+                    "side": side, "fill": round(float(fill), 3), "edge": bool(edge), "mask": mm})
+    return out

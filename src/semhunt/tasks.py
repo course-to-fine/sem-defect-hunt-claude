@@ -402,3 +402,102 @@ def patch_unetched(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     alts = [{"value": area_side}, {"value": max(e["w"], e["h"]) * px}]
     log("side", w_um=e["w"] * px * 1e6, h_um=e["h"] * px * 1e6, side_um=side * 1e6, area_side_um=area_side * 1e6)
     return {"answer": {"value": side}, "alts": alts}
+
+
+# ------------------------------------------------------------------ cracks in pads
+def _frames_for(points: list[tuple[float, float]], span_y: float, tol_x: float) -> list[tuple[float, float]]:
+    """Greedy pairing of nearby points into frame centres (two pads per frame when they fit)."""
+    left = sorted(points, key=lambda p: (round(p[0] / tol_x), -p[1]))
+    used = [False] * len(left)
+    frames = []
+    for i, p in enumerate(left):
+        if used[i]:
+            continue
+        used[i] = True
+        mate = None
+        for j in range(i + 1, len(left)):
+            q = left[j]
+            if not used[j] and abs(q[0] - p[0]) < tol_x and abs(q[1] - p[1]) <= span_y:
+                mate = j
+                break
+        if mate is None:
+            frames.append(p)
+        else:
+            used[mate] = True
+            q = left[mate]
+            frames.append((0.5 * (p[0] + q[0]), 0.5 * (p[1] + q[1])))
+    return frames
+
+
+def _cracks_in_frame(img: np.ndarray, ro: dict, pad_side_m: float) -> list[dict]:
+    px = float(ro["hfw"]) / img.shape[1]
+    side = pad_side_m / px
+    out = []
+    for p in detect.pad_masks(img, min_side=0.5 * side, max_side=1.6 * side):
+        for ln in detect.thin_dark_lines(img, p["mask"], min_len=max(12.0, 2e-6 / px)):
+            x, y = ops.pix_to_stage(ln["u"], ln["v"], ro, img.shape)
+            out.append({**ln, "x": x, "y": y, "len_m": ln["length"] * px})
+    out.sort(key=lambda d: d["score"], reverse=True)
+    return out
+
+
+@task("pad-crack", "locate", 2e-6, "soimems", hv=5000.0, detector="etd")
+def pad_crack(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
+    img, ro = start(inst, log, mag=100, hv=spec.hv, detector=spec.detector, stage=(0.0, 0.0))
+    focus_here(inst, log, half=8e-4, n_coarse=5, rounds=0, label="af0")
+    inst.set(dwell=3e-6)
+    img, ro = inst.acquire("overview")
+    px0 = float(ro["hfw"]) / img.shape[1]
+    pads = detect.pad_masks(img, min_side=30e-6 / px0, max_side=110e-6 / px0)
+    pts = [ops.pix_to_stage(p["u"], p["v"], ro, img.shape) for p in pads if not p["edge"]]
+    side_m = float(np.median([p["side"] for p in pads])) * px0 if pads else 62e-6
+    log("pads", n=len(pts), side_um=side_m * 1e6, pts=pts)
+    if not pts:
+        raise RuntimeError("no pads in overview")
+    mag_s = 500.0
+    hfw_s = 0.127 / mag_s
+    frames = _frames_for(pts, span_y=0.75 * hfw_s - side_m - 10e-6, tol_x=20e-6)
+    log("survey_frames", n=len(frames), frames=frames)
+    cands: list[dict] = []
+    for i, (fx, fy) in enumerate(frames):
+        if not inst.can_spend(14, 60):
+            break
+        fx, fy = ops.clamp_stage(fx, fy)
+        inst.set(stageX=fx, stageY=fy, mag=mag_s, dwell=2e-6)
+        if i == 0:
+            focus_here(inst, log, half=1.5e-4, n_coarse=5, rounds=0, label="af1")
+        img, ro = inst.acquire(f"pads{i}")
+        found = _cracks_in_frame(img, ro, side_m)
+        log("frame_cracks", i=i, n=len(found), top=[{k: f[k] for k in ("x", "y", "length", "strength", "score")} for f in found[:3]])
+        cands += found
+        if found and found[0]["strength"] >= 6 and found[0]["len_m"] >= 6e-6:
+            break
+    if not cands:
+        raise RuntimeError("no crack in any pad")
+    cands.sort(key=lambda d: d["score"], reverse=True)
+    best = cands[0]
+    L = max(best["len_m"], 5e-6)
+    mag_ans = min(max(0.127 / (3.0 * L), 600), 20000)
+    bx, by = ops.clamp_stage(best["x"], best["y"])
+    inst.set(stageX=bx, stageY=by, mag=mag_ans * 2)
+    focus_here(inst, log, half=6e-5, n_coarse=5, rounds=1, stig=True, label="af2")
+    inst.set(mag=mag_ans)
+    img, ro = answer_frame(inst, log)
+    px = float(ro["hfw"]) / img.shape[1]
+    lines = detect.thin_dark_lines(img, None, min_len=0.3 * L / px, width_px=max(9, int(1.5e-6 / px)))
+    h, w = img.shape
+    lines = [ln for ln in lines if math.hypot(ln["u"] - w / 2, ln["v"] - h / 2) < 0.4 * w]
+    if lines:
+        ln = max(lines, key=lambda d: d["score"])
+        x, y = ops.pix_to_stage(ln["u"], ln["v"], ro, img.shape)
+        log("crack", u=ln["u"], v=ln["v"], x=x, y=y, length_um=ln["length"] * px * 1e6, strength=ln["strength"])
+        if inst.out_dir:
+            save_annotated(img, inst.out_dir / "answer_annot.png", marks=[(ln["u"], ln["v"], 6)])
+        if math.hypot(x - bx, y - by) > 0.3e-6:
+            inst.set(stageX=x, stageY=y)
+            answer_frame(inst, log, tag="final")
+    else:
+        x, y = best["x"], best["y"]
+        log("crack_lost_at_answer", x=x, y=y)
+    alts = [{"x": best["x"], "y": best["y"]}] + [{"x": c["x"], "y": c["y"]} for c in cands[1:2]]
+    return {"answer": {"x": x, "y": y}, "alts": alts}
