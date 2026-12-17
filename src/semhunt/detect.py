@@ -509,3 +509,34 @@ def best_silhouette(img: np.ndarray, **kw: Any) -> dict | None:
     big = max(o["d_eq"] for o in outs if o["round"] >= 0.7) if any(o["round"] >= 0.7 for o in outs) else max(o["d_eq"] for o in outs)
     pool = [o for o in outs if o["d_eq"] >= 0.6 * big and o["d_eq"] <= 1.3 * big] or outs
     return max(pool, key=lambda o: o["round"])
+
+
+def find_silhouette(img: np.ndarray, min_d: float = 8.0) -> dict | None:
+    """best_silhouette seeded at the frame centre; if that fails, seeded at the largest bright disc."""
+    s = best_silhouette(img)
+    if s is not None and not s["edge"] and s["d_eq"] >= min_d:
+        return s
+    b = largest_bright_disc(img)
+    if b is None or b.edge:
+        return s
+    s2 = best_silhouette(img, u0=b.u, v0=b.v)
+    if s2 is not None and not s2["edge"] and s2["d_eq"] >= min_d:
+        s2["seed"] = "disc"
+        return s2
+    return s
+
+
+def disc_contrast(img: np.ndarray, s: dict, sigma: float = 2.0) -> float:
+    """(mean inside silhouette − mean in a ring around it) / robust background std of the smoothed frame."""
+    a = ndimage.gaussian_filter(img.astype(float), sigma)
+    h, w = a.shape
+    yy, xx = np.ogrid[:h, :w]
+    r = 0.5 * s["d_eq"]
+    d = np.hypot(xx - s["u"], yy - s["v"])
+    inner = d < 0.7 * r
+    ring = (d > 1.3 * r) & (d < 2.0 * r)
+    if inner.sum() < 10 or ring.sum() < 10:
+        return 0.0
+    bg = a[ring]
+    sd = 1.4826 * np.median(np.abs(bg - np.median(bg))) + 1e-9
+    return float((a[inner].mean() - np.median(bg)) / sd)

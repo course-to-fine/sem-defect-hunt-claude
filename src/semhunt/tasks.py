@@ -97,6 +97,8 @@ def answer_frame(inst: Instrument, log: Log, *, dwell: float = 2e-6, tag: str = 
 # ------------------------------------------------------------------ particle
 def _overview_candidates(inst: Instrument, log: Log, img: np.ndarray, ro: dict, k: int = 3) -> list[dict]:
     bs = [b for b in detect.particle_candidates(img) if b.circ >= 0.65]
+    if not bs:  # small particle (a few px at 100x): relax the size floor, keep a contrast floor
+        bs = [b for b in detect.particle_candidates(img, r_min=2) if b.circ >= 0.6 and b.contrast >= 0.15]
     px = float(ro["hfw"]) / img.shape[1]
     out = []
     for b in bs[:k]:
@@ -138,7 +140,7 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
         if i == 0:
             focus_here(inst, log, half=2e-4, n_coarse=5, rounds=0, label="af1")
         img, ro = inst.acquire(f"mid{i}")
-        sil = detect.best_silhouette(img)
+        sil = detect.find_silhouette(img)
         px = float(ro["hfw"]) / img.shape[1]
         if sil is None or sil["edge"] or sil["d_eq"] < 8:
             visited.append({**c, "mid": None})
@@ -146,15 +148,20 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
             continue
         x, y = ops.pix_to_stage(sil["u"], sil["v"], ro, img.shape)
         roundness = sil["d_eq"] / max(sil["feret_max"], 1e-9)
+        size_ratio = sil["d_eq"] / max(2 * c["r_m"] / px, 1e-9)  # vs the overview estimate
         visited.append({**c, "x": x, "y": y, "r_m": sil["d_eq"] / 2 * px, "d_m": sil["d_eq"] * px,
-                        "round": roundness, "mid": {k: sil[k] for k in ("u", "v", "d_eq", "feret_max")}})
-        log("mid_check", i=i, x=x, y=y, d_um=sil["d_eq"] * px * 1e6, round=roundness)
-    pool = [v for v in visited if v.get("mid") and v["round"] >= 0.75] or [v for v in visited if v.get("mid")]
+                        "round": roundness, "size_ratio": size_ratio,
+                        "mid": {k: sil[k] for k in ("u", "v", "d_eq", "feret_max")}})
+        log("mid_check", i=i, x=x, y=y, d_um=sil["d_eq"] * px * 1e6, round=roundness, size_ratio=size_ratio)
+    sized = [v for v in visited if v.get("mid") and 0.4 <= v["size_ratio"] <= 2.5]
+    pool = ([v for v in sized if v["round"] >= 0.75] or sized
+            or [v for v in visited if v.get("mid") and v["round"] >= 0.75] or [v for v in visited if v.get("mid")])
     if not pool:
         raise RuntimeError("no candidate confirmed at mid mag")
     pool.sort(key=lambda v: v["d_m"], reverse=True)
     best = pool[0]
-    alts = pool[1:]
+    rest = [v for v in visited if v is not best and v.get("mid")]
+    alts = pool[1:] + [v for v in rest if v not in pool]
     log("choice", x=best["x"], y=best["y"], d_um=best["d_m"] * 1e6, n_pool=len(pool))
     mag_ans = min(max(ops.mag_for_size(2 * best["r_m"], 1 / 4), 400), 50000)
     bx, by = ops.clamp_stage(best["x"], best["y"])
@@ -163,7 +170,7 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
     inst.set(mag=mag_ans)
     img, ro = answer_frame(inst, log)
     px = float(ro["hfw"]) / img.shape[1]
-    sil = detect.best_silhouette(img)
+    sil = detect.find_silhouette(img)
     if sil is not None and not sil["edge"] and sil["d_eq"] > 20:
         u, v = sil["u"], sil["v"]
         dia = {"diameter_px": sil["d_eq"], "feret_max_px": sil["feret_max"], "feret_mean_px": sil["feret_mean"],
