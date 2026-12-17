@@ -16,15 +16,15 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 | Task | Specimen | Sandbox gate | Practice verdict (reason) | Scored result | Notes |
 | --- | --- | --- | --- | --- | --- |
-| patch-etched | metalens | n/a (sandbox has no target; explore on practice sample) | **correct** 13:04 (1st submit; run total 142 s / 48 actions incl. an aborted pass) | – | runs/practice/patch-etched/20261217T130107 |
-| particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | **correct** 13:33 scripted fresh sample, 1st submit, 52 actions / 47 s. Earlier failures: no overview candidate; none confirmed at mid mag; "not at the target" (picked a false blob); "target not sharp" (spot 6). Re-run started 14:35 | – | the answer frame needs spot 3 |
-| particle-size | varies | (shares particle core) | **correct** 13:52 fresh sample, 1st submit, 52 actions / 48 s; earlier 10.56/8.51/11.09 µm out of tol | – | diameter = 50 % fall-off of rim profile (radial_edge) |
-| patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | – | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
-| pad-crack | soimems | n/a (explore on practice) | **correct** 14:03 fresh sample, 1st submit, 52 actions / 46 s | – | crack = thin dark line inside a left-column pad; 500x pad survey |
-| track-crack | asic | n/a | PARKED; generic anomaly fallback smoke 14:56: runs, "not at the target" ×3 | – | best-estimate only |
-| track-short | asic | n/a | PARKED; generic anomaly fallback smoke 14:56: runs, "not at the target" ×3 | – | best-estimate only |
-| gap-particle | soimems | n/a (explore) | PARKED 14:41: run1 reached target but "target not sharp" ×3 (high-mag focus/contamination); run2 sharp (ratio 3.9) but top hit was a false blob → "not at the target" ×3 | – | comb boxes by stripe texture, 1200x tiles, gap_particles z·√area; settle frame + MID_SCAN ladders at ≥3000x now in focus_here |
-| cone-angle | metalens | n/a | PARKED: pillars unresolved (3 kV charging; 1 kV, 30–60kx nothing); prior 0.1 rad → out of tolerance | – | prior-only submit |
+| patch-etched | metalens | n/a (sandbox has no target; explore on practice sample) | **correct** 13:04 (1st submit; run total 142 s / 48 actions incl. an aborted pass) | correct 843.97 | runs/practice/patch-etched/20261217T130107 |
+| particle-find | varies | FAIL agreement (seed 11 has 3 near-equal particles 21–26 µm; same 3 candidates both poses) | **correct** 13:33 scripted fresh sample, 1st submit, 52 actions / 47 s. Earlier failures: no overview candidate; none confirmed at mid mag; "not at the target" (picked a false blob); "target not sharp" (spot 6). Re-run started 14:35 | wrong (target not sharp) 0 | the answer frame needs spot 3 |
+| particle-size | varies | (shares particle core) | **correct** 13:52 fresh sample, 1st submit, 52 actions / 48 s; earlier 10.56/8.51/11.09 µm out of tol | correct 895.77 | diameter = 50 % fall-off of rim profile (radial_edge) |
+| patch-unetched | metalens | n/a (no target in sandbox) | 13:05 wrong ×3 (measured dark central Fresnel zone); **correct** 13:10 fresh sample, 1st submit, 28 actions / 33 s (46.98 µm) | correct 943.48 | unetched = BRIGHT square in lens; prior 59.9 µm was the pillar test area |
+| pad-crack | soimems | n/a (explore on practice) | **correct** 14:03 fresh sample, 1st submit, 52 actions / 46 s | correct 913.9 | crack = thin dark line inside a left-column pad; 500x pad survey |
+| track-crack | asic | n/a | PARKED; generic anomaly fallback smoke 14:56: runs, "not at the target" ×3 | wrong (not at the target) 0 | best-estimate only |
+| track-short | asic | n/a | PARKED; generic anomaly fallback smoke 14:56: runs, "not at the target" ×3 | wrong (not at the target) 0 | best-estimate only |
+| gap-particle | soimems | n/a (explore) | PARKED 14:41: run1 reached target but "target not sharp" ×3 (high-mag focus/contamination); run2 sharp (ratio 3.9) but top hit was a false blob → "not at the target" ×3 | wrong (not at the target) 0 | comb boxes by stripe texture, 1200x tiles, gap_particles z·√area; settle frame + MID_SCAN ladders at ≥3000x now in focus_here |
+| cone-angle | metalens | n/a | PARKED: pillars unresolved (3 kV charging; 1 kV, 30–60kx nothing); prior 0.1 rad → out of tolerance | wrong (value out of tolerance) 0 | prior-only submit |
 
 ## Facts learned live
 
@@ -56,6 +56,8 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 - Profile focus (mean along lines → 1-D derivative energy) gives a clean focus curve at 6000x on comb fingers.
 
 - 14:58 FREEZE (tag freeze-v1). Stage 4 order: patch-etched, patch-unetched, pad-crack, particle-find, particle-size, then gap-particle, track-crack, track-short, cone-angle (best estimate, never withhold).
+
+- 15:10 Stage 4 done: scored total 3597.12 (4/9). Stage 5: FINAL_REPORT.md.
 
 ## Runs
 
