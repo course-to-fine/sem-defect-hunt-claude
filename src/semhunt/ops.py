@@ -141,13 +141,31 @@ def _score_here(inst: Instrument, bin_px: int, tag: str | None) -> tuple[float, 
     return s, g, a
 
 
+FAST_SCAN = {"res": "256x192", "dwell": 4e-6}
+MID_SCAN = {"res": "512x384", "dwell": 2e-6}
+
+
 def focus_ladder(inst: Instrument, centre: float, half_range: float, n: int, *, key: str = "focus",
-                 bin_px: int = 4, tag: str = "focus") -> FocusResult:
-    """Evaluate n settings of ``key`` across centre±half_range; park on the peak centroid."""
+                 bin_px: int = 4, tag: str = "focus", scan: dict | None = None) -> FocusResult:
+    """Evaluate n settings of ``key`` across centre±half_range; park on the peak centroid.
+
+    ``scan`` (e.g. FAST_SCAN) is batched into the first write and the previous scan settings are
+    restored in the final write, so a reduced-raster ladder costs n+1 actions like a full one.
+    """
     vals = list(np.linspace(centre - half_range, centre + half_range, n))
     pts: list[tuple[float, float, float]] = []
+    restore: dict = {}
+    if scan:
+        restore = {k: inst.controls.get(k) for k in scan if inst.controls.get(k) is not None}
+        if scan.get("res") == "256x192":
+            bin_px = max(bin_px, 4)
+        elif scan.get("res") == "512x384":
+            bin_px = max(bin_px, 2)
     for i, f in enumerate(vals):
-        inst.set(**{key: float(f)})
+        w = {key: float(f)}
+        if i == 0 and scan:
+            w.update(scan)
+        inst.set(**w)
         s, g, _ = _score_here(inst, bin_px, f"{tag}{i:02d}" if i in (0, n // 2, n - 1) else None)
         pts.append((float(f), s, g))
     scores = np.array([p[1] for p in pts])
@@ -159,23 +177,25 @@ def focus_ladder(inst: Instrument, centre: float, half_range: float, n: int, *, 
     moved = scores[top] > 3.0 * max(sig[top], 1e-12)
     if not moved:
         best = centre
-    inst.set(**{key: float(best)})
+    inst.set(**{key: float(best)}, **restore)
     return FocusResult(best=float(best), points=pts, moved=bool(moved))
 
 
 def autofocus_manual(inst: Instrument, *, wd: float | None = None, coarse_half: float = 6e-4,
                      n_coarse: int = 7, n_fine: int = 5, rounds: int = 2, bin_px: int = 4,
-                     tag: str = "af") -> FocusResult:
+                     tag: str = "af", fast: bool = True) -> FocusResult:
     """Coarse ladder around wd, then progressively finer ladders around the peak."""
     ctl = inst.controls or inst.get()
     centre = float(wd if wd is not None else ctl.get("wd", ctl.get("focus")))
     half = coarse_half
-    res = focus_ladder(inst, centre, half, n_coarse, bin_px=bin_px, tag=f"{tag}c")
+    res = focus_ladder(inst, centre, half, n_coarse, bin_px=bin_px, tag=f"{tag}c",
+                       scan=FAST_SCAN if fast else None)
     allpts = list(res.points)
     step = 2 * half / (n_coarse - 1)
     for r in range(rounds):
         half = step * 1.0
-        res = focus_ladder(inst, res.best, half, n_fine, bin_px=max(1, bin_px // (r + 1)), tag=f"{tag}f{r}")
+        res = focus_ladder(inst, res.best, half, n_fine, bin_px=max(1, bin_px // (r + 1)), tag=f"{tag}f{r}",
+                           scan=MID_SCAN if fast else None)
         allpts += res.points
         step = 2 * half / (n_fine - 1)
     res.points = allpts
@@ -186,7 +206,8 @@ def stig_correct(inst: Instrument, *, half: float = 0.04, n: int = 5, bin_px: in
     ctl = inst.controls or inst.get()
     out = {}
     for key in ("stigX", "stigY"):
-        r = focus_ladder(inst, float(ctl.get(key, 0.0) or 0.0), half, n, key=key, bin_px=bin_px, tag=f"{tag}{key[-1]}")
+        r = focus_ladder(inst, float(ctl.get(key, 0.0) or 0.0), half, n, key=key, bin_px=bin_px, tag=f"{tag}{key[-1]}",
+                         scan=MID_SCAN)
         out[key] = r.as_dict()
     return out
 

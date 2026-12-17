@@ -51,7 +51,21 @@ def close_orphan_sandboxes(c) -> list[str]:
 
 def open_sandbox(c, specimen: str | None, seed: int | None, out: Path, envelope: Envelope = UNLIMITED) -> Instrument:
     close_orphan_sandboxes(c)
-    s = c.session(specimen=specimen, seed=seed)
+    s = None
+    for attempt in range(4):
+        try:
+            s = c.session(specimen=specimen, seed=seed)
+            break
+        except Exception as exc:  # noqa: BLE001
+            code = getattr(exc, "code", None)
+            if code == "session_limit" or type(exc).__name__ in ("ReadTimeout", "TimeoutError"):
+                print(f"open_sandbox: {code or type(exc).__name__}; closing orphans and retrying", flush=True)
+                time.sleep(5 * (attempt + 1))
+                close_orphan_sandboxes(c)
+                continue
+            raise
+    if s is None:
+        raise RuntimeError("could not open a sandbox")
     inst = Instrument(s, mode="sandbox", trace=Trace(out / "trace.jsonl"), envelope=envelope, out_dir=out,
                       state_every=10**6)  # sandbox state has no run counters
     inst.trace.event("open", kind="sandbox", specimen=specimen, seed=seed, sid=s.id)
@@ -228,3 +242,239 @@ def add_commands(sub) -> None:
     s.add_argument("--dx", type=float, default=0.0)
     s.add_argument("--dy", type=float, default=0.0)
     s.set_defaults(func=cmd_image)
+    add_run_commands(sub)
+    add_look(sub)
+
+
+# ------------------------------------------------------------------ rehearse (sandbox, challenge-like start)
+SPECIMEN_FOR = {
+    "particle-find": "mems", "particle-size": "mems", "pad-crack": "soimems", "gap-particle": "soimems",
+    "track-crack": "asic", "track-short": "asic", "patch-etched": "metalens", "patch-unetched": "metalens",
+    "cone-angle": "metalens",
+}
+
+
+def apply_challenge_start(inst: Instrument, rng: np.random.Generator) -> dict:
+    """Challenge-like start in a sandbox: off-centre, tilted, rotated, defocused, misaligned. Not counted."""
+    adv = sample_start_adversity(rng, schema=inst.schema())
+    ctl = dict(adv.controls)
+    ctl["rot"] = float(rng.uniform(0, 2 * np.pi))
+    ctl["brightness"] = float(rng.uniform(-10, 10))
+    ctl["contrast"] = float(rng.uniform(40, 60))
+    for k in ("gtX", "gtY", "gsX", "gsY", "apX", "apY", "scX", "scY"):
+        ctl.pop(k, None)
+    inst.s.set(**ctl)
+    if "misalign" in inst.action_names():
+        inst.s.act("misalign")
+    inst.get()
+    inst.trace.event("adversity", controls=ctl)
+    return ctl
+
+
+def _run_one_pose(c, key: str, specimen: str, seed: int, pose: int, out: Path) -> dict:
+    from semhunt.tasks import run_task
+
+    inst = open_sandbox(c, specimen, seed, out, envelope=SCORED)
+    try:
+        apply_challenge_start(inst, np.random.default_rng(1000 * seed + pose))
+        inst.t_open = time.monotonic()  # the scored clock starts after the start pose is set
+        inst.local_actions = 0
+        res = run_task(inst, key)
+    finally:
+        inst.s.close()
+    res["pose"] = pose
+    jdump(out / "result.json", res)
+    return res
+
+
+def cmd_rehearse(args: argparse.Namespace) -> int:
+    from semhunt.tasks import TASKS
+
+    key = args.task
+    spec = TASKS[key]
+    specimen = args.specimen or SPECIMEN_FOR.get(key, "mems")
+    c = client()
+    base = RUNS / "rehearse" / key / f"{stamp()}-s{args.seed}"
+    results = []
+    for pose in range(args.poses):
+        r = _run_one_pose(c, key, specimen, args.seed, pose, base / f"pose{pose}")
+        results.append(r)
+        print(f"pose {pose}: ok={r.get('ok')} answer={r.get('answer')} actions={r['actions']} "
+              f"time={r['time_used']} err={r.get('error')}")
+    ok_runs = [r for r in results if r.get("ok")]
+    fits = all(r["actions"] <= 149 and r["time_used"] <= 600 for r in results)
+    agree = False
+    if len(ok_runs) >= 2:
+        a, b = ok_runs[0]["answer"], ok_runs[1]["answer"]
+        if spec.kind == "locate":
+            d = float(np.hypot(a["x"] - b["x"], a["y"] - b["y"]))
+            agree = d <= spec.tol
+            print(f"agreement: {d * 1e6:.2f} µm (tol {spec.tol * 1e6:.2f} µm)")
+        else:
+            rel = abs(a["value"] - b["value"]) / max(abs(a["value"]), 1e-30)
+            agree = rel <= spec.tol
+            print(f"agreement: {rel * 100:.2f}% (tol {spec.tol * 100:.1f}%)")
+    passed = agree and fits and len(ok_runs) == len(results)
+    jdump(base / "gate.json", {"passed": passed, "agree": agree, "fits": fits, "results": results})
+    print(f"GATE rehearse {key}: {'PASS (machine part; now look at answer PNGs)' if passed else 'FAIL'}  {base}")
+    return 0 if passed else 1
+
+
+# ------------------------------------------------------------------ challenge runs
+def _ledger(row: dict) -> None:
+    p = RUNS / "ledger.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        f.write(json.dumps(row, default=str) + "\n")
+
+
+def _submit_alt_locate(inst: Instrument, alt: dict) -> dict:
+    """Bring an alternative target into view (centred, same mag) before submitting it."""
+    ops.move_to(inst, alt["x"], alt["y"])
+    inst.acquire("alt")
+    return inst.submit(x=alt["x"], y=alt["y"])
+
+
+def run_challenge(task_key: str, *, scored: bool, restart: bool, alts: int) -> int:
+    from semhunt.tasks import TASKS, run_task
+
+    cid = ("hunt-" if scored else "try-hunt-") + task_key
+    c = client()
+    close_orphan_sandboxes(c)
+    out = RUNS / ("scored" if scored else "practice") / task_key / stamp()
+    out.mkdir(parents=True, exist_ok=True)
+    if restart and not scored:
+        try:
+            c.request("POST", f"/v1/challenges/{cid}/restart")
+        except Exception as exc:  # noqa: BLE001
+            print(f"restart refused ({getattr(exc, 'code', type(exc).__name__)}); starting instead")
+    t_start = time.monotonic()
+    sess = c.start(cid)
+    inst = Instrument(sess, mode="scored" if scored else "practice", trace=Trace(out / "trace.jsonl"),
+                      envelope=SCORED, out_dir=out, state_every=4)
+    inst.t_open = t_start
+    inst.trace.event("start", challenge=cid, sid=sess.id, entry={k: v for k, v in (sess.challenge or {}).items()
+                                                                  if k in ("budget", "locked", "start", "answer_format", "timing")})
+    inst.refresh_state()
+    srv = inst.server
+    if srv.get("time_used"):
+        inst.wall_offset = float(srv["time_used"])
+    jdump(out / "start_state.json", {"server": srv, "challenge": sess.challenge})
+    res = run_task(inst, task_key)
+    verdicts = []
+    if res.get("ok") and res.get("answer"):
+        try:
+            v = inst.submit(**res["answer"])
+        except Exception as exc:  # noqa: BLE001
+            v = {"error": f"{type(exc).__name__}: {exc}", "code": getattr(exc, "code", None)}
+        verdicts.append({"answer": res["answer"], **v})
+        print("verdict 1:", v)
+        if not scored and not v.get("correct") and alts > 0:
+            for alt in (res.get("alts") or [])[:alts]:
+                if v.get("status") not in (None, "open") or not v.get("attempts_left"):
+                    break
+                try:
+                    v = _submit_alt_locate(inst, alt) if "x" in alt else inst.submit(**alt)
+                except Exception as exc:  # noqa: BLE001
+                    v = {"error": f"{type(exc).__name__}: {exc}"}
+                verdicts.append({"answer": alt, **v})
+                print("verdict alt:", v)
+                if v.get("correct"):
+                    break
+    elif scored:
+        # never withhold on a scored run: submit the best partial estimate if any
+        best = res.get("partial")
+        if best:
+            v = inst.submit(**best)
+            verdicts.append({"answer": best, "partial": True, **v})
+            print("verdict (partial):", v)
+    inst.refresh_state()
+    res["verdicts"] = verdicts
+    res["server_end"] = inst.server
+    res["wall_s"] = round(time.monotonic() - t_start, 1)
+    jdump(out / "result.json", res)
+    _ledger({"when": stamp(), "challenge": cid, "ok": res.get("ok"), "error": res.get("error"),
+             "verdicts": verdicts, "server_end": inst.server, "wall_s": res["wall_s"], "dir": str(out)})
+    print(f"{cid}: ok={res.get('ok')} err={res.get('error')} wall={res['wall_s']} s server={inst.server}")
+    print(out)
+    return 0 if any(v.get("correct") for v in verdicts) else 1
+
+
+def cmd_practice(args: argparse.Namespace) -> int:
+    return run_challenge(args.task, scored=False, restart=args.restart, alts=args.alts)
+
+
+def cmd_scored(args: argparse.Namespace) -> int:
+    if args.confirm != f"hunt-{args.task}":
+        print("refusing: pass --confirm hunt-<task> to start a one-shot scored run")
+        return 2
+    return run_challenge(args.task, scored=True, restart=False, alts=0)
+
+
+def add_run_commands(sub) -> None:
+    s = sub.add_parser("rehearse")
+    s.add_argument("task")
+    s.add_argument("--seed", type=int, default=7)
+    s.add_argument("--poses", type=int, default=2)
+    s.add_argument("--specimen", default=None)
+    s.set_defaults(func=cmd_rehearse)
+    s = sub.add_parser("practice")
+    s.add_argument("task")
+    s.add_argument("--restart", action="store_true")
+    s.add_argument("--alts", type=int, default=2)
+    s.set_defaults(func=cmd_practice)
+    s = sub.add_parser("scored")
+    s.add_argument("task")
+    s.add_argument("--confirm", default="")
+    s.set_defaults(func=cmd_scored)
+
+
+def cmd_look(args: argparse.Namespace) -> int:
+    """Explore: one focus, then a list of views 'x_um,y_um,mag[,f]' (f = refocus there). Saves PNG + json."""
+    c = client()
+    out = RUNS / "look" / f"{args.specimen}-{args.name}"
+    inst = open_sandbox(c, args.specimen, args.seed, out)
+    rows = []
+    try:
+        views = [v.split(",") for v in args.views]
+        x0, y0, m0 = float(views[0][0]) * 1e-6, float(views[0][1]) * 1e-6, float(views[0][2])
+        ops.recover(inst, hv=args.hv, detector=args.detector, mag=m0, dwell=1e-6,
+                    extra={"stageX": x0, "stageY": y0, **({"spot": args.spot} if args.spot else {})})
+        img, ro = inst.acquire(None)
+        img, ro = ops.set_cb(inst, img, tag="cb")
+        ops.autofocus_manual(inst, coarse_half=args.focus_half, rounds=1, tag="af")
+        for i, v in enumerate(views):
+            x, y, m = float(v[0]) * 1e-6, float(v[1]) * 1e-6, float(v[2])
+            inst.set(stageX=x, stageY=y, mag=m, dwell=1e-6)
+            if len(v) > 3 and "f" in v[3]:
+                ops.autofocus_manual(inst, coarse_half=args.focus_half / 4, n_coarse=5, rounds=1, tag=f"af{i}")
+            if len(v) > 3 and "c" in v[3]:
+                img, ro = inst.acquire(None)
+                ops.set_cb(inst, img, tag=f"cb{i}")
+            inst.set(dwell=args.dwell)
+            img, ro = inst.acquire(None)
+            name = f"v{i:02d}_{v[0]}_{v[1]}_m{int(m)}"
+            save_png(img, out / f"{name}.png", raw16=True)
+            rows.append({"name": name, "x": x, "y": y, "mag": m, "ro": {k: ro.get(k) for k in ("hfw", "pixel", "stageX", "stageY", "mag")},
+                         "ctl": {k: inst.controls.get(k) for k in ("hv", "detector", "focus", "wd", "dwell", "brightness", "contrast", "spot")},
+                         "hist": summary(img)})
+            print(name, rows[-1]["ro"], rows[-1]["hist"], flush=True)
+    finally:
+        inst.s.close()
+    jdump(out / "views.json", rows)
+    print(out)
+    return 0
+
+
+def add_look(sub) -> None:
+    s = sub.add_parser("look")
+    s.add_argument("specimen")
+    s.add_argument("name")
+    s.add_argument("views", nargs="+")
+    s.add_argument("--seed", type=int, default=1)
+    s.add_argument("--hv", type=float, default=5000.0)
+    s.add_argument("--detector", default="etd")
+    s.add_argument("--dwell", type=float, default=2e-6)
+    s.add_argument("--spot", type=float, default=None)
+    s.add_argument("--focus-half", type=float, default=6e-4)
+    s.set_defaults(func=cmd_look)

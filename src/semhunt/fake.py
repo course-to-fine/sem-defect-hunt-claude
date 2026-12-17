@@ -236,7 +236,18 @@ class FakeSession:
         # noise: shorter dwell → noisier
         dwell = float(self.c["dwell"])
         sigma = 0.06 * math.sqrt(1e-6 / dwell)
-        img = img + self.rng.normal(0, sigma, img.shape)
+        w_, h_ = (int(q) for q in str(self.c["res"]).split("x"))
+        kk = max(1, W // w_)
+        if kk > 1:
+            noise = self.rng.normal(0, sigma, (H // kk, W // kk))
+            img = img + np.repeat(np.repeat(noise, kk, 0), kk, 1)
+        else:
+            img = img + self.rng.normal(0, sigma, img.shape)
+        w_, h_ = (int(q) for q in str(self.c["res"]).split("x"))
+        k = max(1, W // w_)
+        if k > 1:
+            img = img[: H // k * k, : W // k * k].reshape(H // k, k, W // k, k).mean(axis=(1, 3))
+            img = np.repeat(np.repeat(img, k, 0), k, 1)
         gain = float(self.c["contrast"]) / 50.0
         off = float(self.c["brightness"]) / 100.0
         out = (img - 0.5) * gain + 0.5 + off

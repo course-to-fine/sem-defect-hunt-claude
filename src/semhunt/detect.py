@@ -237,3 +237,108 @@ def segment_central(img: np.ndarray, *, sigma: float = 2.0, polarity: str = "bri
                         float(min(1.0, ar / (np.pi * rmax * rmax))), bool(edge))
             bestd = d
     return best
+
+
+@dataclass
+class Particle:
+    u: float
+    v: float
+    r: float  # px, edge radius estimate
+    contrast: float  # core mean - surround mean (normalized units)
+    iso: float  # surround uniformity: contrast / (angular std of the outer ring + noise)
+    round_: float  # 1 - angular std of edge radius / r
+    score: float
+
+    def as_dict(self) -> dict[str, Any]:
+        return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in asdict(self).items()}
+
+
+def _ring(a: np.ndarray, u: float, v: float, r: float, n: int = 32) -> np.ndarray:
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    return ndimage.map_coordinates(a, [v + r * np.sin(t), u + r * np.cos(t)], order=1, mode="nearest")
+
+
+def edge_radii(a: np.ndarray, u: float, v: float, r0: float, n: int = 32) -> np.ndarray:
+    """Per-ray radius of the strongest falling edge between 0.4 r0 and 2 r0."""
+    rs = np.linspace(0.4 * r0, 2.0 * r0, max(24, int(3 * r0)))
+    out = []
+    for t in np.linspace(0, 2 * np.pi, n, endpoint=False):
+        prof = ndimage.map_coordinates(a, [v + rs * np.sin(t), u + rs * np.cos(t)], order=1, mode="nearest")
+        d = np.diff(prof)
+        i = int(np.argmin(d))  # bright inside → darker outside
+        out.append(0.5 * (rs[i] + rs[i + 1]))
+    return np.array(out)
+
+
+def particles(img: np.ndarray, *, r_min: float = 3.0, r_max: float = 60.0, k: float = 6.0,
+              max_n: int = 40) -> list[Particle]:
+    """Isolated bright compact objects (loose particles), multi-scale LoG + ring tests."""
+    a = norm01(img)
+    a1 = ndimage.gaussian_filter(a, 1.0)
+    noise = float(np.median(np.abs(a - a1)) * 1.4826) + 1e-6
+    sigmas = [s for s in (1.5, 2.2, 3.2, 4.6, 6.6, 9.5, 13.6, 19.5, 28.0, 40.0) if r_min / 1.6 <= s <= r_max / 1.2]
+    stack = np.stack([-(s * s) * ndimage.gaussian_laplace(a, s) for s in sigmas])
+    mx = ndimage.maximum_filter(stack, size=(3, 5, 5))
+    peaks = np.argwhere((stack == mx) & (stack > k * noise * 0.25))
+    h, w = a.shape
+    cands: list[Particle] = []
+    seen: list[tuple[float, float, float]] = []
+    order = np.argsort(-stack[tuple(peaks.T)])
+    for idx in order[:400]:
+        si, vv, uu = peaks[idx]
+        s = sigmas[si]
+        r = s * 1.414
+        if uu < r or vv < r or uu > w - 1 - r or vv > h - 1 - r:
+            continue
+        if any((uu - pu) ** 2 + (vv - pv) ** 2 < (0.8 * max(r, pr)) ** 2 for pu, pv, pr in seen):
+            continue
+        core = _ring(a1, uu, vv, 0.45 * r).mean() * 0.5 + a1[vv, uu] * 0.5
+        outer = _ring(a1, uu, vv, 1.8 * r + 2)
+        outer2 = _ring(a1, uu, vv, 2.6 * r + 3)
+        surround = float(np.median(np.concatenate([outer, outer2])))
+        contrast = float(core - surround)
+        if contrast < k * noise / max(1.0, r / 2):
+            continue
+        ostd = float(np.std(np.concatenate([outer, outer2])))
+        iso = contrast / (ostd + noise / 3)
+        er = edge_radii(a1, uu, vv, r)
+        rmed = float(np.median(er))
+        round_ = float(1.0 - np.std(er) / max(rmed, 1e-6))
+        seen.append((float(uu), float(vv), r))
+        cands.append(Particle(float(uu), float(vv), rmed, contrast, iso, round_, 0.0))
+    for c in cands:
+        c.score = c.contrast * min(c.iso, 4.0) * max(c.round_, 0.0) ** 2
+    cands = [c for c in cands if c.iso >= 1.2 and c.round_ >= 0.6 and r_min <= c.r <= r_max]
+    # reject periodic structures: >=2 similar-size neighbours on a common row or column
+    keep = []
+    for c in cands:
+        n_al = sum(1 for d in cands if d is not c and abs(d.r - c.r) < 0.35 * c.r
+                   and (abs(d.v - c.v) < 2 + 0.2 * c.r or abs(d.u - c.u) < 2 + 0.2 * c.r)
+                   and np.hypot(d.u - c.u, d.v - c.v) < 12 * c.r)
+        if n_al < 2:
+            keep.append(c)
+    keep.sort(key=lambda c: c.r * (c.score > 0), reverse=True)
+    return keep[:max_n]
+
+
+def particle_candidates(img: np.ndarray, *, r_min: float = 3.0, min_circ: float = 0.5, iso_min: float = 1.0,
+                        k: float = 4.0) -> list[Blob]:
+    """Loose-particle candidates: compact bright blobs, isolated, not part of a periodic row."""
+    a1 = ndimage.gaussian_filter(norm01(img), 1.0)
+    bs = [b for b in blobs(img, k=k) if not b.edge and b.r >= r_min and b.circ >= min_circ]
+    keep = []
+    for b in bs:
+        n_al = sum(1 for d in bs if d is not b and abs(d.r - b.r) < 0.35 * b.r
+                   and (abs(d.v - b.v) < 2 + 0.25 * b.r or abs(d.u - b.u) < 2 + 0.25 * b.r)
+                   and np.hypot(d.u - b.u, d.v - b.v) < 12 * b.r)
+        if n_al >= 2:
+            continue
+        ring = np.concatenate([_ring(a1, b.u, b.v, 1.9 * b.r + 2, 48), _ring(a1, b.u, b.v, 2.6 * b.r + 3, 48)])
+        core = float(a1[int(round(b.v)), int(round(b.u))])
+        iso = (core - float(np.median(ring))) / (float(np.std(ring)) + 0.02)
+        b.contrast = round(float(core - np.median(ring)), 4)
+        setattr(b, "iso", float(iso))
+        if iso >= iso_min:
+            keep.append(b)
+    keep.sort(key=lambda b: b.area, reverse=True)
+    return keep

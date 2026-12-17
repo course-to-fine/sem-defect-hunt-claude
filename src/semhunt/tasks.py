@@ -57,8 +57,10 @@ class Log:
 
 
 # ------------------------------------------------------------------ shared phases
-def start(inst: Instrument, log: Log, *, mag: float, hv: float, detector: str, dwell: float = 1e-6) -> tuple[np.ndarray, dict]:
-    ops.recover(inst, hv=hv, detector=detector, mag=mag, dwell=dwell)
+def start(inst: Instrument, log: Log, *, mag: float, hv: float, detector: str, dwell: float = 1e-6,
+          stage: tuple[float, float] | None = None) -> tuple[np.ndarray, dict]:
+    extra = {"stageX": stage[0], "stageY": stage[1]} if stage is not None else None
+    ops.recover(inst, hv=hv, detector=detector, mag=mag, dwell=dwell, extra=extra)
     img, ro = inst.acquire("start")
     img, ro = ops.set_cb(inst, img)
     log("start", hist=summary(img), mag=ro.get("mag"), hfw=ro.get("hfw"))
@@ -94,8 +96,7 @@ def answer_frame(inst: Instrument, log: Log, *, dwell: float = 2e-6, tag: str = 
 
 # ------------------------------------------------------------------ particle
 def _overview_candidates(inst: Instrument, log: Log, img: np.ndarray, ro: dict, k: int = 3) -> list[dict]:
-    bs = [b for b in detect.blobs(img) if not b.edge and b.circ >= 0.4 and b.r >= 2.5]
-    bs.sort(key=lambda b: b.area, reverse=True)
+    bs = [b for b in detect.particle_candidates(img) if b.circ >= 0.65]
     px = float(ro["hfw"]) / img.shape[1]
     out = []
     for b in bs[:k]:
@@ -122,7 +123,7 @@ def _central_blob(img: np.ndarray, *, min_circ: float = 0.0) -> detect.Blob | No
 
 
 def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> dict:
-    img, ro = start(inst, log, mag=120, hv=hv, detector=detector)
+    img, ro = start(inst, log, mag=100, hv=hv, detector=detector, stage=(0.0, 0.0))
     focus_here(inst, log, half=8e-4, n_coarse=7, rounds=0, label="af0")
     img, ro = inst.acquire("overview")
     cands = _overview_candidates(inst, log, img, ro)
