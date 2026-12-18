@@ -2,7 +2,7 @@
 
 T0: 2026-12-17T11:50:19-08:00 (19:50:19Z). Cutoffs (PST): S1 12:15–12:55 · S2 –14:20 · S3 practice until 16:05 · S4 scored 16:05–17:35 · S5 close-out until 17:50.
 
-Plan: /home/plastic/.claude/plans/pasted-content-id-05e6-we-are-shimmying-dewdrop-of-d951434f-7c9c-4bd9-91fb-134a87a0cebb.md
+Plan: a local Claude Code plan file (not included).
 
 ## Current stage
 

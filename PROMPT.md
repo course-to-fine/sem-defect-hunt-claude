@@ -2,7 +2,7 @@ You're building a new agent for the Bracara Virtual SEM "3.2 Universal SEM Defec
 
 ## What already exists
 
-A previous implementation is at /home/plastic/src/c2f/sem-defect-hunt-agent. Treat it as a reference: read it and port from it, but don't modify it. Read in this order:
+A previous implementation is in the sibling repository `sem-defect-hunt-agent` (private). Treat it as a reference: read it and port from it, but don't modify it. Read in this order:
 
 1. `HANDOFF.md`: status, connecting, timeouts and retries, the three session modes, hard rules.
 2. `docs/campaigns/challenges/challenge_briefing.md`: the nine tasks ranked by difficulty, tolerances, scoring formula. Per-task detail is in `try-hunt-*.md` beside it.
