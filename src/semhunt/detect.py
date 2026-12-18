@@ -681,3 +681,61 @@ def gap_particles(img: np.ndarray, *, sigma: float = 1.5, run_px: int = 41, k: f
         if all(math.hypot(o["u"] - d["u"], o["v"] - d["v"]) > 8 for d in dedup):
             dedup.append(o)
     return dedup
+
+
+def gap_line_peaks(img, *, max_gap_px=200, min_gap_px=3, smooth=2.0, bg_px=41, k=5.0, edge=12, dark_frac=0.5, col_tol=6):
+    """Bright specks inside horizontal dark gaps.
+
+    Finds dark row bands (gaps between horizontal comb fingers) from the row
+    profile, averages the central rows of each band into a 1-D signal along x,
+    removes a running-median background and reports peaks above k*MAD.
+    Returns dicts u, v, z, gap_w (px), sorted by z descending.
+    """
+    from scipy import ndimage as ndi
+    a = np.asarray(img, dtype=float)
+    h, w = a.shape
+    sm = ndi.gaussian_filter(a, 1.0)
+    rows = np.median(sm, axis=1)
+    lo, hi = np.percentile(rows, 5), np.percentile(rows, 95)
+    dark = rows < lo + dark_frac * (hi - lo)
+    lab, n = ndi.label(dark)
+    out = []
+    for i in range(1, n + 1):
+        ys = np.flatnonzero(lab == i)
+        gw = ys[-1] - ys[0] + 1
+        if gw < min_gap_px or gw > max_gap_px or ys[0] < 2 or ys[-1] > h - 3:
+            continue
+        c0, c1 = ys[0] + max(1, gw // 4), ys[-1] - max(1, gw // 4)
+        if c1 < c0:
+            c0 = c1 = (ys[0] + ys[-1]) // 2
+        # local column-wise dark mask: only keep x where this band is actually a gap
+        band = sm[c0:c1 + 1]
+        sig = band.mean(axis=0)
+        sig = ndi.gaussian_filter1d(sig, smooth)
+        bg = ndi.median_filter(sig, size=bg_px, mode="nearest")
+        r = sig - bg
+        mad = np.median(np.abs(r - np.median(r))) * 1.4826 + 1e-9
+        z = r / mad
+        # gap must be dark here (not crossing a finger end/spine)
+        ok = bg < lo + 0.5 * (hi - lo)
+        pk, _ = _peaks1d(z, k)
+        for p in pk:
+            if p < edge or p > w - edge or not ok[p]:
+                continue
+            # vertical position of the speck: brightest row inside the band at p
+            col = sm[ys[0]:ys[-1] + 1, max(0, p - 2):p + 3].mean(axis=1)
+            vv = ys[0] + int(np.argmax(col))
+            out.append({"u": float(p), "v": float(vv), "z": float(z[p]), "gap_w": int(gw)})
+    # structural rejection: finger tips line up in x across gaps
+    keep = []
+    for d in out:
+        rep = sum(1 for e in out if e is not d and abs(e["u"] - d["u"]) <= col_tol and abs(e["v"] - d["v"]) > 3)
+        if rep == 0:
+            keep.append(d)
+    keep.sort(key=lambda d: -d["z"])
+    return keep
+
+
+def _peaks1d(z, k):
+    idx = [i for i in range(1, len(z) - 1) if z[i] >= k and z[i] >= z[i - 1] and z[i] >= z[i + 1]]
+    return idx, None

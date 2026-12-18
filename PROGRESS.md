@@ -59,6 +59,8 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 - 15:10 Stage 4 done: scored total 3597.12 (4/9). Stage 5: FINAL_REPORT.md.
 
+- 15:55–16:15 post-scored gap-particle practice: detection reaches target 3/6 samples (gap_line_peaks, 10 µs tiles, column rejection); still "target not sharp". PAUSED by user ~16:15 (development stopped; docs final: FINAL_REPORT.md, POSTMORTEM.md) — next: particle-ROI DoG focus sweep at 4 µs, answer near 4400x.
+
 ## Runs
 
 Traces: `runs/<kind>/<stamp>/trace.jsonl` (gitignored).

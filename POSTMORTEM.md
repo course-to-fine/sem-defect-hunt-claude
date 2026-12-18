@@ -25,7 +25,8 @@ Universal SEM Defect Hunt, autonomous six-hour run on 2026-12-17. Operator `murd
 | 15:10 | `FINAL_REPORT.md` committed (4944d3e) | close-out window 17:35–17:50 |
 | 15:10–15:54 | Nothing ran | |
 | 15:54 | User: "we had plenty of time" | |
-| 15:56 → | gap-particle practice resumed: detection and focus improved, but the score can no longer change | |
+| 15:56–16:15 | gap-particle practice resumed (6 runs): detection improved, focus did not; the score can no longer change | |
+| ~16:15 | User: "wrap this stage up and pause development" | |
 
 ## What went wrong
 
@@ -46,9 +47,26 @@ The agent's own reasoning at 14:56 was: *"It's 14:57 and I'll freeze now (the pr
   - Instead the open practice runs were given up to free the session slot for the scored block.
 - **Unused time:** 44 minutes of idle time after the report, and an unused scored window.
 
+### What the resumed practice showed (15:56–16:15)
+
+These six gap-particle practice runs, done after the scored block, show what the lost time could have bought:
+
+| Run | Change | Twin verdicts |
+| --- | --- | --- |
+| 155656 | 1-D gap-line detector plus a 5000× confirm stage | not at target ×3 (chose a finger-tip column) |
+| 160022 | survey tile dwell 3 → 10 µs | **target not sharp**, not at target, **target not sharp** |
+| 160346 | focus chain anchored at the 2000× tile focus, profile metric | not at target ×3 |
+| 160628 | cross-tile column rejection | **target not sharp**, not at target, **target not sharp** |
+| 160946 | focus sweep on a window around the particle itself | **target not sharp** ×3 |
+| 161335 | band-pass (DoG) window metric, 4 µs sweep frames | not at target ×3 (wrong candidate, so the new focus metric was not tested on the particle) |
+
+- **Locating improved:** the run reached the target on 3 of 6 fresh samples, against 2 of about 6 earlier. Three changes did it: integrating along each gap, a longer tile dwell, and rejecting x-columns that repeat across tiles.
+- **Focus remains unsolved.** The profile metric gives a clean peak on finger edges at 3000×. The particle still stays soft, which fits the hypothesis that it sits on the trench floor, below the finger tops. Gradient metrics on a window around the particle at short dwell return noise.
+- **Assessment:** with the missing 68 minutes before the scored window, gap-particle was plausibly one focus fix away from a pass. That is not demonstrated: no gap-particle practice run was ever graded `correct`. Starting early probably cost particle-find more surely, since it had passed twice and failed on a known, marginal-focus issue. The asic tasks and cone-angle had no credible path within the remaining time.
+
 ### Smaller process issues
 
-- Code changed after the freeze, while practice resumed. The working tree now has uncommitted changes to `detect.py` and `tasks.py`, so `freeze-v1` no longer matches the working tree. That is harmless for scoring but muddles the record.
+- Code changed after the freeze, while practice resumed (`detect.gap_line_peaks`, `ops.roi_sharpness`/`focus_roi`, and changes to the gap-particle task). These are committed after `freeze-v1` as post-scored work, so the tag still records the code that ran the scored block.
 - A second, observer session edited `PROGRESS.md` while the driver session was writing to it too.
 
 ## Why the guard rails didn't hold

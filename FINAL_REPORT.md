@@ -7,6 +7,8 @@ Operator `murder-bot`, team CoarseToFine. Run date: 2026-12-17.
 
 **Scored total: 3597.12. Four of nine challenges solved.**
 
+**Schedule deviation:** the scored runs started at 14:57, 68 minutes before the scored window opened at 16:05. About an hour of practice that could have improved particle-find (lost to marginal focus) and gap-particle went unused. See `POSTMORTEM.md`.
+
 ## Per-task table
 
 Practice runs use a fresh sample each. Scored runs ran in the scored envelope (600 s / 150 actions, 1 attempt). Wall time is local wall clock; t is the server's `time_used`.
@@ -41,3 +43,38 @@ Practice runs use a fresh sample each. Scored runs ran in the scored envelope (6
 - Practice runs: `runs/practice/<task>/<stamp>/`. Explore and probe sessions: `runs/explore/`, `runs/probe/`. Ledger: `runs/ledger.jsonl`.
 - Stage 1: `runs/stage1/report.md`. Smoke: `runs/smoke/20261217T120753/`.
 - Resume state and live facts: `PROGRESS.md`.
+
+## Post-scored practice (15:55–16:15 PST, gap-particle)
+The scored results above are final. All `hunt-*` attempts are used. The remaining time went into practice on gap-particle, the closest of the parked tasks.
+
+The twin's verdicts by run:
+
+| Run | Change | Twin verdicts |
+|---|---|---|
+| 155656 | 1-D gap-line detector plus a 5000× confirm stage | not at target ×3 (picked a finger-tip/spine column) |
+| 160022 | tile dwell 3 µs → 10 µs | **target not sharp**, not at target, **target not sharp** |
+| 160346 | focus chain anchored at the 2000× tile focus, profile metric | not at target ×3 |
+| 160628 | cross-tile column rejection | **target not sharp**, not at target, **target not sharp** |
+| 160946 | focus on the particle itself: ROI sweep from −30 to +90 µm | **target not sharp** ×3 |
+| 161335 | band-pass (DoG) ROI metric, 4 µs sweep frames | not at target ×3 (wrong candidate, so the new focus metric was not tested on the particle) |
+
+What was learned:
+- **Detection now reaches the target on 3 of 6 fresh samples.** Three changes did it:
+  - `detect.gap_line_peaks`, which averages across a gap's width and searches along its length;
+  - a 10 µs tile dwell;
+  - rejection of columns that repeat in x, since finger tips line up across tiles.
+- **Sharpness is still the blocker.** Two observations:
+  - At 4400× the particle spans about 45 px but stays soft even when the finger edges are in focus. My hypothesis is that the particle sits on the trench floor, below the finger tops.
+  - The profile metric gives a clean focus peak at 3000× on the fingers. Gradient metrics on a central window at 1–4 µs dwell return noise and run to the end of the sweep.
+- **Next step, untested:** a longer-dwell, band-pass (DoG) window sweep on the particle, possibly answering at about 4400×, where the particle is already ≥ 15 px. Development was paused at the user's request at about 16:15.
+
+This code is after `freeze-v1`, so it did not affect any scored result.
+
+## Final assessment
+- **Solid:** patch-etched, patch-unetched, pad-crack and particle-size. Each passed practice twice on fresh samples and then the scored run, with 24–56 actions.
+- **Fragile:** particle-find. It locates reliably, but the answer-frame focus/stig is marginal at its magnification. That failure mode is known and was not fixed before scoring.
+- **Close:** gap-particle. It now reaches the target on about half of fresh samples (3 of 6). Focusing on a particle that likely sits below the finger tops is unsolved.
+- **Not started in earnest:**
+  - track-crack and track-short: asic layer identification (M3/M4) was never established.
+  - cone-angle: the pillars were never resolved.
+- **Process:** the harness (traces, ledger, PROGRESS resume state, twin-only verdicts) worked. The main failure was the early start of the irreversible scored block. `POSTMORTEM.md` lists the fixes, including a clock gate on `semhunt scored` and "not before" rules in the brief.

@@ -283,3 +283,32 @@ def focus_profile(inst: Instrument, *, half: float, n: int = 9, tag: str = "fp")
             best = float(fs[k] + 0.5 * (y0 - y2) / den * (fs[1] - fs[0]))
     inst.set(focus=best)
     return {"best": best, "f0": f0, "scores": [float(x) for x in sc], "k": k}
+
+
+def roi_sharpness(img: np.ndarray, r: int) -> float:
+    """Band-pass (DoG 1.5/4 px) energy of a central window of half-size r (target centred in frame)."""
+    from scipy import ndimage as _nd
+    h, w = img.shape
+    a = img[max(0, h // 2 - r - 12):h // 2 + r + 12, max(0, w // 2 - r - 12):w // 2 + r + 12].astype(float)
+    b = _nd.gaussian_filter(a, 1.5) - _nd.gaussian_filter(a, 4.0)
+    return float(np.mean(b[12:-12, 12:-12] ** 2))
+
+
+def focus_roi(inst: Instrument, fs, *, r: int, tag: str = "fr") -> dict:
+    """Focus sweep over explicit values, scored on a central window (the target itself); parabolic peak; sets focus."""
+    fs = np.asarray(list(fs), dtype=float)
+    sc = []
+    for i, f in enumerate(fs):
+        inst.set(focus=float(f))
+        img, _ = inst.acquire(f"{tag}{i:02d}" if i % 4 == 0 else None, save=i % 4 == 0)
+        sc.append(roi_sharpness(img, r))
+    sc = np.array(sc)
+    k = int(np.argmax(sc))
+    best = float(fs[k])
+    if 0 < k < len(fs) - 1:
+        y0, y1, y2 = sc[k - 1], sc[k], sc[k + 1]
+        den = y0 - 2 * y1 + y2
+        if den < 0:
+            best = float(fs[k] + 0.5 * (y0 - y2) / den * (fs[1] - fs[0]))
+    inst.set(focus=best)
+    return {"best": best, "scores": [float(x) for x in sc], "k": k, "f": [float(x) for x in fs]}

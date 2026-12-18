@@ -574,13 +574,16 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     tiles = [t for b in boxes for t in _tiles(b, 0.127 / mag_s)]
     log("tiles", n=len(tiles))
     cands: list[dict] = []
+    f_tile = float(inst.controls.get("focus"))
     for i, (tx, ty) in enumerate(tiles):
         if not inst.can_spend(45, 200):
             break
         tx, ty = ops.clamp_stage(tx, ty)
-        inst.set(stageX=tx, stageY=ty, mag=mag_s, dwell=3e-6)
+        inst.set(stageX=tx, stageY=ty, mag=mag_s, dwell=1e-6)
         if i == 0:
             focus_here(inst, log, half=1.5e-4, n_coarse=5, rounds=0, label="af1")
+            f_tile = float(inst.controls.get("focus"))
+        inst.set(dwell=10e-6)
         img, ro = inst.acquire(f"comb{i}")
         px = float(ro["hfw"]) / img.shape[1]
         for g in detect.gap_particles(img, k=5.0, min_area=max(12, int(0.06e-12 / px**2)), max_area=int(4e-12 / px**2)):
@@ -590,21 +593,58 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
             x, y = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
             cands.append({**g, "x": x, "y": y, "tile": i, "score": g["zmax"] * math.sqrt(g["area"]),
                           "d_m": 2 * math.sqrt(g["area"] / math.pi) * px})
+        for g in detect.gap_line_peaks(img, edge=40)[:3]:
+            x, y = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
+            cands.append({"u": g["u"], "v": g["v"], "x": x, "y": y, "tile": i, "zmax": g["z"], "area": 9,
+                          "score": 2.0 * g["z"], "d_m": 0.5e-6, "line": True})
         log("tile_hits", i=i, top=[{k: c[k] for k in ("x", "y", "zmax", "area", "score")} for c in cands if c["tile"] == i][:3])
+    # Structural rejection across tiles: finger tips / spine edges line up in x at many y.
+    def _col_rep(c):
+        return sum(1 for e in cands if abs(e["x"] - c["x"]) < 1.0e-6 and abs(e["y"] - c["y"]) > 3e-6)
+    n0 = len(cands)
+    cands = [c for c in cands if _col_rep(c) == 0]
+    log("column_reject", before=n0, after=len(cands))
     dedup: list[dict] = []
     for c in sorted(cands, key=lambda c: -c["score"]):
         if all(math.hypot(c["x"] - d["x"], c["y"] - d["y"]) > 2e-6 for d in dedup):
             dedup.append(c)
     if not dedup:
         raise RuntimeError("no gap particle found")
-    best = dedup[0]
+    log.partial = {"x": dedup[0]["x"], "y": dedup[0]["y"]}
+    # Confirm the top candidates at 5000x: a real sub-µm particle is a compact bright blob there.
+    mag_c = 5000.0
+    conf: list[dict] = []
+    for j, c in enumerate(dedup[:3]):
+        if not inst.can_spend(35, 150):
+            break
+        cx, cy = ops.clamp_stage(c["x"], c["y"])
+        inst.set(stageX=cx, stageY=cy, mag=mag_c, dwell=2e-6)
+        img, ro = inst.acquire(f"conf{j}")
+        px = float(ro["hfw"]) / img.shape[1]
+        h, w = img.shape
+        g2 = [g for g in detect.gap_particles(img, sigma=2.0, run_px=61, k=4.5, min_area=max(8, int(0.03e-12 / px**2)),
+                                              max_area=int(1.5e-12 / px**2))
+              if math.hypot(g["u"] - w / 2, g["v"] - h / 2) < 0.3 * w
+              and max(g["w"], g["h"]) / max(min(g["w"], g["h"]), 1) <= 2.0]
+        if g2:
+            g = max(g2, key=lambda g: g["zmax"] * math.sqrt(g["area"]))
+            x, y = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
+            conf.append({**c, "x": x, "y": y, "cscore": g["zmax"] * math.sqrt(g["area"]),
+                         "d_m": 2 * math.sqrt(g["area"] / math.pi) * px})
+        log("confirm", j=j, x=c["x"], y=c["y"], ok=bool(g2), cscore=conf[-1]["cscore"] if g2 else None)
+    pool = sorted(conf, key=lambda c: -c["cscore"]) or dedup[:1]
+    best = pool[0]
+    others = [c for c in pool[1:]] + [c for c in dedup if all(math.hypot(c["x"] - q["x"], c["y"] - q["y"]) > 2e-6 for q in pool)]
     log.partial = {"x": best["x"], "y": best["y"]}
-    log("choice", **{k: best[k] for k in ("x", "y", "zmax", "area", "score", "d_m")}, n=len(dedup))
+    log("choice", **{k: best[k] for k in ("x", "y", "zmax", "area", "score", "d_m")}, n=len(dedup), n_conf=len(conf))
     d = min(max(best["d_m"], 0.4e-6), 1.5e-6)
     mag_ans = min(max(ops.mag_for_size(d, 1 / 20), 4000), 12000)
     bx, by = ops.clamp_stage(best["x"], best["y"])
-    inst.set(stageX=bx, stageY=by, mag=mag_ans / 2, dwell=1e-6)
-    focus_here(inst, log, half=max(6e-5, 830 * 0.127 / (mag_ans / 2) / 1024), n_coarse=9, rounds=1, label="af2")
+    # Focus chain anchored at the sharp 2000x tile focus; profile metric only (2-D gradient chased noise).
+    inst.set(stageX=bx + 6e-6, stageY=by, mag=3000.0, dwell=2e-6, focus=f_tile)
+    fp1 = ops.focus_profile(inst, half=60e-6, n=9, tag="fpa")
+    log("focus_profile", stage="3000x", **fp1)
+    inst.set(stageX=bx, stageY=by, mag=mag_ans / 2)
     img, ro = inst.acquire("mid")
     px = float(ro["hfw"]) / img.shape[1]
     g2 = detect.gap_particles(img, sigma=2.0, run_px=max(41, int(6 * d / px)), min_area=int(0.1 * (d / px) ** 2),
@@ -614,10 +654,17 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     if g2:
         g = max(g2, key=lambda g: g["zmax"] * math.sqrt(g["area"]))
         bx, by = ops.pix_to_stage(g["u"], g["v"], ro, img.shape)
-        log("recentre_mid", u=g["u"], v=g["v"], x=bx, y=by)
-    inst.set(stageX=bx + 6e-6, stageY=by, mag=mag_ans)  # focus beside the target (no dose on it)
-    fp = ops.focus_profile(inst, half=40e-6, n=9, tag="fp")
-    log("focus_profile", **fp)
+        d = min(max(2 * math.sqrt(g["area"] / math.pi) * px, 0.3e-6), 1.5e-6)
+        log("recentre_mid", u=g["u"], v=g["v"], x=bx, y=by, d_um=d * 1e6)
+    # The particle sits on the trench floor, below the finger tops: focus on the particle itself.
+    inst.set(stageX=bx, stageY=by, mag=mag_ans / 2, dwell=4e-6)
+    fc = float(inst.controls.get("focus"))
+    r_mid = int(min(120, max(30, 2.5 * d / (0.127 / (mag_ans / 2) / 1024))))
+    fr1 = ops.focus_roi(inst, np.arange(fc - 30e-6, fc + 91e-6, 10e-6), r=r_mid, tag="fr")
+    log("focus_roi", stage="mid", r=r_mid, **fr1)
+    inst.set(mag=mag_ans)
+    fr2 = ops.focus_roi(inst, np.arange(fr1["best"] - 8e-6, fr1["best"] + 8.1e-6, 4e-6), r=min(200, 2 * r_mid), tag="fr2")
+    log("focus_roi", stage="ans", **fr2)
     inst.set(stageX=bx, stageY=by)
     img, ro = answer_frame(inst, log)
     px = float(ro["hfw"]) / img.shape[1]
@@ -637,7 +684,7 @@ def gap_particle(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
     # Practice 14:45: the target verdict was "not sharp" at finger-top focus; the particle may sit deeper in the
     # trench. Alternatives: same spot, focus ±25 µm (WD larger = deeper).
     f = float(inst.controls.get("focus"))
-    alts = [{"x": x, "y": y, "focus": f + 25e-6}, {"x": x, "y": y, "focus": f - 25e-6}]
+    alts = [{"x": x, "y": y, "focus": f + 10e-6}, {"x": x, "y": y, "focus": f - 10e-6}]
     return {"answer": {"x": x, "y": y}, "alts": alts}
 
 
