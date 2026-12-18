@@ -72,5 +72,7 @@ The code in this repository is under the [MIT License](LICENSE). The vendored `s
 ## Credits
 
 - The Virtual SEM and the `semtwin` client are by Diogo Aguiam and Joana Santos (INL, International Iberian Nanotechnology Laboratory), distributed under CeCILL-B. See [vendor/](vendor/).
+- **Sponsors whose tools we used:** [Anthropic](https://www.anthropic.com/) (the agent was built and driven with Claude Code), [Valency](https://www.valency.io/) (the literature MCP behind the first agent's [claim ledger](https://github.com/course-to-fine/sem-defect-hunt-agent/blob/main/docs/research/valency-literature.md)), and INL / Bracara Photonics (the Virtual SEM).
+- Thanks to all [MLM3 sponsors and supporters](https://kaliningroup.github.io/mic_hackathon_3/sponsors/). Listing them does not mean we used their products.
 - Thanks to Teresa Head-Gordon (Chemistry, UC Berkeley), John Brewer (Astrophysics, San Francisco State University) and Raymond Esquerra (Chemistry, San Francisco State University), and to the MLM3 organizers.
 - Author: [Brent Thorne](https://fractalclockwork.github.io/). The agent was built with Claude Code.
