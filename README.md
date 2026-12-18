@@ -27,6 +27,7 @@ Each scored verdict, read as analysis (details in [FINAL_REPORT.md](FINAL_REPORT
 | [FINAL_REPORT.md](FINAL_REPORT.md) | Per-task results, what worked, what did not |
 | [POSTMORTEM.md](POSTMORTEM.md) | Why the scored runs started 68 minutes early, and the fixes |
 | [ADDENDUM.md](ADDENDUM.md) | Post-run practice probes that re-check the postmortem's claims |
+| [POSTSCRIPT.md](POSTSCRIPT.md) | Last experiment, final practice standing, and where the project stops |
 | [PROMPT.md](PROMPT.md) | The brief the agent ran under (six-hour autonomous run) |
 | [PROGRESS.md](PROGRESS.md) | The agent's resume file, as it stood at the end of the run |
 | [docs/OPERATOR_RUNBOOK.md](docs/OPERATOR_RUNBOOK.md) | Procedure for human-driven practice probes |
