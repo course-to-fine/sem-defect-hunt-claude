@@ -1,0 +1,220 @@
+{
+  "query": "backscattered electron imaging of buried subsurface interconnects integrated circuit higher beam energy",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8056,
+  "spread": 0.0104,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "28248420",
+      "base_id": "28248420",
+      "title": "About the information depth of backscattered electron imaging.",
+      "abstract": "The information depth of imaging with backscattered electrons in the scanning electron microscope was measured directly by comparison of a planar view of a steel sample with buried precipitates with an image of a section cut through precipitates by means of a Focused Ion Beam attachment. The information depth was determined across the electron energy range of units of keV and the results were compared with information depths calculated from two published equations and simulated using widely available Monte Carlo-based software. Recommendations are given for routine estimations of BSE information depths.",
+      "categories": [
+        "Backscattered electrons",
+        "information depth",
+        "penetration of electrons"
+      ],
+      "datestamp": "2019-11-20",
+      "doi": "10.1111/jmi.12542",
+      "authors": [
+        "Pi\u0148os, J",
+        "Mikmekov\u00e1, \u0160",
+        "Frank, L"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8055939631370729,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8055939631370729,
+      "dates": {
+        "first_available": {
+          "value": "2017-03-01",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8056,
+      "match_quality": "good",
+      "citation_count": 34,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28248420/"
+    },
+    {
+      "id": "93305",
+      "base_id": "93305",
+      "title": "Visualization of subsurface structures in cells and tissues by backscattered electron imaging.",
+      "abstract": "A fraction of the beam electrons which interact with a specimen scatter back. The number of backscattered electrons (BE's) increases with the atomic number of the elements encountered. Cell and tissue structures lacking a heavy metal content yield few BE's compared to structures affixed with heavy metals, either vitally or by means of staining methods applied after fixation. The BE imaging mode of a scanning electron microscope (SEM) provides an intensity map of the BE yield from the specimen. BE imaging of selectively stained structures in cells and tissues renders these structures visible in contrast to the unstained surround. Since BE's can emerge from a significant depth within the material, BE imaging can be used to view such heavy metal stained structures beneath intact cell surfaces. The microcontours of the overlying surface can be viewed concurrently by using the surface scanning (i.e., the secondary electron imaging; SEI) mode of the microscope. Methods for selectively contrasting subsurface structures can be adapted from existing light microscope (LM) and transmission electron microscope (TEM) methods. Staining methods have been devised for subsurface viewing of cell organelles, including nuclei, mitochondria, peroxisomes, lysosomes, and phagosomes. A physical model is presented which describes these observations and suggests future possible trends in this subject. Specifically the image contrast and resolution are described in terms of the physical properties of the stain and specimen and of the SEM operating conditions of energy and current. Finally a summary of instrumentation considerations describes present and potential BE detectors, their ancillary electronics, and image processing.",
+      "categories": [],
+      "datestamp": "1980-03-27",
+      "doi": "",
+      "authors": [
+        "Becker, R P",
+        "Sogard, M"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8041627088560654,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8041627088560654,
+      "dates": {
+        "first_available": {
+          "value": "1979",
+          "precision": "year",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8042,
+      "match_quality": "good",
+      "citation_count": 53,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/93305/"
+    },
+    {
+      "id": "30277195",
+      "base_id": "30277195",
+      "title": "Secondary Electron Energy Contrast of Localized Buried Charge in Metal-Insulator-Silicon Structures.",
+      "abstract": "This paper presents a new method for creating and monitoring controlled localized negatively charged regions inside insulators with a scanning electron microscope (SEM). A localized buried charged region is created and observed close to the point where a high voltage primary beam (10 kV) strikes a metal-insulator-silicon specimen. The amount of buried charge within the insulator at any given moment can be dynamically monitored by detecting the appearance of a second peak in the secondary electron (SE) energy spectrum. SE energy spectral signals were obtained through the use of a compact high signal-to-noise energy analyzer attachment that was fitted on to the SEM specimen stage. An electrostatic model, together with Monte Carlo simulations, is presented to explain how the SE charge contrast effect functions. This model is then experimentally confirmed by using the SE energy spectral signal induced by a gallium ion beam inside a dual focused ion beam-SEM instrument.",
+      "categories": [
+        "buried charge",
+        "metal\u2013insulator\u2013semiconductor",
+        "scanning electron microscope",
+        "secondary electrons",
+        "toroidal analyzer"
+      ],
+      "datestamp": "2018-12-11",
+      "doi": "10.1017/S1431927618015052",
+      "authors": [
+        "Srinivasan, Avinash",
+        "Han, Weiding",
+        "Khursheed, Anjam"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7910205710627991,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7910205710627991,
+      "dates": {
+        "first_available": {
+          "start": "2018-10-01",
+          "end": "2018-10-02",
+          "precision": "range",
+          "basis": "combined_evidence"
+        }
+      },
+      "relevance_score": 0.791,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30277195/"
+    },
+    {
+      "id": "11419875",
+      "base_id": "11419875",
+      "title": "Spatial resolution and energy filtering of backscattered electron images in scanning electron microscopy.",
+      "abstract": "Numerical simulations of energy filtering effects on backscattered electron images of semiconductor multilayers are reported. The theoretical investigation has been performed for a wide range of energies, 1-40 keV, and for beam incidence angles between 90 degrees (normal incidence) and 20 degrees. Quite a general purpose of this research concerns the investigation of the optimum energy conditions and of their implications. It will be shown that the optimum energy defines an operating context suitable to ensure a compositional contrast enhancement; i.e. a minimum threshold current and a maximum resolution, without energy filtering, independent of the beam incidence angle. This optimum energy, depending on the specimen and its details, is, however, of the order of a few keV or less for specimen details having a size of the order of few nm. When the performance of the electron gun does not allow to work at low energy it is necessary to operate at an energy higher than the optimum one, the energy filtering can produce positive effects. Yet in those circumstances there is an optimum energy loss window suitable to minimise the threshold current. It spreads from 10-30%, depending on the primary energy and size of the compositional detail, for normal incidence, to a few per cent for high incidence angles and high energy. The simulation results for these last conditions are in agreement with the well-known experimental results obtained with the low-loss methods.",
+      "categories": [],
+      "datestamp": "2001-07-12",
+      "doi": "",
+      "authors": [
+        "Merli, P G",
+        "Migliori, A",
+        "Morandi, V",
+        "Rosa, R"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7881009049724294,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7881009049724294,
+      "dates": {
+        "first_available": {
+          "value": "2001-07",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7881,
+      "match_quality": "good",
+      "citation_count": 15,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11419875/"
+    },
+    {
+      "id": "18163754",
+      "base_id": "18163754",
+      "title": "Transient of scanning electron microscopic images for a buried microstructure in insulators.",
+      "abstract": "We clarify the transient process and its mechanism of scanning electron microscope (SEM) images of a trench microstructure buried in insulators. First, interface charges of primary electrons trapped on the trench are derived from the charging model of a capacitor considering the electron beam induced current, and the surface potential is therefore assumed. The SEM signal current is then determined from its simplified relation with the surface potential. Calculated profiles of the secondary electron (SE) signal current and their time-evolution behaviors can well fit the transient of the experimental SEM images. Results show that the variation of the surface potential due to the transient interface charges and the effect of SE redistribution result in transients of the SEM imaging signal and the image width of the buried trench.",
+      "categories": [],
+      "datestamp": "2008-03-14",
+      "doi": "10.1063/1.2823738",
+      "authors": [
+        "Zhang, Hai-Bo",
+        "Li, Dao-Yu",
+        "Li, Wei-Qin"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7871750703836452,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7871750703836452,
+      "dates": {
+        "first_available": {
+          "value": "2007-12",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7872,
+      "match_quality": "good",
+      "citation_count": 4,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18163754/"
+    },
+    {
+      "id": "11587322",
+      "base_id": "11587322",
+      "title": "Application of the low-loss scanning electron microscope image to integrated circuit technology. Part 1--Applications to accurate dimension measurements.",
+      "abstract": "Scanning electron microscopes (SEMs) are the most extensively used tools for dimensional metrology and defect inspection for integrated circuit technologies with 180 nm and smaller features. Currently, almost all SEMs are designed to collect as many secondary and backscattered electrons as possible. These signals are mainly secondary electrons (SE1, SE2, and SE3) detected with various detection schemes. To facilitate the electron collection, very strong electric and magnetic fields are applied not just in the path of the primary electron beam but to the emerging electrons as well. These new systems provide strong signals, thus better signal-to-noise ratio, and thus resulting in higher throughput than older ones. On the other hand, the use of secondary electrons means that measurement results are much more prone to the detrimental effects of electron beam interactions, sample charging, and sample contamination than measurements with higher-energy backscattered electrons. The use of backscattered electrons, especially low-loss electrons (LLE), can provide better surface sensitivity, edge accuracy, and repeatability, possibly at the expense of measurement speed. This two-part study investigates the benefits and drawbacks of low-loss electron imaging to edge characterization for dimensional metrology and enhancement of fine surface features done through filtration or separation of the generated LLE signal and the use of energy-dependent signals. Part 1 reviews and illustrates the potential for accurate dimensional measurements at low accelerating voltage by LLE, and Part 2 will concentrate on the enhancement of surface features in chemical-mechanically planarized specimens with the use of a novel LLE detector.",
+      "categories": [],
+      "datestamp": "2001-11-01",
+      "doi": "",
+      "authors": [
+        "Postek, M T",
+        "Vlad\u00e1r, A E",
+        "Wells, O C",
+        "Lowney, J L"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7868350013977409,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7868350013977409,
+      "dates": {
+        "first_available": {
+          "start": "2001-09-01",
+          "end": "2001-10-31",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7868,
+      "match_quality": "good",
+      "citation_count": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11587322/"
+    }
+  ],
+  "_meta": {
+    "request_id": "c724f19ed62c484681476f7b80f9351b",
+    "tool": "semantic_search_papers",
+    "duration_ms": 599,
+    "server_version": "0.12.6",
+    "db_duration_ms": 599
+  }
+}

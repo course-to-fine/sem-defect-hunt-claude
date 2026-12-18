@@ -1,0 +1,234 @@
+{
+  "query": "measuring sidewall angle of nanostructures from tilted SEM images",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8145,
+  "spread": 0.0095,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "24266186",
+      "base_id": "24266186",
+      "title": "A technique for the non-destructive EUV mask sidewall angle measurement using scanning electron microscope.",
+      "abstract": "EUV mask absorber sidewall angle should be measured for mask Optical Proximity Correction and shadow effect estimation. Hence, verifying the three-dimensional profile of mask topography has become a challenge in EUV mask inspection. This paper evaluates EUV mask sidewall angle measurement by Field-Emission Critical Dimension (CD)-Scanning Electron Microscope (SEM) using JEOL JSM-7401F. SEM only produces two-dimensional gray images. Forming three-dimensional profiles from these images is a critical requirement for the sidewall angle measurement. To obtain three-dimensional information, absorber edge width has to be measured first to measure sidewall angle. We can calculate absorber sidewall angle with the exactly measured edge width and absorber height. Edge width narrows with steeper sidewall angle. We used the image processing function of Matlab to obtain absorber edge width accurately. In the end, every measured sidewall angle was compared to Transmission Electron Microscope (TEM) images to evaluate the validity of SEM results. Measured sidewall angles by SEM and TEM cross-section images have average tolerances of 0.62 degrees.",
+      "categories": [],
+      "datestamp": "2013-12-18",
+      "doi": "",
+      "authors": [
+        "Lee, Sangheon",
+        "Lee, Junhwan",
+        "Ban, Sanghyun",
+        "Oh, Hye-Keun",
+        "Nam, Byungho",
+        "Kim, Sangpyo",
+        "Yim, Donggyu",
+        "Kim, Ohyun"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8145020272621063,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8145020272621063,
+      "dates": {
+        "first_available": {
+          "value": "2013-12",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8145,
+      "match_quality": "good",
+      "citation_count": 3,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24266186/"
+    },
+    {
+      "id": "29947334",
+      "base_id": "29947334",
+      "title": "Length measurement and spatial orientation reconstruction of single nanowires.",
+      "abstract": "The accurate determination of the geometrical features of quasi one-dimensional nanostructures is mandatory for reducing errors and improving repeatability in the estimation of a number of geometry-dependent properties in nanotechnology. In this paper a method for the reconstruction of length and spatial orientation of single nanowires (NWs) is presented. Those quantities are calculated from a sequence of scanning electron microscope (SEM) images taken at different tilt angles using a simple 3D geometric model. The proposed method is evaluated on a collection of SEM images of single GaAs NWs. It is validated through the reconstruction of known geometric features of a standard reference calibration pattern. An overall uncertainty of about 1% in the estimated length of the NWs is achieved.",
+      "categories": [],
+      "datestamp": "2026-05-09",
+      "doi": "10.1088/1361-6528/aacf54",
+      "authors": [
+        "Prestopino, G",
+        "Orsini, A",
+        "Falconi, C",
+        "Bietti, S",
+        "Verona-Rinati, G",
+        "Caselli, F",
+        "Bisegna, P"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8140213706151783,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8140213706151783,
+      "dates": {
+        "first_available": {
+          "value": "2018-06-27",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.814,
+      "match_quality": "good",
+      "citation_count": 1,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29947334/"
+    },
+    {
+      "id": "31563080",
+      "base_id": "31563080",
+      "title": "Exploring the accurate size measurement method for two typical nanostructures basing on SEM imaging.",
+      "abstract": "The accurate size measurement has been necessary in modern nanotechnology /semiconductor industry. Based on a sophisticated Monte Carlo scanning electron microscope simulation tool, gold nanorods and the silicon trapezoidal line, two commonly used nanostructures, were studied for aspect ratio and linewidth measurements, respectively. Accurate measurement for aspect ratio is significant for the optical property of gold nanorods. This work adopted an image-based method with a Monte Carlo simulation to obtain an accurate value of the aspect ratio. In the case of 10% division interval, it was found that if the distances at 40% and 50% of the height of the two peaks in a line-scan profile are respectively taken as the lengths of long axis and short axis of nanorod, the aspect ratio can be obtained with minimum error. Besides, a systematic calculation of bias for top-CD and bottom-CD was performed for a silicon trapezoidal line under various parameters. Calculation results show that the bias for bottom-CD is less than that for top-CD due to side wall angle. The bias increases with side wall angle and primary electron energy, but decreases with width of trapezoid top surface.",
+      "categories": [
+        "Linewidth",
+        "Monte Carlo simulation",
+        "Nanorods",
+        "Size measurement"
+      ],
+      "datestamp": "2019-10-25",
+      "doi": "10.1016/j.micron.2019.102756",
+      "authors": [
+        "Zhang, Peng"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8058294800809369,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8058294800809369,
+      "dates": {
+        "first_available": {
+          "value": "2019-09-20",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8058,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31563080/"
+    },
+    {
+      "id": "31109392",
+      "base_id": "31109392",
+      "title": "Estimating Step Heights from Top-Down SEM Images.",
+      "abstract": "Scanning electron microscopy (SEM) is one of the most common inspection methods in the semiconductor industry and in research labs. To extract the height of structures using SEM images, various techniques have been used, such as tilting a sample, or modifying the SEM tool with extra sources and/or detectors. However, none of these techniques focused on extraction of height information directly from top-down images. In this work, using Monte Carlo simulations, we studied the relation between step height and the emission of secondary electrons (SEs) resulting from exposure with primary electrons at different energies. It is found that part of the SE signal, when scanning over a step edge, is determined by the step height rather than the geometry of the step edge. We present a way to quantify this, arriving at a method to determine the height of structures from top-down SEM images. The method is demonstrated on three different samples using two different SEM tools, and atomic force microscopy is used to measure the step height of the samples. The results obtained are in qualitative agreement with the results from the Monte Carlo simulations.",
+      "categories": [
+        "3D topography",
+        "Monte Carlo simulations",
+        "SEM",
+        "height measurement",
+        "top-down inspection"
+      ],
+      "datestamp": "2019-07-23",
+      "doi": "10.1017/S143192761900062X",
+      "authors": [
+        "Arat, Kerim Tugrul",
+        "Bolten, Jens",
+        "Zonnevylle, Aernout Christiaan",
+        "Kruit, Pieter",
+        "Hagen, Cornelis Wouter"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.798315931706977,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.798315931706977,
+      "dates": {
+        "first_available": {
+          "value": "2019-05-21",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7983,
+      "match_quality": "good",
+      "citation_count": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31109392/"
+    },
+    {
+      "id": "18302218",
+      "base_id": "18302218",
+      "title": "Three-dimensional image correction of tilted samples through coordinate transformation.",
+      "abstract": "In scanned probe measurements of micrometer- or nanometer-scale lines, it is nearly impossible to maintain the sample in a perfectly level position, and even a small amount of tilt can contribute to the accuracy of the result of the measure such as linewidth or step height. The current practice in image processing to deal with this problem is to conduct a line-by-line analysis to find the best fit of the substrate profile and subtract this background from all data points, thus describing 3D plane turns as a series of lines and processing them in succession in the x- or y-direction. In this paper a coordinate transformation method is proposed. The new coordinate system can be established on the basis of the inclined angle of the sample as well as the translation of three axes between the old coordinate system and the new coordinate system. The method can mathematically derive and hence correct all tilts around the x-, y- and z-axes and produce a leveled image simultaneously. Feature dimensions such as width, height, sidewall angle and pitch are calculated on the basis of simulated images using the coordinate transformation method and other methods. The result shows the advantage of the proposed method.",
+      "categories": [],
+      "datestamp": "2008-05-09",
+      "doi": "10.1002/sca.20092",
+      "authors": [
+        "Fu, Joseph",
+        "Chu, Wei",
+        "Dixson, Ronald",
+        "Vorburger, Theodore"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7923466334527277,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7923466334527277,
+      "dates": {
+        "first_available": {
+          "start": "2008-01-01",
+          "end": "2008-02-29",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7923,
+      "match_quality": "good",
+      "citation_count": 9,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18302218/"
+    },
+    {
+      "id": "24739789",
+      "base_id": "24739789",
+      "title": "3D nanostructure reconstruction based on the SEM imaging principle, and applications.",
+      "abstract": "This paper addresses a novel 3D reconstruction method for nanostructures based on the scanning electron microscopy (SEM) imaging principle. In this method, the shape from shading (SFS) technique is employed, to analyze the gray-scale information of a single top-view SEM image which contains all the visible surface information, and finally to reconstruct the 3D surface morphology. It offers not only unobstructed observation from various angles but also the exact physical dimensions of nanostructures. A convenient and commercially available tool (NanoViewer) is developed based on this method for nanostructure analysis and characterization of properties. The reconstruction result coincides well with the SEM nanostructure image and is verified in different ways. With the extracted structure information, subsequent research of the nanostructure can be carried out, such as roughness analysis, optimizing properties by structure improvement and performance simulation with a reconstruction model. Efficient, practical and non-destructive, the method will become a powerful tool for nanostructure surface observation and characterization.",
+      "categories": [
+        "Nanostructures"
+      ],
+      "datestamp": "2015-09-24",
+      "doi": "10.1088/0957-4484/25/18/185705",
+      "authors": [
+        "Zhu, Fu-Yun",
+        "Wang, Qi-Qi",
+        "Zhang, Xiao-Sheng",
+        "Hu, Wei",
+        "Zhao, Xin",
+        "Zhang, Hai-Xia"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7890029456408648,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7890029456408648,
+      "dates": {
+        "first_available": {
+          "value": "2014-04-16",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.789,
+      "match_quality": "good",
+      "citation_count": 72,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24739789/"
+    }
+  ],
+  "_meta": {
+    "request_id": "e234673c8b3e424ab0ae21fe1c72f8d7",
+    "tool": "semantic_search_papers",
+    "duration_ms": 738,
+    "server_version": "0.12.6",
+    "db_duration_ms": 737
+  }
+}

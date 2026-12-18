@@ -1,0 +1,236 @@
+{
+  "query": "SEM critical dimension metrology edge detection threshold linescan algorithm bias",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8126,
+  "spread": 0.0144,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "12926608",
+      "base_id": "12926608",
+      "title": "Experimental resolution measurement in critical dimension scanning electron microscope metrology.",
+      "abstract": "By applying the basic principles of metrology we discuss how to define the standards that any experimental method to measure resolution has to obey. Our results clearly indicate the need to apply a calibration procedure when designing algorithms to estimate resolution to satisfy accuracy requirements. Similarly, the precision of an algorithm has to be clearly specified. We compare here the performances of a variety of commonly used implementations of published methods, with that of an algorithm based on an approach known to be reliable. Our results confirm that when an algorithm is designed with the clear intent of satisfying metrology requirements, it demonstrates excellent accuracy, precision, and lack of sensitivity to the noise level, as is desirable. As a consequence, the algorithm will have the ability to measure accurately the point spread function convoluted in the image, thus paving the way for quantitative deconvolution techniques.",
+      "categories": [],
+      "datestamp": "2003-10-09",
+      "doi": "",
+      "authors": [
+        "Lorusso, G F",
+        "Joy, D C"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8125765718581951,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8125765718581951,
+      "dates": {
+        "first_available": {
+          "start": "2003-07-01",
+          "end": "2003-08-31",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8126,
+      "match_quality": "good",
+      "citation_count": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12926608/"
+    },
+    {
+      "id": "22887037",
+      "base_id": "22887037",
+      "title": "Monte Carlo simulation of CD-SEM images for linewidth and critical dimension metrology.",
+      "abstract": "In semiconductor industry, strict critical dimension control by using a critical dimension scanning electron microscope (CD-SEM) is an extremely urgent task in near-term years. A Monte Carlo simulation model for study of CD-SEM image has been established, which is based on using Mott's cross section for electron elastic scattering and the full Penn dielectric function formalism for electron inelastic scattering and the associated secondary electron (SE) production. In this work, a systematic calculation of CD-SEM line-scan profiles and 2D images of trapezoidal Si lines has been performed by taking into account different experimental factors including electron beam condition (primary energy, probe size), line geometry (width, height, foot/corner rounding, sidewall angle, and roughness), material properties, and SE signal detection. The influences of these factors to the critical dimension metrology are investigated, leading to build a future comprehensive model-based library.",
+      "categories": [],
+      "datestamp": "2013-09-27",
+      "doi": "10.1002/sca.21042",
+      "authors": [
+        "Li, Y G",
+        "Zhang, P",
+        "Ding, Z J"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8015912724828912,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8015912724828912,
+      "dates": {
+        "first_available": {
+          "value": "2012-08-09",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8016,
+      "match_quality": "good",
+      "citation_count": 46,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22887037/"
+    },
+    {
+      "id": "2311.14947v1",
+      "base_id": "2311.14947",
+      "title": "Application of Machine Learning Method to Model-Based Library Approach to Critical Dimension Measurement by CD-SEM",
+      "abstract": "The model-based library (MBL) method has already been established for the accurate measurement of critical dimension (CD) of semiconductor linewidth from a critical dimension scanning electron microscope (CD-SEM) image. In this work the MBL method has been further investigated by combing the CD-SEM image simulation with a neural network algorithm. The secondary electron linescan profiles were calculated at first by a Monte Carlo simulation method, enabling to obtain the dependence of linescan profiles on the selected values of various geometrical parameters (e.g., top CD, sidewall angle and height) for Si and Au trapezoidal line structures. The machine learning methods have then been applied to predicate the linescan profiles from a randomly selected training set of the calculated profiles. The predicted results agree very well with the calculated profiles with the standard deviation of 0.1% and 6% for the relative error distributions of Si and Au line structures, respectively. This result shows that the machine learning methods can be practically applied to the MBL method for the purpose of reducing the library size, accelerating the construction of the MBL database and enriching the content of an available MBL database.",
+      "categories": [
+        "physics.comp-ph"
+      ],
+      "datestamp": "2023-11-28",
+      "doi": "",
+      "authors": [
+        "P. Guo",
+        "H. Miao",
+        "Y.B. Zou",
+        "S.F. Mao",
+        "Z.J. Ding"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7934630861846335,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7934630861846335,
+      "dates": {
+        "first_available": {
+          "value": "2023-11-25",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2023-11-25",
+      "relevance_score": 0.7935,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://arxiv.org/abs/2311.14947"
+    },
+    {
+      "id": "25747180",
+      "base_id": "25747180",
+      "title": "Scanning electron microscope measurement of width and shape of 10nm patterned lines using a JMONSEL-modeled library.",
+      "abstract": "The width and shape of 10nm to 12 nm wide lithographically patterned SiO2 lines were measured in the scanning electron microscope by fitting the measured intensity vs. position to a physics-based model in which the lines' widths and shapes are parameters. The approximately 32 nm pitch sample was patterned at Intel using a state-of-the-art pitch quartering process. Their narrow widths and asymmetrical shapes are representative of near-future generation transistor gates. These pose a challenge: the narrowness because electrons landing near one edge may scatter out of the other, so that the intensity profile at each edge becomes width-dependent, and the asymmetry because the shape requires more parameters to describe and measure. Modeling was performed by JMONSEL (Java Monte Carlo Simulation of Secondary Electrons), which produces a predicted yield vs. position for a given sample shape and composition. The simulator produces a library of predicted profiles for varying sample geometry. Shape parameter values are adjusted until interpolation of the library with those values best matches the measured image. Profiles thereby determined agreed with those determined by transmission electron microscopy and critical dimension small-angle x-ray scattering to better than 1 nm.",
+      "categories": [
+        "Critical dimension (CD)",
+        "Critical dimension small angle x-ray scattering (CD-SAXS)",
+        "Dimensional metrology",
+        "Model-based dimensional metrology",
+        "Scanning electron microscopy (SEM)",
+        "Simulation",
+        "Transmission electron microscopy (TEM)"
+      ],
+      "datestamp": "2015-08-20",
+      "doi": "10.1016/j.ultramic.2015.01.004",
+      "authors": [
+        "Villarrubia, J S",
+        "Vlad\u00e1r, A E",
+        "Ming, B",
+        "Kline, R J",
+        "Sunday, D F",
+        "Chawla, J S",
+        "List, S"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7929750137430552,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7929750137430552,
+      "dates": {
+        "first_available": {
+          "value": "2015-02-20",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.793,
+      "match_quality": "good",
+      "citation_count": 127,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25747180/"
+    },
+    {
+      "id": "31421625",
+      "base_id": "31421625",
+      "title": "Conventional vs. model-based measurement of patterned line widths from scanning electron microscopy profiles.",
+      "abstract": "Scanning electron microscopy (SEM) is a practical tool to determine the dimensions of nanometer-scale features. Conventional width measurements use arbitrary criteria, e.g., a 50\u202f% threshold crossing, to assign feature boundaries in the measured SEM intensity profile. To estimate the errors associated with such a procedure, we have simulated secondary electron signals from a suite of line shapes consisting of 30\u00a0nm tall silicon lines with varying width, sidewall angle, and corner rounding. Four different inelastic scattering models were employed in Monte Carlo simulations of electron transport to compute secondary electron image intensity profiles for each of the shapes. The 4 models were combinations of dielectric function theory with either the single-pole approximation (SPA) or the full Penn algorithm (FPA), and either with or without Auger electron emission. Feature widths were determined either by the conventional threshold method or by the model-based library (MBL) method, which is a fit of the simulated profiles to the reference model (FPA + Auger). On the basis of these comparisons we estimate the error in the measured width of such features by the conventional procedure to be as much as several nanometers. A 1\u00a0nm difference in the size of, e.g., a nominally 10\u00a0nm transistor gate would substantially alter its electronic properties. Thus, the conventional measurements do not meet the contemporary requirements of the semiconductor industry. In contrast, MBL measurements employing models with varying accuracy differed one from another by less than 1\u00a0nm. Thus, a MBL measurement is preferable in the nanoscale domain.",
+      "categories": [
+        "Critical dimension (CD)",
+        "Inelastic scattering",
+        "JMONSEL",
+        "Low-energy electron transport",
+        "Monte Carlo simulation",
+        "Nanometer scale dimensional metrology",
+        "SEM"
+      ],
+      "datestamp": "2025-05-30",
+      "doi": "10.1016/j.ultramic.2019.112819",
+      "authors": [
+        "Salvat-Pujol, Francesc",
+        "Villarrubia, John S"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7903299964090009,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7903299964090009,
+      "dates": {
+        "first_available": {
+          "value": "2019-07-31",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7903,
+      "match_quality": "good",
+      "citation_count": 13,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31421625/"
+    },
+    {
+      "id": "36743030",
+      "base_id": "36743030",
+      "title": "Canny Algorithm Enabling Precise Offline Line Edge Roughness Acquisition in High-Resolution Lithography.",
+      "abstract": "The line edge roughness (LER) is one of the most critical indicators of photoresist imaging performance, and its measurement using a reliable method is of great significance for lithography. However, most studies only investigate photoresist resolution and sensitivity because LER measurements require an expensive and not widely available critical dimension scanning electron microscopy (SEM) technology; thus, the imaging performance of photoresist has not been adequately evaluated. Here, we report an image processing software developed for offline calculation of LER that can analyze lithographic patterns with resolutions up to \u223c15 nm. This software can effectively process all graphic files obtained from commonly used SEM machines by utilizing the adjustable double threshold. To realize the effective detection of high-resolution patterns in advanced lithography, we used SEM images generated from extreme ultraviolet and electron beam lithography to develop and validate the software's graphic recognition algorithm. This image processing software can process typical SEM images and produce reliable LER in an efficient and user-friendly manner, constituting a powerful tool for promoting the development of high-performance photoresist materials.",
+      "categories": [],
+      "datestamp": "2023-02-07",
+      "doi": "10.1021/acsomega.2c06769",
+      "authors": [
+        "Hu, Ziyu",
+        "Zhao, Rongbo",
+        "Wang, Xiaolin",
+        "Tao, Peipei",
+        "Wang, Qianqian",
+        "Wang, Yimeng",
+        "Xu, Hong",
+        "He, Xiangming"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7899386539486495,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7899386539486495,
+      "dates": {
+        "first_available": {
+          "value": "2023-01-18",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7899,
+      "match_quality": "good",
+      "citation_count": 16,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36743030/"
+    }
+  ],
+  "_meta": {
+    "request_id": "d270955ffe06461395bba602fa9b821a",
+    "tool": "semantic_search_papers",
+    "duration_ms": 714,
+    "server_version": "0.12.6",
+    "db_duration_ms": 714
+  }
+}

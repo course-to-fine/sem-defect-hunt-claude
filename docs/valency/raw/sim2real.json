@@ -1,0 +1,236 @@
+{
+  "query": "simulated SEM images domain gap noise model realistic simulation training",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8217,
+  "spread": 0.0107,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "41134156",
+      "base_id": "41134156",
+      "title": "Domain-specific simulated data enhances knife-mark noise suppression in microscopy images of materials.",
+      "abstract": "Accurate quantitative analysis of material microstructures from images is often hindered by noise and artifacts generated during sample preparation. While deep learning is a promising approach for this challenge, preparing the large amount of 'supervised data' (labeled real images) required for training poses a significant barrier in material science. This study proposes and validates a simulation-driven learning paradigm where a deep learning model is trained exclusively on simulated images that mimic the key features of target structures and noise, serving as a powerful solution to this data scarcity problem. As a specific case study, we applied this paradigm to the removal of 'knife-mark noise' from cross-sectional images of rubber materials to enable accurate filler region segmentation. In evaluations using simulated data, the proposed method showed superior performance across all the metrics (PSNR, SSIM, and MAE) compared with conventional methods such as the median filter and TV reconstruction, as well as a U-Net model trained on general-purpose Gaussian noise. More importantly, the model also performed effectively on real images, despite being trained solely on simulated data. It successfully removed both knife-marks and material-derived background textures, which demonstrates the viability of simulation-driven learning to overcome the need for manually annotated datasets. This work highlights the power of task-specific simulations as a practical alternative to manual data annotation in quantitative materials analysis.",
+      "categories": [
+        "deep learning",
+        "image processing",
+        "knife-mark noise",
+        "rubber materials"
+      ],
+      "datestamp": "2026-08-13",
+      "doi": "10.1093/jmicro/dfaf049",
+      "authors": [
+        "Suzuki, Masato",
+        "Igarashi, Yasuhiko"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8217237381097292,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8217237381097292,
+      "dates": {
+        "first_available": {
+          "value": "2026-08-01",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8217,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41134156/"
+    },
+    {
+      "id": "41129660",
+      "base_id": "41129660",
+      "title": "Efficient and Robust SEM Image Denoising for Wafer Defect Inspection.",
+      "abstract": "Noise in scanning electron microscopy (SEM) often obscures details critical for accurate wafer defect inspection. Deep learning-based denoising methods have been widely used to address this problem, but they have two major limitations in SEM image denoising: lack of both efficient and powerful denoising methods, and poor generalization to image structures that are unseen during training. To this end, we propose Relaxed Noise2Noise with Input dropout (ReNIn), which includes components that address the above two issues. Firstly, our Relaxed Noise2Noise framework provides a much better trade-off between denoising performance and training data collection cost; namely, it shows nearly on-par denoising performance with much lower data collection cost than ordinary supervised learning-based methods. Secondly, we propose to apply the input dropout to boost generalization ability. It improves the performance of the images that are structurally different from the training images without compromising the performance of the normally structured images, thereby increasing the overall denoising performance. Consequently, our method supports downstream inspection tasks by reducing the failure rate in circle detection, which is a critical preprocessing step for circle-shaped product analysis. Overall, our ReNIn attains efficient training data collection cost with competitive denoising performance and enhances generalization capability across various structures.",
+      "categories": [
+        "SEM",
+        "deep learning",
+        "denoising",
+        "denoising for inspection"
+      ],
+      "datestamp": "2025-10-23",
+      "doi": "10.1093/mam/ozaf084",
+      "authors": [
+        "Bae, Hyunwoong",
+        "Byun, Jaeseok",
+        "Lee, Yongwoo",
+        "Moon, Taesup"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8134233668821899,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8134233668821899,
+      "dates": {
+        "first_available": {
+          "value": "2025-09-03",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8134,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41129660/"
+    },
+    {
+      "id": "40602325",
+      "base_id": "40602325",
+      "title": "EstimateNoiseSEM: A novel framework for deep learning based noise estimation of scanning electron microscopy images.",
+      "abstract": "This paper introduces a framework (EstimateNoiseSEM) to automate noise estimation in scanning electron microscopy (SEM) images. Within this framework, a classification network selection mechanism facilitates the choice of a more optimized classification approach. Consequently, the classification stage determines the image's noise type, while the regression model predicts the corresponding noise level. Noise estimation, which includes the noise type and level, is necessary to perform denoising in most cases. This study targeted the noise in scanning electron microscopy (SEM) images. Indeed, depending on the dwell time, the SEM produces different types of noise (Gaussian or Gamma) that can pose uncertainty problems during denoising. That is why, the multi-stage scheme based on deep learning was proposed in this study. The proposed approach performed better in Gaussian noise classification with more than 80% Accuracy, Precision, Recall, and F1-score on synthetic noisy samples and 0.98+/-0.01 root squared error in Gaussian noise classification. The classification network once achieved 97% of accuracy for Gaussian noise classification which decreased to 80% later on because of the uncertainty of Gamma noise levels. However, this study also provides detailed insights into the Gamma noise estimation process. These insights may guide us or the community in developing deep learning-based Gamma noise estimation techniques.",
+      "categories": [
+        "Deep learning",
+        "Noise estimation",
+        "Scanning electron microscopy images"
+      ],
+      "datestamp": "2025-07-18",
+      "doi": "10.1016/j.ultramic.2025.114192",
+      "authors": [
+        "Rahman, Sheikh Shah Mohammad Motiur",
+        "Salomon, Michel",
+        "Demb\u00e9l\u00e9, Sounkalo"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.810275204128028,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.810275204128028,
+      "dates": {
+        "first_available": {
+          "value": "2025-06-28",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8103,
+      "match_quality": "good",
+      "citation_count": 3,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40602325/"
+    },
+    {
+      "id": "42981854",
+      "base_id": "42981854",
+      "title": "Scanning electron microscopy noise classification using deep learning.",
+      "abstract": "Noise plays a critical role in determining the performance and quantitative accuracy of imaging using a scanning electron microscope (SEM). In existing SEM literature, SEM noise is often assumed to follow Gaussian or Poisson statistics. However, in practice, true statistical behavior can vary depending on the operating conditions. In this work, we present a systematic analysis of SEM noise distributions using experimental images acquired under different accelerating voltages and dwell times with the in-lens and in-chamber secondary electron (SE) detectors, as well as the back-scattered electron (BSE) detector. Statistical tests, histogram analysis, and distribution fitting were employed to identify the underlying noise distributions. The results show that, at short dwell times, SE noise is best described by a Neyman Type-A distribution, whereas BSE noise is better described by a Gamma distribution. To automate the classification of these noise distributions, a deep learning framework based on convolutional neural networks (CNN) with a Convolutional Block Attention Module (CBAM) was implemented. Pretrained architectures were evaluated and compared with the proposed model. Among the pretrained models, MobileNetV2 achieved the highest accuracy of 88%, whereas the proposed CNN-CBAM model achieved the best overall performance, with F1-scores up to 0.98 and an accuracy of 97%.",
+      "categories": [
+        "Deep learning",
+        "Noise distribution classification",
+        "SEM noise",
+        "Scanning electron microscopy"
+      ],
+      "datestamp": "2026-11-30",
+      "doi": "10.1016/j.micron.2026.104137",
+      "authors": [
+        "Nyaburi, Kevin Mogere",
+        "Kamal, Surya",
+        "Hailstone, Richard K"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8089077624317708,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8089077624317708,
+      "dates": {
+        "first_available": {
+          "value": "2026-11-02",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8089,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42981854/"
+    },
+    {
+      "id": "41461855",
+      "base_id": "41461855",
+      "title": "Deep learning denoising enables rapid SEM imaging under charging conditions for FE SEM, CD SEM, and review SEM.",
+      "abstract": "In scanning electron microscopy (SEM), rapid image acquisition is essential to prevent charging on non-conductive samples. However, fast acquisition often yields noisy images due to insufficient electron signal, whereas longer exposures improve quality but increase charging risk, causing distortion or signal loss. Conventional noise reduction via multi-frame averaging is effective but often impractical under low-voltage, high-speed conditions. This study evaluates four transformer-based denoising models\u2013Restormer, NAFNet, HINet, and CGNet\u2013applied to SEM images acquired under charging-sensitive conditions. All models were trained on an in-house paired dataset with 2-frame inputs and 32-frame references. We report full-reference metrics (PSNR/SSIM) and perceptual metrics (LPIPS/DISTS), include a small blinded MOS assessment, and use paired per-FOV statistics with 95% confidence intervals to confirm significant gains over the 2-frame baseline. While validation results were promising, performance decreased on a held-out test set of newly acquired SEM data, underscoring the need for broader data and model generalization. Among the evaluated models, NAFNet achieved the best overall fidelity and latency\u2013approaching the 16-frame quality band with an \u223c66\u00d7 speed-up over 32-frame acquisition\u2013whereas Restormer preserved circular geometry most faithfully under distribution shift; HINet and CGNet showed more visible geometric distortions. These findings clarify the practical speed\u2013quality benefit of two-frame\u00a0+\u00a0AI denoising and highlight the importance of visual/perceptual evaluation alongside conventional metrics for robust deployment in FE-SEM, CD-SEM and Review-SEM.",
+      "categories": [
+        "Deep learning",
+        "Denoising",
+        "Scanning electron microscopy (SEM)"
+      ],
+      "datestamp": "2026-06-26",
+      "doi": "10.1038/s41598-025-33273-3",
+      "authors": [
+        "Park, Hyungjoo",
+        "Oh, Beom-Seok",
+        "Jang, Kuk Jin"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.800631221030411,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.800631221030411,
+      "dates": {
+        "first_available": {
+          "value": "2025-12-29",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8006,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41461855/"
+    },
+    {
+      "id": "2407.10348v1",
+      "base_id": "2407.10348",
+      "title": "Addressing Class Imbalance and Data Limitations in Advanced Node Semiconductor Defect Inspection: A Generative Approach for SEM Images",
+      "abstract": "Precision in identifying nanometer-scale device-killer defects is crucial in both semiconductor research and development as well as in production processes. The effectiveness of existing ML-based approaches in this context is largely limited by the scarcity of data, as the production of real semiconductor wafer data for training these models involves high financial and time costs. Moreover, the existing simulation methods fall short of replicating images with identical noise characteristics, surface roughness and stochastic variations at advanced nodes. We propose a method for generating synthetic semiconductor SEM images using a diffusion model within a limited data regime. In contrast to images generated through conventional simulation methods, SEM images generated through our proposed DL method closely resemble real SEM images, replicating their noise characteristics and surface roughness adaptively. Our main contributions, which are validated on three different real semiconductor datasets, are: i) proposing a patch-based generative framework utilizing DDPM to create SEM images with intended defect classes, addressing challenges related to class-imbalance and data insufficiency, ii) demonstrating generated synthetic images closely resemble real SEM images acquired from the tool, preserving all imaging conditions and metrology characteristics without any metadata supervision, iii) demonstrating a defect detector trained on generated defect dataset, either independently or combined with a limited real dataset, can achieve similar or improved performance on real wafer SEM images during validation/testing compared to exclusive training on a real defect dataset, iv) demonstrating the ability of the proposed approach to transfer defect types, critical dimensions, and imaging conditions from one specified CD/Pitch and metrology specifications to another, thereby highlighting its versatility.",
+      "categories": [
+        "cs.CV",
+        "eess.IV"
+      ],
+      "datestamp": "2024-07-16",
+      "doi": "",
+      "authors": [
+        "Bappaditya Dey",
+        "Vic De Ridder",
+        "Victor Blanco",
+        "Sandip Halder",
+        "Bartel Van Waeyenberge"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7973962634454755,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7973962634454755,
+      "dates": {
+        "first_available": {
+          "value": "2024-07-14",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2024-07-14",
+      "relevance_score": 0.7974,
+      "match_quality": "good",
+      "citation_count": 16,
+      "url": "https://arxiv.org/abs/2407.10348"
+    }
+  ],
+  "_meta": {
+    "request_id": "959885d363124431837dc6f5888ff0cd",
+    "tool": "semantic_search_papers",
+    "duration_ms": 663,
+    "server_version": "0.12.6",
+    "db_duration_ms": 663
+  }
+}

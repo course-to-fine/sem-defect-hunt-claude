@@ -1,0 +1,232 @@
+{
+  "query": "electron beam induced carbon contamination deposition darkening scanned area SEM",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8325,
+  "spread": 0.0101,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "40403450",
+      "base_id": "40403450",
+      "title": "Electron irradiation-based cleaning of the scanning electron microscope and its samples.",
+      "abstract": "The deposition of carbonaceous material under electron beam irradiation is an old and persistent problem in scanning electron microscopy. It impedes high-resolution imaging and measurements, especially at the nanometer scale. The emergence of contamination is a complex process of adsorption, dissociation, and desorption of carbonaceous molecules. Depending on the kind and amount of precursor molecules, vacuum, sample material, temperature, and the intensity and energy of the irradiating electrons, deposition can overwhelm removal or the other way. Fortunately, with the introduction and commercial availability of low-energy, plasma-based, and other cleaning devices, contamination can be reduced to non-detectable levels. Plasma devices, working in low vacuum, which is necessary to start and sustain plasma generation, can effectively remove contamination precursor hydrocarbon molecules to the extent that a clean sample can be imaged and continuously measured for hours without deposition of any perceptible amount of carbonaceous contamination. Here, we report on the results of a new and effective cleaning device that has recently become available, which is different from plasma cleaning devices. It is based on low-energy electron irradiation and works in high and ultra-high vacuum (UHV).",
+      "categories": [
+        "Contamination",
+        "Electron irradiation cleaning",
+        "SEM",
+        "Sample"
+      ],
+      "datestamp": "2025-07-17",
+      "doi": "10.1016/j.micron.2025.103857",
+      "authors": [
+        "Vlad\u00e1r, Andr\u00e1s E"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8325061035885842,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8325061035885842,
+      "dates": {
+        "first_available": {
+          "value": "2025-05-20",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8325,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40403450/"
+    },
+    {
+      "id": "20030911",
+      "base_id": "20030911",
+      "title": "Electron-beam-induced carbon contamination on silicon: characterization using Raman spectroscopy and atomic force microscopy.",
+      "abstract": "Electron-beam-induced carbon film deposition has long been recognized as a side effect of scanning electron microscopy. To characterize the nature of this type of contamination, silicon wafers were subjected to prolonged exposure to 15 kV electron beam energy with a probe current of 300 pA. Using Raman spectroscopy, the deposited coating was identified as an amorphous carbon film with an estimated crystallite size of 125 A. Using atomic force microscopy, the cross-sectional profile of the coating was found to be raised and textured, indicative of the beam raster pattern. A map of the Raman intensity across the coating showed increased intensity along the edges and at the corner of the film. The intensity profile was in excess of that which could be explained by thickness alone. The enhancement was found to correspond with a modeled local field enhancement induced by the coating boundary and showed that the deposited carbon coating generated a localized disturbance in the opto-electrical properties of the substrate, which is compared and contrasted with Raman edge enhancement that is produced by surface structure in silicon.",
+      "categories": [],
+      "datestamp": "2010-03-12",
+      "doi": "10.1017/S1431927609991206",
+      "authors": [
+        "Lau, Deborah",
+        "Hughes, Anthony E",
+        "Muster, Tim H",
+        "Davis, Timothy J",
+        "Glenn, A Matthew"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8274074019479184,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8274074019479184,
+      "dates": {
+        "first_available": {
+          "value": "2009-12-24",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8274,
+      "match_quality": "good",
+      "citation_count": 42,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20030911/"
+    },
+    {
+      "id": "30442209",
+      "base_id": "30442209",
+      "title": "Electron Beam-Induced Carbon Erosion and the Impact on Electron Probe Microanalysis.",
+      "abstract": "Electron beam-induced carbon contamination is a balance between simultaneous deposition and erosion processes. Net erosion rates for a 25 nA 3 kV beam can reduce a 5 nm C coating by 20% in 60 s. Measurements were made on C-coated Bi substrates, with coating thicknesses of 5-20 nm, over a range of analysis conditions. Erosion showed a step-like increase with increasing electron flux density. Both the erosion rate and its rate of change increase with decreasing accelerating voltage. As the flux density decreases the rate of change increases more rapidly with decreasing voltage. Time-dependent intensity (TDI) measurements can be used to correct for errors, in both coating and substrate quantifications, resulting from carbon erosion. Uncorrected analyses showed increasing errors in coating thickness with decreasing accelerating voltage. Although the erosion rate was found to be independent of coating thickness this produces an increasing absolute error with decreasing starting thickness, ranging from 1.5% for a 20 nm C coating on Bi at 15 kV to 14% for a 5 nm coating at 3 kV. Errors in Bi M\u03b1 measurement are &lt;1% at 5 kV or above but increase rapidly below this, both with decreasing voltage and increasing coating thickness to 20% for a 20 nm coated sample at 3 kV.",
+      "categories": [
+        "carbon erosion",
+        "coating",
+        "electron probe microanalysis",
+        "low voltage",
+        "thin film"
+      ],
+      "datestamp": "2019-02-04",
+      "doi": "10.1017/S1431927618015398",
+      "authors": [
+        "Matthews, Mike B",
+        "Kearns, Stuart L",
+        "Buse, Ben"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8185444775866004,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8185444775866004,
+      "dates": {
+        "first_available": {
+          "value": "2018-11-16",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8185,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30442209/"
+    },
+    {
+      "id": "1028185",
+      "base_id": "1028185",
+      "title": "Contamination formed around a very narrow electron beam.",
+      "abstract": "Specimen contamination in the electron microscope is studied in an attempt to clarify the processes involved in contamination deposition. A very narrow electron beam has been used to make small peaks of contamination on the surface of a thin carbon film. These peaks have been imaged and the rates of growth of the height, diameter and volume determined. It is concluded that a portion of the contamination can be related to the interaction of the electron beam with the adsorbed surface layer. Surface migration of adsorbed material is indicated as the supply mechanism. Significant deposition of material in regions not exposed to the beam is reported for the first time. A method for determining the thickness of thin amorphous carbon film in the range of a hundred to a few thousand Angstr\u00f6ms is described.",
+      "categories": [
+        "Microscopy, Electron"
+      ],
+      "datestamp": "1977-08-25",
+      "doi": "",
+      "authors": [
+        "Knox, W A"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8168828598587458,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8168828598587458,
+      "dates": {
+        "first_available": {
+          "value": "1976-06",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8169,
+      "match_quality": "good",
+      "citation_count": 47,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1028185/"
+    },
+    {
+      "id": "37343389",
+      "base_id": "37343389",
+      "title": "Peltier cooling for the reduction of carbon contamination in scanning electron microscopy.",
+      "abstract": "We used a novel Peltier anticontamination device (PAC) to reduce carbon contamination upon electron beam irradiation in scanning electron microscopy through a reduction of hydrocarbon molecules in the specimen chamber. Unlike liquid-nitrogen based cold traps, the PAC operates free of user maintenance and is suitable for lengthy imaging sessions without degradation of the anticontamination performance. Its performance as an alternative cold trap method provides considerable reduction of electron beam-assisted carbon build-up. We compared the thickness of carbon contamination deposited upon prolonged electron beam scans with the PAC system on and off. Topographical structures of the carbon build-up were characterized using atomic force microscopy. We report that under identical beam parameters, thickness of the carbon contamination was reduced by over 79 % for area scans (1.2\u00a0\u00d7\u00a01.2\u00a0\u00b5m2), and by two orders of magnitude for stationary point scans when the PAC cooling mode is engaged.",
+      "categories": [
+        "Anticontamination device",
+        "Hydrocarbon contamination",
+        "Peltier cooling",
+        "Scanning electron microscopy"
+      ],
+      "datestamp": "2023-07-21",
+      "doi": "10.1016/j.micron.2023.103499",
+      "authors": [
+        "San Gabriel, Mia",
+        "Yu, Dian",
+        "Mekuz, Iliya",
+        "Kumral, Boran",
+        "Nikbin, Ehsan",
+        "Filleter, Tobin",
+        "Howe, Jane Y"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8164975900170285,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8164975900170285,
+      "dates": {
+        "first_available": {
+          "value": "2023-06-07",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8165,
+      "match_quality": "good",
+      "citation_count": 9,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37343389/"
+    },
+    {
+      "id": "38851016",
+      "base_id": "38851016",
+      "title": "Reaction-diffusion study of electron-beam-induced contamination growth.",
+      "abstract": "A time-dependent reaction-diffusion model was elaborated to better understand the dynamical growth of contamination on surfaces illuminated by an electron beam. The goal of this work was to fully describe the flow of hydrocarbon molecules, denoted as contaminants, and their polymerization in the irradiated area with the number of parameters reduced to a minimum necessary. It was considered that the diffusion process of contaminants is driven by the gradient of their surface density generated by the impact of a circular homogeneous electron beam. The contribution of the residual gas atmosphere in the instrument was described by the tendency to reestablish the initial equilibrium surface density of contaminants before irradiation. The four unknown parameters of the model, the electron interaction cross-section, the diffusion coefficient, the initial surface density of contaminants, and the frequency of the supply of contaminants from the residual gas atmosphere were determined by comparing the modeled contamination growth with experimental results. The experiments were designed such that the influence of the single parameters could be unequivocally separated. To follow the dynamical evolution of the system and to generate time-resolved distinct experimental data, successive contamination measurements were performed at short time intervals up to 20 min. The local height and shape of the grown contamination were quantified by evaluating high-angle annular dark-field (HAADF) scanning-transmission- electron-microcopy (STEM) image intensities and corresponding Monte-Carlo simulations. Our model also applies to nonhomogeneous initial conditions like the reduced local surface density of contaminants after previous beam-showering. The dynamic analyses of this process might provide hints regarding the relative size of the contaminant molecules and also indicate some measures for the reduction of contamination growth.",
+      "categories": [
+        "Electron microscopy",
+        "Electron-beam-induced contamination",
+        "Reaction-diffusion equation"
+      ],
+      "datestamp": "2024-07-12",
+      "doi": "10.1016/j.ultramic.2024.113995",
+      "authors": [
+        "M\u00fcller, Erich",
+        "Adrion, Katharina",
+        "Hugenschmidt, Milena",
+        "Gerthsen, Dagmar"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8160830693176595,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8160830693176595,
+      "dates": {
+        "first_available": {
+          "value": "2024-05-27",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8161,
+      "match_quality": "good",
+      "citation_count": 4,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38851016/"
+    }
+  ],
+  "_meta": {
+    "request_id": "141211c5267a440c875a9f0387139e10",
+    "tool": "semantic_search_papers",
+    "duration_ms": 808,
+    "server_version": "0.12.6",
+    "db_duration_ms": 807
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "query": "automated SEM navigation stage coordinate pixel calibration image registration",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8251,
+  "spread": 0.0097,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "40251293",
+      "base_id": "40251293",
+      "title": "Anchor point based image registration for absolute scale topographic structure detection in microscopy.",
+      "abstract": "Microscopy images obtained through remote sensing often suffer from misalignment and deformation, complicating accurate data analysis. As experimental instruments improve and scientific discoveries deepen, the volume of data requiring processing continues to grow. Image registration can contribute to microscopy automation, which enables more efficient data analysis and experimental workflows. For this implementation, image processing techniques that can handle both image registration and localized object analysis are required. This research introduces a computer interface designed to calibrate and analyze specific structures with prior knowledge of the observed target. Our method achieves image registration by aligning anchor points, which correspond to the coordinates of a structural model within the image. It employs homography transform to correct images, restoring them to their original, undistorted form, thus enabling consistent quantitative comparisons across different images on an absolute scale. Additionally, the method provides valuable information from the registered anchor points, allowing for the precise localization of local objects in the structure. We demonstrate this technique across various microscopy scenarios at different scales and evaluate its precision against a keypoint detection AI approach from our previous research, which promises its enhancement in microscopy data analysis and automation.",
+      "categories": [],
+      "datestamp": "2025-04-21",
+      "doi": "10.1038/s41598-025-98390-5",
+      "authors": [
+        "Diao, Zhuo",
+        "Meng, Zijie",
+        "Li, Fengxuan",
+        "Hou, Linfeng",
+        "Yamashita, Hayato",
+        "Tohei, Tetsuya",
+        "Abe, Masayuki",
+        "Sakai, Akira"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.825063549276451,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.825063549276451,
+      "dates": {
+        "first_available": {
+          "value": "2025-04-18",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8251,
+      "match_quality": "good",
+      "citation_count": 4,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40251293/"
+    },
+    {
+      "id": "27134776",
+      "base_id": "27134776",
+      "title": "An Iterative Image Registration Algorithm by Optimizing Similarity Measurement.",
+      "abstract": "A new registration algorithm based on Newton-Raphson iteration is proposed to align images with rigid body transformation. A set of transformation parameters consisting of translation in x and y and rotation angle around z is calculated by optimizing a specified similarity metric using the Newton-Raphson method. This algorithm has been tested by registering and correlating pairs of topography measurements of nominally identical NIST Standard Reference Material (SRM 2461) standard cartridge cases, and very good registration accuracy has been obtained.",
+      "categories": [
+        "Newton-Raphson iteration",
+        "image registration",
+        "rigid body transformation",
+        "similarity measurement",
+        "standard casing"
+      ],
+      "datestamp": "2016-05-02",
+      "doi": "",
+      "authors": [
+        "Chu, Wei",
+        "Ma, Li",
+        "Song, John",
+        "Vorburger, Theodore"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8158253073568539,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8158253073568539,
+      "dates": {
+        "first_available": {
+          "start": "2010-01-01",
+          "end": "2010-02-01",
+          "precision": "range",
+          "basis": "combined_evidence"
+        }
+      },
+      "relevance_score": 0.8158,
+      "match_quality": "good",
+      "citation_count": 14,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27134776/"
+    },
+    {
+      "id": "1810.01159v1",
+      "base_id": "1810.01159",
+      "title": "A Highly Accurate Model Based Registration Method for FIB-SEM Images of Neurons",
+      "abstract": "Focused Ion Beam Scanning Electron Microscope (FIB-SEM) imaging is a technique that image materials section-by-section at nano-resolution, e.g.,5 nanometer width voxels. FIB-SEM is well suited for imaging ultrastructures in cells. Unfortunately, typical setups will introduce a slight sub-pixel translation from section to section typically referred to as drift. Over multiple sections, drift compound to skew distance measures and geometric structures significantly from the pre-imaged stage. Popular correction approaches often involve standard image registration methods available in packages such as ImageJ or similar software. These methods transform the images to maximize the similarity between consecutive two-dimensional sections under some measure. We show how these standard approaches will both significantly underestimate the drift, as well as producing biased corrections as they tend to align the images such that the normal of planar biological structures are perpendicular to the sectioning direction causing poor or incorrect correction of the images. In this paper, we present a highly accurate correction method for estimating drift in isotropic electron microscope images with visible vesicles.",
+      "categories": [
+        "q-bio.QM"
+      ],
+      "datestamp": "2020-08-06",
+      "doi": "10.1038/s42003-020-0809-4",
+      "authors": [
+        "Hans Jacob Teglbj\\aerg Stephensen",
+        "Sune Darkner",
+        "Jon Sporring"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8125821750118691,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8125821750118691,
+      "dates": {
+        "first_available": {
+          "value": "2018-10-02",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2018-10-02",
+      "relevance_score": 0.8126,
+      "match_quality": "good",
+      "citation_count": 13,
+      "url": "https://arxiv.org/abs/1810.01159"
+    },
+    {
+      "id": "19017214",
+      "base_id": "19017214",
+      "title": "Alignment with sub-pixel accuracy for images of multi-modality microscopes using automatic calibration.",
+      "abstract": "A biological specimen is often imaged with various imaging modalities, and it is crucial that such images are well aligned to best reveal physiological structures and functions of the specimen for in-depth analyses. In this paper, we present a methodology for automatic calibration of multiple optical imaging modalities within the x-y detector plane using a custom chrome-on-glass target and an automatic and accurate registration algorithm. The target contains lines crossing at random angles, and our method of registration is based on the alignment of salient features extracted from the lines within the individual images. Once spatial relationships are found between the various detectors and applied to the resultant images, no further registration is required for all static samples, and the registered images serve as the starting point for registration of dynamic samples, where the remaining misalignment is caused by sample movement. We have validated our algorithm with 40 inter-modal and 30 intra-modal image pairs, and the success rates are 95 and 100%, respectively, with sub-pixel accuracy. This methodology is widely applicable to any multi-modal microscope that combines a number of imaging modalities on a common platform assuming images of the target can be obtained.",
+      "categories": [],
+      "datestamp": "2008-12-17",
+      "doi": "10.1111/j.1365-2818.2008.02076.x",
+      "authors": [
+        "Tsai, C-L",
+        "Warger, W C",
+        "Laevsky, G S",
+        "Dimarzio, C A"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8116555557588292,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8116555557588292,
+      "dates": {
+        "first_available": {
+          "value": "2008-10",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8117,
+      "match_quality": "good",
+      "citation_count": 8,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19017214/"
+    },
+    {
+      "id": "34460548",
+      "base_id": "34460548",
+      "title": "Two-Stage Alignment of FIB-SEM Images of Rock Samples.",
+      "abstract": "Focused Ion Beam Scanning Electron Microscopy (FIB-SEM) tomography provides a stack of images that represent serial slices of the sample. These images are displaced relatively to each other, and an alignment procedure is required. Traditional methods for alignment of a 3D image are based on a comparison of two adjacent slices. However, such algorithms are easily confused by anisotropy in the sample structure or even experiment geometry in the case of porous media. This may lead to significant distortions in the pore space geometry, if there are no stable fiducial marks in the frame. In this paper, we propose a new method, which meaningfully extends existing alignment procedures. Our technique allows the correction of random misalignments between slices and, at the same time, preserves the overall geometrical structure of the specimen. We consider displacements produced by existing alignment algorithms as a signal and decompose it into low and high-frequency components. Final transformations exclude slow variations and contain only high frequency variations that represent random shifts that need to be corrected. The proposed algorithm can operate with not only translations but also with arbitrary affine transformations. We demonstrate the performance of our approach on a synthetic dataset and two real FIB-SEM images of natural rock.",
+      "categories": [
+        "FIB-SEM",
+        "alignment",
+        "digital rock",
+        "porous media",
+        "stack of images"
+      ],
+      "datestamp": "2023-11-07",
+      "doi": "10.3390/jimaging6100107",
+      "authors": [
+        "Reimers, Iryna",
+        "Safonov, Ilia",
+        "Kornilov, Anton",
+        "Yakimchuk, Ivan"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8114491065315645,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8114491065315645,
+      "dates": {
+        "first_available": {
+          "value": "2020-10-10",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8114,
+      "match_quality": "good",
+      "citation_count": 9,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34460548/"
+    },
+    {
+      "id": "41515684",
+      "base_id": "41515684",
+      "title": "Snake Scanning for SEM: Quantification and Correction of Its Inherent Misalignment Distortion Using an External Scan Controller.",
+      "abstract": "Distortions in scanning electron microscope (SEM) images compromise characterization accuracy and restrict reliable quantitative analysis. Quantifying and correcting these distortions remains challenging due to the complexity of their inherent sources, such as scanning coil hysteresis and electronic circuit response delays. To address this, we independently developed a scanning controller and software system that enables customizable scanning strategies and is crucial for capturing unprocessed raw data. We utilized the characteristic row misalignment of snake scanning to split images into sub-images, measure offsets using the ORB algorithm, and apply pixel compensation. Experimental validation shows that corrected images exhibit reduced distortion artifacts, with structural similarity comparable to raster scanning results and improved reference-free quality metrics. The distortion magnitude is independent of magnification, primarily governed by dwell time, and stabilizes at a minimum level when the dwell time reaches a critical threshold. This work clarifies the relationship between scanning parameters and distortion behavior, guiding the optimization of SEM scanning strategies. Furthermore, it offers a potential scalable framework for distortion correction in related microscopy techniques. Many of these techniques also face distortion issues from hardware hysteresis or circuit delays, similar to SEM.",
+      "categories": [
+        "image distortion",
+        "quantitative correction",
+        "scanning electron microscopy",
+        "scanning strategy"
+      ],
+      "datestamp": "2026-01-10",
+      "doi": "10.3390/ma19010016",
+      "authors": [
+        "Ding, Jieping",
+        "Liu, Ling'en",
+        "Wang, Ni",
+        "Zhang, Yixu",
+        "Tang, Liang",
+        "Lu, Junxia",
+        "Zhang, Yuefei",
+        "Zhang, Ze"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8105179433619689,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8105179433619689,
+      "dates": {
+        "first_available": {
+          "value": "2025-12-19",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8105,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41515684/"
+    }
+  ],
+  "_meta": {
+    "request_id": "a4697faa1eb54cd48b0e5d2b064a9aa7",
+    "tool": "semantic_search_papers",
+    "duration_ms": 665,
+    "server_version": "0.12.6",
+    "db_duration_ms": 665
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "query": "depth of focus scanning electron microscope aperture convergence semi-angle image sharpness",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.7941,
+  "spread": 0.024,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "11463194",
+      "base_id": "11463194",
+      "title": "Beam characteristics for various sizes of annular aperture on scanning electron microscope.",
+      "abstract": "Using an analogy between light optics and electron optics, we have calculated beam characteristics such as the beam profile and the optical transfer function for several sizes of annular and circular apertures on a scanning electron microscope (SEM). It has been found that an annular aperture improves the image quality with regard to several kinds of image resolution and the depth of focus at the price of good low-frequency (nu) contrast. In contrast with conventional circular-aperture SEM images, a combination of a low-nu-pass filtered, circular-aperture SEM image with a high-nu-pass filtered, annular-aperture SEM image has the potential to enhance the image quality in terms of both the image resolution and the depth of focus.",
+      "categories": [],
+      "datestamp": "2001-08-16",
+      "doi": "",
+      "authors": [
+        "Ishitani, T",
+        "Sato, M",
+        "Todokoro, H"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7940965031318342,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7940965031318342,
+      "dates": {
+        "first_available": {
+          "value": "2001-08",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7941,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11463194/"
+    },
+    {
+      "id": "21050212",
+      "base_id": "21050212",
+      "title": "Evaluating sharpness functions for automated scanning electron microscopy.",
+      "abstract": "Fast and reliable autofocus techniques are an important topic for automated scanning electron microscopy. In this paper, different autofocus techniques are discussed and applied to a variety of experimental through-focus series of scanning electron microscopy images with different geometries. The procedure of quality evaluation is described, and for a variety of scanning electron microscope samples it is demonstrated that techniques based on image derivatives and Fourier transforms are in general better than statistical, intensity and histogram-based techniques. Further, it is shown that varying of an extra parameter can dramatically increase quality of an autofocus technique.",
+      "categories": [],
+      "datestamp": "2011-02-15",
+      "doi": "10.1111/j.1365-2818.2010.03383.x",
+      "authors": [
+        "Rudnaya, M E",
+        "Mattheij, R M M",
+        "Maubach, J M L"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7727279736843929,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7727279736843929,
+      "dates": {
+        "first_available": {
+          "value": "2010-10",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7727,
+      "match_quality": "good",
+      "citation_count": 44,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21050212/"
+    },
+    {
+      "id": "15612201",
+      "base_id": "15612201",
+      "title": "Improved depth of field in the scanning electron microscope derived from through-focus image stacks.",
+      "abstract": "The depth of field limit in the scanning electron microscope (SEM) can be overcome by recording stacks of through-focus images (as in conventional and confocal optical microscopy) which are postprocessed to generate an all-in-focus image. Images are recorded under constant electron optical conditions by mechanical Z-axis movement of the sample. This gives rise to a change in magnification through the stack due to the perspective projection of the SEM image. Calculation of the necessary scaling as well as the derivation of best focus information at every patch in the image--and a contour map function derived from the selected patch depths--are incorporated in a new software package (Auto-Montage Pro). The utility of these procedures is demonstrated with examples from the study of human osteoporotic bone, where results show uncoupling of resorption and formation. The procedure can be combined with pseudo-colour coding for the direction of apparent illumination when using backscattered electron (BSE) detectors in contrasting positions.",
+      "categories": [
+        "Imaging, Three-Dimensional"
+      ],
+      "datestamp": "2005-01-12",
+      "doi": "",
+      "authors": [
+        "Boyde, Alan"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7621486215939735,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7621486215939735,
+      "dates": {
+        "first_available": {
+          "start": "2004-11-01",
+          "end": "2004-12-31",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7621,
+      "match_quality": "good",
+      "citation_count": 14,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15612201/"
+    },
+    {
+      "id": "28728043",
+      "base_id": "28728043",
+      "title": "Autofocus on moving object in scanning electron microscope.",
+      "abstract": "The sharpness of the images coming from a Scanning Electron Microscope (SEM) is a very important property for many computer vision applications at micro- and nanoscale. It represents how much object details are distinctive in the images: the object may be perceived sharp or blurred. Image sharpness highly depends on the value of focal distance, or working distance in the case of the SEM. Autofocus is the technique allowing to automatically adjust the working distance to maximize the sharpness. Most of the existing algorithms allows working only with a static object which is enough for the tasks of visualization, manual microanalysis or microcharacterization. These applications work with a low frame rate, less than 1\u202fHz, that guarantees a low level of noise. However, static autofocus can not be used for samples performing continuous 3D motion, which is the case of robotic applications where it is required to carry out a continuous 3D position measurement, e.g., nano-assembly or nanomanipulation. Moreover, in addition to constantly keeping object in focus while it is moving, it is required to perform the operation at high frame rate. The approach offering both these possibilities is presented in this paper and is referred as dynamic autofocus. The presented solution is based on stochastic optimization techniques. It allows tracking the maximum of the sharpness of the images without sweep and without training. It works under uncertainty conditions: presence of noise in images, unknown maximal sharpness and unknown 3D motion of the specimen. The experiments, that were performed with noisy images at high frame rate (5\u202fHz), were conducted on a Carl Zeiss Auriga 60 FE-SEM. They prove the robustness of the algorithm with respect to the variation of optimization parameters, object speed and magnification. Moreover, it is invariant to the object structure and its variation in time.",
+      "categories": [
+        "Autofocus",
+        "Gradient descent",
+        "SEM",
+        "Stochastic optimization"
+      ],
+      "datestamp": "2018-08-06",
+      "doi": "10.1016/j.ultramic.2017.07.008",
+      "authors": [
+        "Kudryavtsev, Andrey V",
+        "Demb\u00e9l\u00e9, Sounkalo",
+        "Piat, Nadine"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7617845945820638,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7617845945820638,
+      "dates": {
+        "first_available": {
+          "value": "2017-07-12",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7618,
+      "match_quality": "good",
+      "citation_count": 16,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28728043/"
+    },
+    {
+      "id": "22016221",
+      "base_id": "22016221",
+      "title": "New method for determining the depth of field of microscope systems.",
+      "abstract": "This paper presents new formulas to determine the depth of field (DOF) of optical and digital microscope systems. Unlike the conventional DOF formula, the new methods consider the interplay of geometric and diffraction optics for infinite and finite optical microscopes and for corresponding digital microscope systems. It is shown that in addition to the well understood parameters such as numerical apertures, focal length, and light wavelength, system components such as aperture stops also affect the DOF. For the same objective lens, the DOF is inversely proportional to the size of the aperture stop, and it is proportional to the focal length of the ocular lens. It is also shown that under optimal viewing and operating conditions, the visual accommodation of human observers has no meaningful impact on DOF. The new formulas reported are useful for accurately calculating the DOF of microscopes.",
+      "categories": [],
+      "datestamp": "2012-02-24",
+      "doi": "10.1364/AO.50.005524",
+      "authors": [
+        "Chen, Xiaodong",
+        "Ren, Liqiang",
+        "Qiu, Yuchen",
+        "Liu, Hong"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7596802862733392,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7596802862733392,
+      "dates": {
+        "first_available": {
+          "value": "2011-10-01",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7597,
+      "match_quality": "good",
+      "citation_count": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22016221/"
+    },
+    {
+      "id": "1010.4500v1",
+      "base_id": "1010.4500",
+      "title": "Extended Depth of Field for High Resolution Scanning Transmission Electron Microscopy",
+      "abstract": "Aberration-corrected scanning transmission electron microscopes (STEM) provide sub-angstrom lateral resolution; however, the large convergence angle greatly reduces the depth of field. For microscopes with a small depth of field, information outside of the focal plane quickly becomes blurred and less defined. It may not be possible to image some samples entirely in focus. Extended depth-of-field techniques, however, allow a single image, with all areas in-focus, to be extracted from a series of images focused at a range of depths. In recent years, a variety of algorithmic approaches have been employed for bright field optical microscopy. Here, we demonstrate that some established optical microscopy methods can also be applied to extend the ~6 nm depth of focus of a 100 kV 5th-order aberration-corrected STEM (alpha_max = 33 mrad) to image Pt-Co nanoparticles on a thick vulcanized carbon support. These techniques allow us to automatically obtain a single image with all the particles in focus as well as a complimentary topography map.",
+      "categories": [
+        "cond-mat.mtrl-sci",
+        "cond-mat.mes-hall",
+        "cond-mat.other"
+      ],
+      "datestamp": "2011-12-15",
+      "doi": "10.1017/S1431927610094171",
+      "authors": [
+        "Robert Hovden",
+        "Huolin L. Xin",
+        "David A. Muller"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7583613836966361,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7583613836966361,
+      "dates": {
+        "first_available": {
+          "value": "2010-10-21",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2010-10-21",
+      "relevance_score": 0.7584,
+      "match_quality": "good",
+      "citation_count": 56,
+      "url": "https://arxiv.org/abs/1010.4500"
+    }
+  ],
+  "_meta": {
+    "request_id": "d3a0eacb168049818789c4dc1bd24d4b",
+    "tool": "semantic_search_papers",
+    "duration_ms": 542,
+    "server_version": "0.12.6",
+    "db_duration_ms": 541
+  }
+}

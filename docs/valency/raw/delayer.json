@@ -1,0 +1,245 @@
+{
+  "query": "integrated circuit reverse engineering delayering SEM metal layer imaging",
+  "query_type": "semantic",
+  "confidence": "good_match",
+  "top_similarity": 0.8015,
+  "spread": 0.0193,
+  "count": 6,
+  "warnings": [],
+  "hints": [],
+  "papers": [
+    {
+      "id": "41559150",
+      "base_id": "41559150",
+      "title": "High-fidelity chip delayering using green (515 nm) femtosecond lasers.",
+      "abstract": "Accurately reconstructing the metal layers of semiconductor chips is essential for legacy hardware support, design validation, and failure analysis. Conventional methods such as mechanical polishing, chemical etching, and focused ion beam (FIB) delayering, while established, tend to be slow, inconsistent, and resource-intensive-making them less suitable for systematic or scalable workflows. To address these limitations, we developed a streamlined approach combining laser-based delayering with high-resolution multimodality microscopy, offering a more efficient and reproducible alternative. Building on our earlier work with infrared laser delayering, which faces challenges related to selective material interactions and uneven ablation, in this work, we have investigated the use of a green (515 nm) laser. This alternative wavelength offers reduced sensitivity to material variations, allowing for more uniform and controlled removal of chip layers. Through a thorough parameter space exploration and optimization process, we achieved significantly cleaner delayering and exposure of underlying structures. The effectiveness of this method is demonstrated through comparative imaging using confocal microscopy and SEM, as well as material analysis via EDS, all showing notable significant improvements in layer clarity and debris reduction. These results highlight the green laser's potential as a powerful tool for high-fidelity chip analysis in modern diagnostics and reverse engineering workflows.",
+      "categories": [
+        "3D imaging",
+        "Design Reconstruction",
+        "Femtosecond laser",
+        "Multimodality investigation",
+        "device delayering"
+      ],
+      "datestamp": "2026-01-20",
+      "doi": "10.1038/s41598-026-35091-7",
+      "authors": [
+        "Anaei, Mohammad Taghi Mohammadi",
+        "Maniscalco, Matthew",
+        "Choi, Hongbin",
+        "Emanuel, Marcus",
+        "Roser, Wesley",
+        "Bliznakov, Todor",
+        "Moore, Toni",
+        "Phoulady, Adrian",
+        "Mahyari, Parisa",
+        "Blagojevic, Alexander",
+        "May, Nicholas",
+        "Egan, Garth C",
+        "Shahbazmohamadi, Sina",
+        "Tavousi, Pouya"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8014748287637473,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8014748287637473,
+      "dates": {
+        "first_available": {
+          "value": "2026-01-20",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8015,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41559150/"
+    },
+    {
+      "id": "2004.13874v1",
+      "base_id": "2004.13874",
+      "title": "Histogram-based Auto Segmentation: A Novel Approach to Segmenting Integrated Circuit Structures from SEM Images",
+      "abstract": "In the Reverse Engineering and Hardware Assurance domain, a majority of the data acquisition is done through electron microscopy techniques such as Scanning Electron Microscopy (SEM). However, unlike its counterparts in optical imaging, only a limited number of techniques are available to enhance and extract information from the raw SEM images. In this paper, we introduce an algorithm to segment out Integrated Circuit (IC) structures from the SEM image. Unlike existing algorithms discussed in this paper, this algorithm is unsupervised, parameter-free and does not require prior information on the noise model or features in the target image making it effective in low quality image acquisition scenarios as well. Furthermore, the results from the application of the algorithm on various structures and layers in the IC are reported and discussed.",
+      "categories": [
+        "eess.IV",
+        "cs.CR",
+        "cs.CV"
+      ],
+      "datestamp": "2020-04-30",
+      "doi": "",
+      "authors": [
+        "Ronald Wilson",
+        "Navid Asadizanjani",
+        "Domenic Forte",
+        "Damon L. Woodard"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7969608563331154,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7969608563331154,
+      "dates": {
+        "first_available": {
+          "value": "2020-04-28",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2020-04-28",
+      "relevance_score": 0.797,
+      "match_quality": "good",
+      "citation_count": 18,
+      "url": "https://arxiv.org/abs/2004.13874"
+    },
+    {
+      "id": "2603.16548v2",
+      "base_id": "2603.16548",
+      "title": "SAMSEM -- A Generic and Scalable Approach for IC Metal Line Segmentation",
+      "abstract": "In light of globalized hardware supply chains, the assurance of hardware components has gained significant interest, particularly in cryptographic applications and high-stakes scenarios. Identifying metal lines on scanning electron microscope (SEM) images of integrated circuits (ICs) is one essential step in verifying the absence of malicious circuitry in chips manufactured in untrusted environments. Due to varying manufacturing processes and technologies, such verification usually requires tuning parameters and algorithms for each target IC. Often, a machine learning model trained on images of one IC fails to accurately detect metal lines on other ICs. To address this challenge, we create SAMSEM by adapting Meta's Segment Anything Model 2 (SAM2) to the domain of IC metal line segmentation. Specifically, we develop a multi-scale segmentation approach that can handle SEM images of varying sizes, resolutions, and magnifications. Furthermore, we deploy a topology-based loss alongside pixel-based losses to focus our segmentation on electrical connectivity rather than pixel-level accuracy. Based on a hyperparameter optimization, we then fine-tune the SAM2 model to obtain a model that generalizes across different technology nodes, manufacturing materials, sample preparation methods, and SEM imaging technologies. To this end, we leverage an unprecedented dataset of SEM images obtained from 48 metal layers across 14 different ICs. When fine-tuned on seven ICs, SAMSEM achieves an error rate as low as 0.72% when evaluated on other images from the same ICs. For the remaining seven unseen ICs, it still achieves error rates as low as 5.53%. Finally, when fine-tuned on all 14 ICs, we observe an error rate of 0.62%. Hence, SAMSEM proves to be a reliable tool that significantly advances the frontier in metal line segmentation, a key challenge in post-manufacturing IC verification.",
+      "categories": [
+        "cs.CR",
+        "cs.CV"
+      ],
+      "datestamp": "2026-08-05",
+      "doi": "10.46586/tches.v2026.i3.122-146",
+      "authors": [
+        "Christian Gehrmann",
+        "Jonas Ricker",
+        "Simon Damm",
+        "Deruo Cheng",
+        "Julian Speith",
+        "Yiqiong Shi",
+        "Asja Fischer",
+        "Christof Paar"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7802216774901933,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7802216774901933,
+      "dates": {
+        "first_available": {
+          "value": "2026-03-17",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2026-03-17",
+      "relevance_score": 0.7802,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://arxiv.org/abs/2603.16548"
+    },
+    {
+      "id": "30488943",
+      "base_id": "30488943",
+      "title": "Polymer-metal coating for high contrast SEM cross sections at the deep nanoscale.",
+      "abstract": "In scanning electron microscopy (SEM), imaging nanoscale features by means of the cross-sectioning method becomes increasingly challenging with shrinking feature sizes. However, obtaining high quality images, at high magnification, is crucial for critical dimension and patterned feature evaluation. Therefore, in this work, we present a new sample preparation method for high performance cross-sectional secondary electron (SE) imaging, targeting features at the deep nanoscale and into the sub-10 nm regime. Different coating architectures including conductive and non-conductive polymer, carbon and metal are compared on their ability to discern etching feature profiles and materials interfaces of densely packed nano-patterned features. A stacked coating of polymer and metal produced better visibility mainly due to enhancement of contrast between feature and background. Contrast was evaluated by using histograms of intensity of gray levels directly derived from SE images, obtained by the SE in-lens detector. In polymer-metal coatings (PMC), optimization of contrast is explored by varying the thickness of the metal layer and results are discussed in terms of the effectiveness of the metal layer in reducing the escape of secondary electrons (SE) generated in the polymer layer and feature. Other advantages of PMCs are their cleanroom compatibility and ease of coating removal.",
+      "categories": [],
+      "datestamp": "2018-12-14",
+      "doi": "10.1039/c8nr06669h",
+      "authors": [
+        "Staaks, Daniel",
+        "Olynick, Deirdre L",
+        "Rangelow, Ivo W",
+        "Altoe, M Virginia P"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7687216944567877,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7687216944567877,
+      "dates": {
+        "first_available": {
+          "value": "2018-12-13",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7687,
+      "match_quality": "good",
+      "citation_count": 3,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30488943/"
+    },
+    {
+      "id": "42236529",
+      "base_id": "42236529",
+      "title": "Integrated femtosecond-laser workflow for decapsulation, delayering, and cross-sectioning of advanced package-on-package devices.",
+      "abstract": "Advanced packaging devices integrate multiple heterogeneous materials and components (e.g., mold compounds, redistribution/interposer structures, stacked memory, and logic dies) into compact assemblies whose failures can propagate into high-impact system-level outages. High-resolution, layer-by-layer 3D imaging is therefore essential for (i) failure analysis (FA) and root-cause determination, (ii) verification and validation (V&V) via as-designed versus as-built comparison, and (iii) security-focused inspection aimed at identifying unintended or malicious structural modifications. However, conventional approaches-mechanical polishing, chemical etching, and focused ion beam (FIB) delayering-are often slow, limited in precision, inconsistent over large areas, or difficult to scale for systematic workflows. In this work, we have shown that laser delayering can promise an effective alternative that is simultaneously fast and precise. Here, we demonstrate an integrated femtosecond-laser workflow for advanced package-on-package deprocessing that combines decapsulation, DRAM/component removal, sequential redistribution-layer exposure and removal, and targeted logic-die cross-sectioning on a single laser-processing platform. Process outcomes were validated using laser-scanning confocal microscopy for high-fidelity surface topography and scanning electron microscopy (SEM) for microstructural assessment. The results demonstrate a practical, rapid, and reproducible pathway for advanced-package system deconstruction and design reconstruction workflows supporting FA, V&V, and hardware assurance.",
+      "categories": [],
+      "datestamp": "2026-08-15",
+      "doi": "10.1038/s41598-026-56063-x",
+      "authors": [
+        "Anaei, Mohammad Taghi Mohammadi",
+        "Maniscalco, Matthew",
+        "Choi, Hongbin",
+        "Roser, Wesley",
+        "Emanuel, Marcus",
+        "Phoulady, Adrian",
+        "Mahyari, Parisa",
+        "Blagojevic, Alexander",
+        "May, Nicholas",
+        "Egan, Garth C",
+        "Shahbazmohamadi, Sina",
+        "Tavousi, Pouya"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7636352529779649,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7636352529779649,
+      "dates": {
+        "first_available": {
+          "value": "2026-06-03",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7636,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42236529/"
+    },
+    {
+      "id": "18699636",
+      "base_id": "18699636",
+      "title": "Nondestructive method for reconnecting aluminum metallization on integrated circuits.",
+      "abstract": "A failure analysis technique for reconnecting aluminum metallization on planar IC devices is described. The technique, utilizing a conductive paint deposited on the device surface, is nondestructive and easily removable.",
+      "categories": [],
+      "datestamp": "2008-09-15",
+      "doi": "",
+      "authors": [
+        "Zubatkin, A D"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.761866778206436,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.761866778206436,
+      "dates": {
+        "first_available": {
+          "value": "1979-07",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7619,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18699636/"
+    }
+  ],
+  "_meta": {
+    "request_id": "f8399f509acb481bb460b1e5e831e7bc",
+    "tool": "semantic_search_papers",
+    "duration_ms": 590,
+    "server_version": "0.12.6",
+    "db_duration_ms": 589
+  }
+}

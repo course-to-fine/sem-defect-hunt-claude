@@ -1,0 +1,223 @@
+{
+  "query": "autofocus sharpness metric robustness to noise in scanning electron microscopy images",
+  "query_type": "semantic",
+  "confidence": "high_confidence_match",
+  "top_similarity": 0.8941,
+  "spread": 0.0204,
+  "count": 6,
+  "warnings": [],
+  "hints": [],
+  "papers": [
+    {
+      "id": "21050212",
+      "base_id": "21050212",
+      "title": "Evaluating sharpness functions for automated scanning electron microscopy.",
+      "abstract": "Fast and reliable autofocus techniques are an important topic for automated scanning electron microscopy. In this paper, different autofocus techniques are discussed and applied to a variety of experimental through-focus series of scanning electron microscopy images with different geometries. The procedure of quality evaluation is described, and for a variety of scanning electron microscope samples it is demonstrated that techniques based on image derivatives and Fourier transforms are in general better than statistical, intensity and histogram-based techniques. Further, it is shown that varying of an extra parameter can dramatically increase quality of an autofocus technique.",
+      "categories": [],
+      "datestamp": "2011-02-15",
+      "doi": "10.1111/j.1365-2818.2010.03383.x",
+      "authors": [
+        "Rudnaya, M E",
+        "Mattheij, R M M",
+        "Maubach, J M L"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8941000828755602,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8941000828755602,
+      "dates": {
+        "first_available": {
+          "value": "2010-10",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8941,
+      "match_quality": "high",
+      "citation_count": 44,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21050212/"
+    },
+    {
+      "id": "15283247",
+      "base_id": "15283247",
+      "title": "Metrics for focusing in extremely noisy scanning electron microscopy condition.",
+      "abstract": "Finding a best focused image in very noisy condition is an extremely difficult task for the SEM user. If a performance, which is much higher than that of an expert in focusing, can be achieved in a computer-controlled scanning electron microscope (SEM), it will be very helpful for our field due to the many possible applications. To accomplish this work, we employ a powerful metric-the covariance obtained by a special scanning method. It can select the best focused image from a series of SEM images acquired by altering the focus of the objective lens under an extremely noisy SEM image condition. The noise immunity of the present method is quantitatively evaluated, and it is further improved based on the obtained evaluation result.",
+      "categories": [],
+      "datestamp": "2004-08-17",
+      "doi": "",
+      "authors": [
+        "Oho, Eisaku",
+        "Kawamura, Kazunari",
+        "Hatakeyama, Toshiaki",
+        "Suzuki, Kazuhiko"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8861553787997289,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8861553787997289,
+      "dates": {
+        "first_available": {
+          "start": "2004-05-01",
+          "end": "2004-06-30",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8862,
+      "match_quality": "high",
+      "citation_count": 10,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15283247/"
+    },
+    {
+      "id": "28728043",
+      "base_id": "28728043",
+      "title": "Autofocus on moving object in scanning electron microscope.",
+      "abstract": "The sharpness of the images coming from a Scanning Electron Microscope (SEM) is a very important property for many computer vision applications at micro- and nanoscale. It represents how much object details are distinctive in the images: the object may be perceived sharp or blurred. Image sharpness highly depends on the value of focal distance, or working distance in the case of the SEM. Autofocus is the technique allowing to automatically adjust the working distance to maximize the sharpness. Most of the existing algorithms allows working only with a static object which is enough for the tasks of visualization, manual microanalysis or microcharacterization. These applications work with a low frame rate, less than 1\u202fHz, that guarantees a low level of noise. However, static autofocus can not be used for samples performing continuous 3D motion, which is the case of robotic applications where it is required to carry out a continuous 3D position measurement, e.g., nano-assembly or nanomanipulation. Moreover, in addition to constantly keeping object in focus while it is moving, it is required to perform the operation at high frame rate. The approach offering both these possibilities is presented in this paper and is referred as dynamic autofocus. The presented solution is based on stochastic optimization techniques. It allows tracking the maximum of the sharpness of the images without sweep and without training. It works under uncertainty conditions: presence of noise in images, unknown maximal sharpness and unknown 3D motion of the specimen. The experiments, that were performed with noisy images at high frame rate (5\u202fHz), were conducted on a Carl Zeiss Auriga 60 FE-SEM. They prove the robustness of the algorithm with respect to the variation of optimization parameters, object speed and magnification. Moreover, it is invariant to the object structure and its variation in time.",
+      "categories": [
+        "Autofocus",
+        "Gradient descent",
+        "SEM",
+        "Stochastic optimization"
+      ],
+      "datestamp": "2018-08-06",
+      "doi": "10.1016/j.ultramic.2017.07.008",
+      "authors": [
+        "Kudryavtsev, Andrey V",
+        "Demb\u00e9l\u00e9, Sounkalo",
+        "Piat, Nadine"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8761662474968149,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8761662474968149,
+      "dates": {
+        "first_available": {
+          "value": "2017-07-12",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8762,
+      "match_quality": "high",
+      "citation_count": 16,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28728043/"
+    },
+    {
+      "id": "21381045",
+      "base_id": "21381045",
+      "title": "Image noise cross-correlation for signal-to-noise ratio estimation in scanning electron microscope images.",
+      "abstract": "A new and robust parameter estimation technique, named image noise cross-correlation, is proposed to predict the signal-to-noise ratio (SNR) of scanning electron microscope images. The results of SNR and variance estimation values are tested and compared with nearest neighborhood and first-order interpolation. Overall, the proposed method is best as its estimations for the noise-free peak and SNR are most consistent and accurate to within a certain acceptable degree, compared with the others.",
+      "categories": [],
+      "datestamp": "2011-08-02",
+      "doi": "10.1002/sca.20223",
+      "authors": [
+        "Sim, K S",
+        "Nia, M E",
+        "Tso, C P"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8596415397852251,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8596415397852251,
+      "dates": {
+        "first_available": {
+          "start": "2011-03-01",
+          "end": "2011-03-04",
+          "precision": "range",
+          "basis": "combined_evidence"
+        }
+      },
+      "relevance_score": 0.8596,
+      "match_quality": "high",
+      "citation_count": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21381045/"
+    },
+    {
+      "id": "27159047",
+      "base_id": "27159047",
+      "title": "Combining gradient ascent search and support vector machines for effective autofocus of a field emission-scanning electron microscope.",
+      "abstract": "Autofocus is an important issue in electron microscopy, particularly at high magnification. It consists in searching for sharp image of a specimen, that is corresponding to the peak of focus. The paper presents a machine learning solution to this issue. From seven focus measures, support vector machines fitting is used to compute the peak with an initial guess obtained from a gradient ascent search, that is search in the direction of higher gradient of focus. The solution is implemented on a Carl Zeiss Auriga FE-SEM with a three benchmark specimen and magnification ranging from x300 to x160 000. Based on regularized nonlinear least squares optimization, the solution overtakes the literature nonregularized search and Fibonacci search methods: accuracy improvement ranges from 1.25 to 8 times, fidelity improvement ranges from 1.6 to 28 times, and speed improvement ranges from 1.5 to 4 times. Moreover, the solution is practical by requiring only an off-line easy automatic train with cross-validation of the support vector machines.",
+      "categories": [
+        "Autofocus",
+        "gradient ascent search",
+        "machine learning",
+        "normalized variance",
+        "scanning electron microscopy",
+        "support vector machines regression"
+      ],
+      "datestamp": "2018-03-29",
+      "doi": "10.1111/jmi.12419",
+      "authors": [
+        "Demb\u00e9l\u00e9, S",
+        "Lehmann, O",
+        "Medjaher, K",
+        "Marturi, N",
+        "Piat, N"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8526055118405943,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8526055118405943,
+      "dates": {
+        "first_available": {
+          "value": "2016-05-09",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8526,
+      "match_quality": "high",
+      "citation_count": 7,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27159047/"
+    },
+    {
+      "id": "22900970",
+      "base_id": "22900970",
+      "title": "Performance of new signal-to-noise ratio estimation for SEM images based on single image noise cross-correlation.",
+      "abstract": "A new technique for estimation of signal-to-noise ratio in scanning electron microscope images is reported. The method is based on the image noise cross-correlation estimation model recently developed. We derive the basic performance limits on a single image signal-to-noise ratio estimation using the Cramer-Rao inequality. The results are compared with those from existing estimation methods including the nearest neighbourhood (the simple method), the first order linear interpolator, and the autoregressive based estimator. The comparisons were made using several tests involving different images within the performance bounds. From the results obtained, the efficiency and accuracy of image noise cross-correlation estimation technique is considerably better than the other three methods.",
+      "categories": [],
+      "datestamp": "2013-03-12",
+      "doi": "10.1111/j.1365-2818.2012.03657.x",
+      "authors": [
+        "Sim, K S",
+        "Nia, M E",
+        "Tso, C P",
+        "Lim, W K"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8510198620042722,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8510198620042722,
+      "dates": {
+        "first_available": {
+          "value": "2012-08-20",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.851,
+      "match_quality": "high",
+      "citation_count": 10,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22900970/"
+    }
+  ],
+  "_meta": {
+    "request_id": "5ce8432048914f4ba3bcd1d5e0c093e6",
+    "tool": "semantic_search_papers",
+    "duration_ms": 764,
+    "server_version": "0.12.6",
+    "db_duration_ms": 763
+  }
+}

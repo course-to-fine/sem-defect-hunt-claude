@@ -1,0 +1,218 @@
+{
+  "query": "scanning electron microscope depth of field inversely proportional to magnification and convergence angle",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8029,
+  "spread": 0.0072,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "67% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "22016221",
+      "base_id": "22016221",
+      "title": "New method for determining the depth of field of microscope systems.",
+      "abstract": "This paper presents new formulas to determine the depth of field (DOF) of optical and digital microscope systems. Unlike the conventional DOF formula, the new methods consider the interplay of geometric and diffraction optics for infinite and finite optical microscopes and for corresponding digital microscope systems. It is shown that in addition to the well understood parameters such as numerical apertures, focal length, and light wavelength, system components such as aperture stops also affect the DOF. For the same objective lens, the DOF is inversely proportional to the size of the aperture stop, and it is proportional to the focal length of the ocular lens. It is also shown that under optimal viewing and operating conditions, the visual accommodation of human observers has no meaningful impact on DOF. The new formulas reported are useful for accurately calculating the DOF of microscopes.",
+      "categories": [],
+      "datestamp": "2012-02-24",
+      "doi": "10.1364/AO.50.005524",
+      "authors": [
+        "Chen, Xiaodong",
+        "Ren, Liqiang",
+        "Qiu, Yuchen",
+        "Liu, Hong"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8028640760535818,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8028640760535818,
+      "dates": {
+        "first_available": {
+          "value": "2011-10-01",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8029,
+      "match_quality": "good",
+      "citation_count": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22016221/"
+    },
+    {
+      "id": "11463194",
+      "base_id": "11463194",
+      "title": "Beam characteristics for various sizes of annular aperture on scanning electron microscope.",
+      "abstract": "Using an analogy between light optics and electron optics, we have calculated beam characteristics such as the beam profile and the optical transfer function for several sizes of annular and circular apertures on a scanning electron microscope (SEM). It has been found that an annular aperture improves the image quality with regard to several kinds of image resolution and the depth of focus at the price of good low-frequency (nu) contrast. In contrast with conventional circular-aperture SEM images, a combination of a low-nu-pass filtered, circular-aperture SEM image with a high-nu-pass filtered, annular-aperture SEM image has the potential to enhance the image quality in terms of both the image resolution and the depth of focus.",
+      "categories": [],
+      "datestamp": "2001-08-16",
+      "doi": "",
+      "authors": [
+        "Ishitani, T",
+        "Sato, M",
+        "Todokoro, H"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8012273701115407,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8012273701115407,
+      "dates": {
+        "first_available": {
+          "value": "2001-08",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8012,
+      "match_quality": "good",
+      "citation_count": 6,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11463194/"
+    },
+    {
+      "id": "16878787",
+      "base_id": "16878787",
+      "title": "Corrections of magnification and focusing in a cathode lens-equipped scanning electron microscope.",
+      "abstract": "One of the well-proven and efficient methods of obtaining a very low-energy impact of primary electrons in the scanning electron microscope is to introduce a retarding field element below the pole piece of the objective lens (OL). It is advantageous to use the specimen alone as the negatively biased electrode (i.e., cathode of the cathode lens). The optical power of the cathode lens modifies some of the standard parameters of the image formation such as relation of working distance to OL excitation or magnification to the scanning coils current, the impact angle of primary electrons, and so forth. In computer-controlled electron microscopes these parameters, particularly with regard to focusing and magnification, can be corrected automatically. Derivation of algorithms for such corrections and their experimental verifications are presented in this paper. Furthermore, a more accurate analytical expression for the focal length of an aperture lens is derived.",
+      "categories": [],
+      "datestamp": "2006-08-31",
+      "doi": "",
+      "authors": [
+        "Zobacov\u00e1, J",
+        "Zobac, M",
+        "Oral, M",
+        "M\u00fcllerov\u00e1, I",
+        "Frank, L"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7955341039066257,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7955341039066257,
+      "dates": {
+        "first_available": {
+          "start": "2006-05-01",
+          "end": "2006-06-30",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7955,
+      "match_quality": "good",
+      "citation_count": 9,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16878787/"
+    },
+    {
+      "id": "15612201",
+      "base_id": "15612201",
+      "title": "Improved depth of field in the scanning electron microscope derived from through-focus image stacks.",
+      "abstract": "The depth of field limit in the scanning electron microscope (SEM) can be overcome by recording stacks of through-focus images (as in conventional and confocal optical microscopy) which are postprocessed to generate an all-in-focus image. Images are recorded under constant electron optical conditions by mechanical Z-axis movement of the sample. This gives rise to a change in magnification through the stack due to the perspective projection of the SEM image. Calculation of the necessary scaling as well as the derivation of best focus information at every patch in the image--and a contour map function derived from the selected patch depths--are incorporated in a new software package (Auto-Montage Pro). The utility of these procedures is demonstrated with examples from the study of human osteoporotic bone, where results show uncoupling of resorption and formation. The procedure can be combined with pseudo-colour coding for the direction of apparent illumination when using backscattered electron (BSE) detectors in contrasting positions.",
+      "categories": [
+        "Imaging, Three-Dimensional"
+      ],
+      "datestamp": "2005-01-12",
+      "doi": "",
+      "authors": [
+        "Boyde, Alan"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7908840151794155,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7908840151794155,
+      "dates": {
+        "first_available": {
+          "start": "2004-11-01",
+          "end": "2004-12-31",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7909,
+      "match_quality": "good",
+      "citation_count": 14,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15612201/"
+    },
+    {
+      "id": "10945330",
+      "base_id": "10945330",
+      "title": "New concept of information resolution in scanning electron microscope images",
+      "abstract": "As a new means to evaluate SEM images from the viewpoint of image information, we have proposed information resolution, Rinf, defined as a spatial length per bit in information-passing capacity (IPC). The IPC densities (per basic area) were carried out by both taking into account the signal-to-noise ratio of the statistical mean power densities and applying a previously reported fitting functions to an optical system with an arbitrary size of aberration, diffraction (including lambda = 0), and source. Here, the nu-independent specimen contrast of tau(s)(nu)= 1 [used in Eq. (9)] is assumed. General characteristics on Rinf are typically plotted as a curve of log (Rinf/R(inf, ideal)) vs. log T, where T is (Bm2 + Cm4)(1/2), Bm and Cm are the modified spherical and chromatic aberrations, respectively. The subscript \"ideal\" represents an aberration-free optical system. The values of Rinf [calculated by Eq. (11)] are compared to those of the conventional beam size d [calculated by Eq. (1)] and the previously reported modified resolution Res [calculated by Eq. (7)]. It was found that R(inf, min) value is 0.3-0.9 times as small as the d(min) value and its corresponding beam semi-angle alpha(inf, min) is 1.2-1.8 times as large as the alpha(conv, min) value (depending on S/N).",
+      "categories": [],
+      "datestamp": "2019-11-20",
+      "doi": "",
+      "authors": [
+        "Ishitani",
+        "Sato"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7878818760387586,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7878818760387586,
+      "dates": {
+        "first_available": {
+          "value": "2000-08",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7879,
+      "match_quality": "good",
+      "citation_count": 3,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10945330/"
+    },
+    {
+      "id": "32300801",
+      "base_id": "32300801",
+      "title": "Particle diameter, signal-to-noise ratio and beam requirements for extended Rayleigh resolution measurements in the scanning electron microscope.",
+      "abstract": "The extended Rayleigh resolution measure was introduced to give a generalized resolution measure that can be readily applied to imaging and resolving particles that have finite size. Here, we make a detailed analysis of the influence of the particle size on this resolution measure. We apply this to scanning electron microscopy, under simple assumption of a Gaussian electron beam intensity distribution and a directly proportional emitted signal yield without detailed consideration of scattering internal to the sample, other than being proportional to the sample thickness. From this, we produce beam-width normalized characteristics relating the particle diameter and resolution measure, while also taking consideration of the reduced signal yield that occurs from smaller particles. From our analysis of these characteristics, which we fit to experimental image data, we see that particle diameters <0.7 times the beam 1/e full width, d, give agreement better than 10% with the true extended Rayleigh resolution. Furthermore, we consider the signal current that must be collected to reliably distinguish between the mid-gap and peak intensity regions in the particle images. This leads to a practical guide that the signal-to-noise ratio (SNR) occurring between large area, continuous regions made of the same materials as the particle and background should typically be 10-30 times greater than the SNR that is desired to be achieved between the peak and mid-gap regions of just resolved adjacent identical particles having diameters in the size range 0.4-0.7d.",
+      "categories": [
+        "Rayleigh criterion",
+        "Rose criterion",
+        "contrast-to-noise ratio",
+        "particle size",
+        "scanning electron microscope",
+        "signal-to-noise ratio"
+      ],
+      "datestamp": "2020-07-31",
+      "doi": "10.1093/jmicro/dfaa018",
+      "authors": [
+        "Blackburn, Arthur M",
+        "Sasaki, Tomoyo"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7833539033556975,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7833539033556975,
+      "dates": {
+        "first_available": {
+          "value": "2020-07-30",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7834,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32300801/"
+    }
+  ],
+  "_meta": {
+    "request_id": "20dd1e465f94443e9546868f36198427",
+    "tool": "semantic_search_papers",
+    "duration_ms": 649,
+    "server_version": "0.12.6",
+    "db_duration_ms": 648
+  }
+}

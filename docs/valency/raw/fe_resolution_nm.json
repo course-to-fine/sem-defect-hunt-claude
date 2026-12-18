@@ -1,0 +1,216 @@
+{
+  "query": "SEM image sharpness criterion blur relative to feature size resolution assessment",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8196,
+  "spread": 0.0011,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "67% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "12166807",
+      "base_id": "12166807",
+      "title": "A method for personal expertise-independent evaluation of image resolution in scanning electron microscopy.",
+      "abstract": "The two conventional methods currently employed for the evaluation of image resolution in scanning electron microscopy are the gap method and a fast Fourier transform (FFT) method. These can be highly dependent on personal expertise on the distinction between signal information and noise contained in a micrograph. Hence, the present paper proposes an alternative method (referred to as a contrast-to-gradient (CG) method) that can determine the image resolution of a micrograph without requiring personal expertise on the judgment of noise. The image resolution in the CG method is defined as a weighted harmonic mean of the local resolution, which is proportional to the quotient of the threshold contrast divided by the local gradient. The local gradient is calculated from the quadratic function that best fits the local pixel intensities over 5 x 5 pixels. It has been shown that the CG method, compared with the FFT method, has a broader range of applications for various types of images, such as low-contrast, noise-containing, filter-processed, highly directional, and quasi-periodic feature images.",
+      "categories": [],
+      "datestamp": "2002-08-29",
+      "doi": "",
+      "authors": [
+        "Ishitani, Tohru",
+        "Sato, Mitsugu"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.819600661194738,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.819600661194738,
+      "dates": {
+        "first_available": {
+          "start": "2002-07-01",
+          "end": "2002-08-31",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8196,
+      "match_quality": "good",
+      "citation_count": 9,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12166807/"
+    },
+    {
+      "id": "10483879",
+      "base_id": "10483879",
+      "title": "Image sharpness measurement in the scanning electron-microscope--part III.",
+      "abstract": "Fully automated or semi-automated scanning electron microscopes (SEM) are now commonly used in semiconductor production and other forms of manufacturing. Testing and proving that the instrument is performing at a satisfactory level of sharpness is an important aspect of quality control. The application of Fourier analysis techniques to the analysis of SEM images is a useful methodology for sharpness measurement. In this paper, a statistical measure known as the multivariate kurtosis is proposed as an additional useful measure of the sharpness of SEM images. Kurtosis is designed to be a measure of the degree of departure of a probability distribution. For selected SEM images, the two-dimensional spatial Fourier transforms were computed. Then the bivariate kurtosis of this Fourier transform was calculated as though it were a probability distribution. Kurtosis has the distinct advantage that it is a parametric (i.e., a dimensionless) measure and is sensitive to the presence of the high spatial frequencies necessary for acceptable levels of image sharpness. The applications of this method to SEM metrology will be discussed.",
+      "categories": [],
+      "datestamp": "1999-10-28",
+      "doi": "",
+      "authors": [
+        "Zhang, N F",
+        "Postek, M T",
+        "Larrabee, R D",
+        "Vlad\u00e1r, A E",
+        "Keery, W J",
+        "Jones, S N"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8190939733846276,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8190939733846276,
+      "dates": {
+        "first_available": {
+          "start": "1999-07-01",
+          "end": "1999-08-31",
+          "precision": "range",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8191,
+      "match_quality": "good",
+      "citation_count": 57,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10483879/"
+    },
+    {
+      "id": "15332651",
+      "base_id": "15332651",
+      "title": "Contrast-to-gradient method for the evaluation of image resolution taking account of random noise in scanning electron microscopy.",
+      "abstract": "We have taken random image noise into consideration in the contrast-to-gradient (CG) method for the evaluation of image resolution R in scanning electron microscopy (SEM). When looking at the local fine pattern in the SEM micrograph containing much random noise, viewers gradually expand the region of interest (ROI) to improve the signal-to-noise ratio (SNR) and to recognize the pattern. We employed this approach in the CG algorithm to evaluate potential resolution Rpot, which is defined as the minimal/most accurate CG resolution calculated in the ROI expanding process. The image noise or SNR also is evaluated by the parameter deltaR / R, where deltaR is a standard deviation of R. The Rpot values depending on SNR are useful for comparison among images containing different random noise.",
+      "categories": [
+        "Algorithms",
+        "Image Enhancement",
+        "Image Processing, Computer-Assisted"
+      ],
+      "datestamp": "2004-09-30",
+      "doi": "",
+      "authors": [
+        "Ishitani, Tohru",
+        "Sato, Mitsugu"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.818896467351446,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.818896467351446,
+      "dates": {
+        "first_available": {
+          "value": "2004",
+          "precision": "year",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8189,
+      "match_quality": "good",
+      "citation_count": 8,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15332651/"
+    },
+    {
+      "id": "17172265",
+      "base_id": "17172265",
+      "title": "Influence of a combination of random noise and pattern-edge width (in pixels) on contrast-to-gradient image resolution in scanning electron microscopy.",
+      "abstract": "The contrast-to-gradient (CG) method has been proposed previously for the evaluation of image resolution in scanning electron microscopy (SEM). In the CG algorithm, the image to be evaluated is gradually reduced to form the 1/r-reduced image (r = 1, 2, 3, ...) until the representative features of local patterns are accurately recognizable after the corresponding r-th noise reduction. We have studied the influence of a combination of random noise and pattern-edge width (in pixels) on the CG resolution R using both PC-made test images and typical SEM images. As the random noise is larger, the value of R becomes larger (or poorer). The increase in R due to the noise influence is more significant for the narrower width of the pattern edge. This satisfactorily agrees with the common idea that the image resolution is to reflect the sharpness of the pattern edge recognized in the image noise. By revising the form of DeltaR from the weighted standard fluctuation of R to the differential of R, a significantly weak N(dot)-dependency on R has been favorably confirmed, with keeping firmly the noise-dependency on R. Here, N(dot) is the number of pattern dots in the image.",
+      "categories": [],
+      "datestamp": "2007-04-26",
+      "doi": "",
+      "authors": [
+        "Ishitani, Tohru",
+        "Sato, Mitsugu"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8177457152503321,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8177457152503321,
+      "dates": {
+        "first_available": {
+          "value": "2006-10",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8177,
+      "match_quality": "good",
+      "citation_count": 1,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17172265/"
+    },
+    {
+      "id": "31281563",
+      "base_id": "31281563",
+      "title": "No-Reference Quality Assessment Method for Blurriness of SEM Micrographs with Multiple Texture.",
+      "abstract": "Scanning electron microscopy (SEM) plays an important role in the intuitive understanding of microstructures because it can provide ultrahigh magnification. Tens or hundreds of images are regularly generated and saved during a typical microscopy imaging process. Given the subjectivity of a microscopist's focusing operation, blurriness is an important distortion that debases the quality of micrographs. The selection of high-quality micrographs using subjective methods is expensive and time-consuming. This study proposes a new no-reference quality assessment method for evaluating the blurriness of SEM micrographs. The human visual system is more sensitive to the distortions of cartoon components than to those of redundant textured components according to the Gestalt perception psychology and the entropy masking property. Micrographs are initially decomposed into cartoon and textured components. Then, the spectral and spatial sharpness maps of the cartoon components are extracted. One metric is calculated by combining the spatial and spectral sharpness maps of the cartoon components. The other metric is calculated on the basis of the edge of the maximum local variation map of the cartoon components. Finally, the two metrics are combined as the final metric. The objective scores generated using this method exhibit high correlation and consistency with the subjective scores.",
+      "categories": [],
+      "datestamp": "2023-10-12",
+      "doi": "10.1155/2019/4271761",
+      "authors": [
+        "Wang, Hui",
+        "Hu, Xiaojuan",
+        "Xu, Hui",
+        "Li, Shiyin",
+        "Lu, Zhaolin"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8169985662453965,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8169985662453965,
+      "dates": {
+        "first_available": {
+          "value": "2019-06-02",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.817,
+      "match_quality": "good",
+      "citation_count": 4,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31281563/"
+    },
+    {
+      "id": "21050212",
+      "base_id": "21050212",
+      "title": "Evaluating sharpness functions for automated scanning electron microscopy.",
+      "abstract": "Fast and reliable autofocus techniques are an important topic for automated scanning electron microscopy. In this paper, different autofocus techniques are discussed and applied to a variety of experimental through-focus series of scanning electron microscopy images with different geometries. The procedure of quality evaluation is described, and for a variety of scanning electron microscope samples it is demonstrated that techniques based on image derivatives and Fourier transforms are in general better than statistical, intensity and histogram-based techniques. Further, it is shown that varying of an extra parameter can dramatically increase quality of an autofocus technique.",
+      "categories": [],
+      "datestamp": "2011-02-15",
+      "doi": "10.1111/j.1365-2818.2010.03383.x",
+      "authors": [
+        "Rudnaya, M E",
+        "Mattheij, R M M",
+        "Maubach, J M L"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.815915429199308,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.815915429199308,
+      "dates": {
+        "first_available": {
+          "value": "2010-10",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8159,
+      "match_quality": "good",
+      "citation_count": 44,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21050212/"
+    }
+  ],
+  "_meta": {
+    "request_id": "a3c6cfcc50394fbd904b0e6cce984bb8",
+    "tool": "semantic_search_papers",
+    "duration_ms": 504,
+    "server_version": "0.12.6",
+    "db_duration_ms": 503
+  }
+}

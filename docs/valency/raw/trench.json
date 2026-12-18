@@ -1,0 +1,232 @@
+{
+  "query": "SEM imaging bottom of high aspect ratio trench contact hole secondary electron signal loss",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8264,
+  "spread": 0.0083,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "31386150",
+      "base_id": "31386150",
+      "title": "Depth-correlated backscattered electron signal intensity for 3D-profile measurement of high aspect ratio holes.",
+      "abstract": "In-line metrology for measuring 3D features of the high aspect ratio (HAR) holes is becoming more challenging due to the progressing semiconductor technology, particularly in memory devices. Measurements of the bottom critical dimension (CD), taper angles and 3D profiles of the HAR holes require new imaging capabilities. In this work, we explored the characteristics of high-energy backscattered electron (BSE) signals and demonstrated their promising application to 3D metrology. From Monte Carlo simulation results, it is worth noting that BSE signal intensity emitted from an irradiated location in the depth of the hole decreases exponentially with the increase of the depth from the top surface (perpendicular depth) of the hole. Furthermore, the influences of various factors including the electron energy, the depth and the sidewall angle (SWA) of the hole on the attenuation of the BSE signal intensity were investigated. The simulation results show that the attenuation of the BSE signal intensity depends on the electron energy, the depth and the density of the hole but is independent of the SWA and the incident angle of the primary electron beam. Based on the characteristics of the BSE signal intensity, an algorithm was proposed for the 3D metrology of the HAR holes. Finally, the differences in CDs between the measured value and the target value of HAR holes with various geometries were examined. A maximum measurement bias within \u00b12.0\u00a0nm for various holes with different depths, densities and SWA values shows great potential of depth-correlated BSE signals in 3D metrology.",
+      "categories": [
+        "3D metrology",
+        "3D profile",
+        "Monte Carlo simulation",
+        "backscattered electrons",
+        "critical dimension",
+        "high aspect ratio holes"
+      ],
+      "datestamp": "2019-10-16",
+      "doi": "10.1093/jmicro/dfz026",
+      "authors": [
+        "Sun, Wei",
+        "Ohta, Hiroya",
+        "Ninomiya, Taku",
+        "Goto, Yasunori",
+        "Sohta, Yasunari"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8263622850375664,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8263622850375664,
+      "dates": {
+        "first_available": {
+          "value": "2019-10-09",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8264,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31386150/"
+    },
+    {
+      "id": "18163754",
+      "base_id": "18163754",
+      "title": "Transient of scanning electron microscopic images for a buried microstructure in insulators.",
+      "abstract": "We clarify the transient process and its mechanism of scanning electron microscope (SEM) images of a trench microstructure buried in insulators. First, interface charges of primary electrons trapped on the trench are derived from the charging model of a capacitor considering the electron beam induced current, and the surface potential is therefore assumed. The SEM signal current is then determined from its simplified relation with the surface potential. Calculated profiles of the secondary electron (SE) signal current and their time-evolution behaviors can well fit the transient of the experimental SEM images. Results show that the variation of the surface potential due to the transient interface charges and the effect of SE redistribution result in transients of the SEM imaging signal and the image width of the buried trench.",
+      "categories": [],
+      "datestamp": "2008-03-14",
+      "doi": "10.1063/1.2823738",
+      "authors": [
+        "Zhang, Hai-Bo",
+        "Li, Dao-Yu",
+        "Li, Wei-Qin"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8252460189351175,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8252460189351175,
+      "dates": {
+        "first_available": {
+          "value": "2007-12",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8252,
+      "match_quality": "good",
+      "citation_count": 4,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18163754/"
+    },
+    {
+      "id": "19029106",
+      "base_id": "19029106",
+      "title": "Contrast mechanism due to interface trapped charges for a buried SiO2 microstructure in scanning electron microscopy.",
+      "abstract": "We clarify the scanning electron microscopic contrast mechanism for imaging a buried SiO(2) trench microstructure with interface trapped charges by simulating both electron scattering and transport. Here, the interface trapped charges make the SiO(2) film more negatively charged and increase excess holes in the space charge distribution of the electron scattering region. The generated positive surface electric field thus redistributes some emitted secondary electrons and results in the dark contrast. This contrast mechanism is validated by comparing with experiments, and it may also provide an interesting approach for imaging and detecting deep interface trapped charges in insulating films.",
+      "categories": [],
+      "datestamp": "2009-02-23",
+      "doi": "10.1093/jmicro/dfn024",
+      "authors": [
+        "Zhang, Hai-Bo",
+        "Li, Wei-Qin",
+        "Wu, Dan-Wei"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8162023630360332,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8162023630360332,
+      "dates": {
+        "first_available": {
+          "value": "2008-11-22",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8162,
+      "match_quality": "good",
+      "citation_count": 14,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19029106/"
+    },
+    {
+      "id": "2310.14212v1",
+      "base_id": "2310.14212",
+      "title": "Contact holes in vertical electrode structures analyzed by voltage contrast-SEM and conducting AFM",
+      "abstract": "Soaring demands of multi-stacked memory devices request urgent development of backside contact electrode technologies, such as high aspect ratio etching, metallization, and inspection methods. Especially the complex metal contact process should be monitored for each manufacturing step to filter the defective samples and to maintain the high yield of production. Among the inspection methods for detecting the electrical connections, there is voltage contrast (VC)-SEM and conducting AFM (C-AFM). In this report, we investigated the two inspection methods for testing designed samples with different contact hole states. The VC-SEM data shows the contrast variation at the contact holes, from which one may discern the contact status with an optimum voltage. The C-AFM results clearly demonstrate a finite electrical current in the connected contact, while a negligible current in the disconnected one. Finally, we discuss insights of using the two methods for analyzing the contact hole technologies with high aspect ratios.",
+      "categories": [
+        "physics.app-ph",
+        "cond-mat.mtrl-sci"
+      ],
+      "datestamp": "2023-10-24",
+      "doi": "10.1016/j.cap.2023.06.003",
+      "authors": [
+        "Minsun Gu",
+        "Moon Seop Hyun",
+        "Moonsup Han",
+        "Gyungtae Kim",
+        "Young Jun Chang"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8120970771189956,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8120970771189956,
+      "dates": {
+        "first_available": {
+          "value": "2023-10-22",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2023-10-22",
+      "relevance_score": 0.8121,
+      "match_quality": "good",
+      "citation_count": 10,
+      "url": "https://arxiv.org/abs/2310.14212"
+    },
+    {
+      "id": "31109392",
+      "base_id": "31109392",
+      "title": "Estimating Step Heights from Top-Down SEM Images.",
+      "abstract": "Scanning electron microscopy (SEM) is one of the most common inspection methods in the semiconductor industry and in research labs. To extract the height of structures using SEM images, various techniques have been used, such as tilting a sample, or modifying the SEM tool with extra sources and/or detectors. However, none of these techniques focused on extraction of height information directly from top-down images. In this work, using Monte Carlo simulations, we studied the relation between step height and the emission of secondary electrons (SEs) resulting from exposure with primary electrons at different energies. It is found that part of the SE signal, when scanning over a step edge, is determined by the step height rather than the geometry of the step edge. We present a way to quantify this, arriving at a method to determine the height of structures from top-down SEM images. The method is demonstrated on three different samples using two different SEM tools, and atomic force microscopy is used to measure the step height of the samples. The results obtained are in qualitative agreement with the results from the Monte Carlo simulations.",
+      "categories": [
+        "3D topography",
+        "Monte Carlo simulations",
+        "SEM",
+        "height measurement",
+        "top-down inspection"
+      ],
+      "datestamp": "2019-07-23",
+      "doi": "10.1017/S143192761900062X",
+      "authors": [
+        "Arat, Kerim Tugrul",
+        "Bolten, Jens",
+        "Zonnevylle, Aernout Christiaan",
+        "Kruit, Pieter",
+        "Hagen, Cornelis Wouter"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8102471273123522,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8102471273123522,
+      "dates": {
+        "first_available": {
+          "value": "2019-05-21",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8102,
+      "match_quality": "good",
+      "citation_count": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31109392/"
+    },
+    {
+      "id": "1504.04282v1",
+      "base_id": "1504.04282",
+      "title": "Reducing the Aspect Ratio of Contact Holes by In-Situ Low-Angle Cross Sectioning",
+      "abstract": "Auger analysis of high-aspect ratio contact holes of integrated microelectronic devices is a challenging analytical task. Due to geometrical shadowing the primary electron beam and the energy analyser have not the required direct line of sight to the analysis area simultaneously. To solve this problem sample preparation is needed to flatten the 3-dimensional geometry. Here the new approach of in-situ low-angle cross sectioning is applied. By this method material gets removed inside the Auger instrument while the sample is sputtered by Ar+ ions at nearly grazing incidence utilizing the edge of a mask, which partly covers the sample. A very shallow bevel with respect to the sample surface is produced. Thus along the bevel contact holes with suitable aspect ratios are available for the Auger analysis.",
+      "categories": [
+        "cond-mat.mtrl-sci",
+        "physics.ins-det"
+      ],
+      "datestamp": "2015-05-19",
+      "doi": "10.1016/j.elspec.2015.04.012",
+      "authors": [
+        "Uwe Scheithauer"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8072183394435467,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8072183394435467,
+      "dates": {
+        "first_available": {
+          "value": "2015-04-16",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2015-04-16",
+      "relevance_score": 0.8072,
+      "match_quality": "good",
+      "citation_count": 1,
+      "url": "https://arxiv.org/abs/1504.04282"
+    }
+  ],
+  "_meta": {
+    "request_id": "9f4dd0dc2aed4f4193d00de1debce4ea",
+    "tool": "semantic_search_papers",
+    "duration_ms": 552,
+    "server_version": "0.12.6",
+    "db_duration_ms": 552
+  }
+}

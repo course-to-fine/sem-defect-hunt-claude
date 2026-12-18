@@ -1,0 +1,234 @@
+{
+  "query": "SEM dwell time frame averaging signal to noise ratio imaging small features",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8038,
+  "spread": 0.0095,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "1801.04085v1",
+      "base_id": "1801.04085",
+      "title": "How should a fixed budget of dwell time be spent in scanning electron microscopy to optimize image quality?",
+      "abstract": "In scanning electron microscopy, the achievable image quality is often limited by a maximum feasible acquisition time per dataset. Particularly with regard to three-dimensional or large field-of-view imaging, a compromise must be found between a high amount of shot noise, which leads to a low signal-to-noise ratio, and excessive acquisition times. Assuming a fixed acquisition time per frame, we compared three different strategies for algorithm-assisted image acquisition in scanning electron microscopy. We evaluated (1) raster scanning with a reduced dwell time per pixel followed by a state-of-the-art Denoising algorithm, (2) raster scanning with a decreased resolution in conjunction with a state-of-the-art Super Resolution algorithm, and (3) a sparse scanning approach where a fixed percentage of pixels is visited by the beam in combination with state-of-the-art inpainting algorithms. Additionally, we considered increased beam currents for each of the strategies. The experiments showed that sparse scanning using an appropriate reconstruction technique was superior to the other strategies.",
+      "categories": [
+        "cs.CV"
+      ],
+      "datestamp": "2018-01-15",
+      "doi": "",
+      "authors": [
+        "Patrick Trampert",
+        "Faysal Bourghorbel",
+        "Pavel Potocek",
+        "Maurice Peemen",
+        "Christian Schlinkmann",
+        "Tim Dahmen",
+        "Philipp Slusallek"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8038089280222619,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8038089280222619,
+      "dates": {
+        "first_available": {
+          "value": "2018-01-12",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2018-01-12",
+      "relevance_score": 0.8038,
+      "match_quality": "good",
+      "citation_count": 37,
+      "url": "https://arxiv.org/abs/1801.04085"
+    },
+    {
+      "id": "29715521",
+      "base_id": "29715521",
+      "title": "How should a fixed budget of dwell time be spent in scanning electron microscopy to optimize image quality?",
+      "abstract": "In scanning electron microscopy, the achievable image quality is often limited by a maximum feasible acquisition time per dataset. Particularly with regard to three-dimensional or large field-of-view imaging, a compromise must be found between a high amount of shot noise, which leads to a low signal-to-noise ratio, and excessive acquisition times. Assuming a fixed acquisition time per frame, we compared three different strategies for algorithm-assisted image acquisition in scanning electron microscopy. We evaluated (1) raster scanning with a reduced dwell time per pixel followed by a state-of-the-art Denoising algorithm, (2) raster scanning with a decreased resolution in conjunction with a state-of-the-art Super Resolution algorithm, and (3) a sparse scanning approach where a fixed percentage of pixels is visited by the beam in combination with state-of-the-art inpainting algorithms. Additionally, we considered increased beam currents for each of the strategies. The experiments showed that sparse scanning using an appropriate reconstruction technique was superior to the other strategies.",
+      "categories": [
+        "Acquisition time",
+        "Compressed sensing",
+        "Dwell time per pixel",
+        "Inpainting",
+        "Sparse sampling"
+      ],
+      "datestamp": "2018-08-21",
+      "doi": "10.1016/j.ultramic.2018.03.007",
+      "authors": [
+        "Trampert, Patrick",
+        "Bourghorbel, Faysal",
+        "Potocek, Pavel",
+        "Peemen, Maurice",
+        "Schlinkmann, Christian",
+        "Dahmen, Tim",
+        "Slusallek, Philipp"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8038089280222619,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8038089280222619,
+      "dates": {
+        "first_available": {
+          "value": "2018-04-06",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8038,
+      "match_quality": "good",
+      "citation_count": 35,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29715521/"
+    },
+    {
+      "id": "27150131",
+      "base_id": "27150131",
+      "title": "Feature Adaptive Sampling for Scanning Electron Microscopy.",
+      "abstract": "A new method for the image acquisition in scanning electron microscopy (SEM) was introduced. The method used adaptively increased pixel-dwell times to improve the signal-to-noise ratio (SNR) in areas of high detail. In areas of low detail, the electron dose was reduced on a per pixel basis, and a-posteriori image processing techniques were applied to remove the resulting noise. The technique was realized by scanning the sample twice. The first, quick scan used small pixel-dwell times to generate a first, noisy image using a low electron dose. This image was analyzed automatically, and a software algorithm generated a sparse pattern of regions of the image that require additional sampling. A second scan generated a sparse image of only these regions, but using a highly increased electron dose. By applying a selective low-pass filter and combining both datasets, a single image was generated. The resulting image exhibited a factor of \u22483 better SNR than an image acquired with uniform sampling on a Cartesian grid and the same total acquisition time. This result implies that the required electron dose (or acquisition time) for the adaptive scanning method is a factor of ten lower than for uniform scanning.",
+      "categories": [],
+      "datestamp": "2017-08-22",
+      "doi": "10.1038/srep25350",
+      "authors": [
+        "Dahmen, Tim",
+        "Engstler, Michael",
+        "Pauly, Christoph",
+        "Trampert, Patrick",
+        "de Jonge, Niels",
+        "M\u00fccklich, Frank",
+        "Slusallek, Philipp"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7965132808425193,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7965132808425193,
+      "dates": {
+        "first_available": {
+          "value": "2016-05-06",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7965,
+      "match_quality": "good",
+      "citation_count": 45,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27150131/"
+    },
+    {
+      "id": "2510.07886v1",
+      "base_id": "2510.07886",
+      "title": "Signal-to-Noise Ratio in Scanning Electron Microscopy: A Comprehensive Review",
+      "abstract": "Scanning Electron Microscopy (SEM) is critical in nanotechnology, materials science, and biological imaging due to its high spatial resolution and depth of focus. Signal-to-noise ratio (SNR) is an essential parameter in SEM because it directly impacts the quality and interpretability of the images. SEM is widely used in various scientific disciplines, but its utility can be compromised by noise, which degrades image clarity. This review explores multiple aspects of the SEM imaging process, from the principal operation of SEM, sources of noise in SEM, methods for SNR measurement and estimations, to various aspects that affect the SNR measurement and approaches to enhance SNR, both from a hardware and software standpoint. We review traditional and emerging techniques, focusing on their applications, advantages, and limitations. The paper aims to provide a comprehensive understanding of SNR optimization in SEM for researchers and practitioners and to encourage further research in the field.",
+      "categories": [
+        "cs.LG"
+      ],
+      "datestamp": "2025-10-10",
+      "doi": "",
+      "authors": [
+        "K. S. Sim",
+        "I. Bukhori",
+        "D. C. Y. Ong",
+        "K. B. Gan"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7862997662660451,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7862997662660451,
+      "dates": {
+        "first_available": {
+          "value": "2025-10-09",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2025-10-09",
+      "relevance_score": 0.7863,
+      "match_quality": "good",
+      "citation_count": 16,
+      "url": "https://arxiv.org/abs/2510.07886"
+    },
+    {
+      "id": "23813342",
+      "base_id": "23813342",
+      "title": "A dynamic scanning method based on signal-statistics for scanning electron microscopy.",
+      "abstract": "A novel dynamic scanning method for noise reduction in scanning electron microscopy and related applications is presented. The scanning method dynamically adjusts the scanning speed of the electron beam depending on the statistical behavior of the detector signal and gives SEM images with uniform and predefined standard deviation, independent of the signal value itself. In the case of partially saturated images, the proposed method decreases image acquisition time without sacrificing image quality. The effectiveness of the proposed method is shown and compared to the conventional scanning method and median filtering using numerical simulations.",
+      "categories": [
+        "noise",
+        "scanning electron microscopy",
+        "scanning method",
+        "signal-statistics"
+      ],
+      "datestamp": "2015-04-14",
+      "doi": "10.1002/sca.21110",
+      "authors": [
+        "Timischl, F"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7810469915542283,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7810469915542283,
+      "dates": {
+        "first_available": {
+          "value": "2013-06-28",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.781,
+      "match_quality": "good",
+      "citation_count": 5,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23813342/"
+    },
+    {
+      "id": "21866559",
+      "base_id": "21866559",
+      "title": "Highly accurate SNR measurement using the covariance of two SEM images with the identical view.",
+      "abstract": "Quality of an SEM image is strongly influenced by the extent of noise. As a well-known method in the field of SEM, the covariance is applied to measure the signal-to-noise ratio (SNR). This method has potential ability for highly accurate measurement of the SNR, which is hardly known until now. If the precautions discussed in this article are adopted, that method can demonstrate its real ability. These precautions are strongly related to \"proper acquisition of two images with the identical view,\" \"alignment of an aperture diaphragm,\" \"reduction of charging phenomena,\" \"elimination of particular noises,\" and \"accurate focusing,\" As necessary, characteristics in SEM signal and noise are investigated from a few standpoints. When using the maximum performance of this measurement, SNR of many SEM images obtained in a variety of the SEM operating conditions and specimens can be measured accurately.",
+      "categories": [],
+      "datestamp": "2012-08-14",
+      "doi": "10.1002/sca.20279",
+      "authors": [
+        "Oho, Eisaku",
+        "Suzuki, Kazuhiko"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7740662561592133,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7740662561592133,
+      "dates": {
+        "first_available": {
+          "value": "2011-08-22",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7741,
+      "match_quality": "good",
+      "citation_count": 10,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21866559/"
+    }
+  ],
+  "_meta": {
+    "request_id": "69561e772b6f420d91d28503cd2bf06e",
+    "tool": "semantic_search_papers",
+    "duration_ms": 604,
+    "server_version": "0.12.6",
+    "db_duration_ms": 604
+  }
+}

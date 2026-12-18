@@ -31,6 +31,7 @@ Each scored verdict, read as analysis (details in [FINAL_REPORT.md](FINAL_REPORT
 | [PROMPT.md](PROMPT.md) | The brief the agent ran under (six-hour autonomous run) |
 | [PROGRESS.md](PROGRESS.md) | The agent's resume file, as it stood at the end of the run |
 | [docs/OPERATOR_RUNBOOK.md](docs/OPERATOR_RUNBOOK.md) | Procedure for human-driven practice probes |
+| [docs/INSTRUMENT_WRITEUP.md](docs/INSTRUMENT_WRITEUP.md) | How the instrument was run and what each defect took, checked against the literature (Valency) |
 
 The code that produced the scored results is tagged [`freeze-v1`](https://github.com/course-to-fine/sem-defect-hunt-claude/tree/freeze-v1). Later commits add post-scored practice work and operator tooling.
 

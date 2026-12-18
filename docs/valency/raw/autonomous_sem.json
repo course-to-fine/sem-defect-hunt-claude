@@ -1,0 +1,239 @@
+{
+  "query": "autonomous scanning electron microscope agent closed loop defect search",
+  "query_type": "semantic",
+  "confidence": "high_confidence_match",
+  "top_similarity": 0.8533,
+  "spread": 0.0204,
+  "count": 6,
+  "warnings": [],
+  "hints": [],
+  "papers": [
+    {
+      "id": "2311.11145v1",
+      "base_id": "2311.11145",
+      "title": "Benchmarking Feature Extractors for Reinforcement Learning-Based Semiconductor Defect Localization",
+      "abstract": "As semiconductor patterning dimensions shrink, more advanced Scanning Electron Microscopy (SEM) image-based defect inspection techniques are needed. Recently, many Machine Learning (ML)-based approaches have been proposed for defect localization and have shown impressive results. These methods often rely on feature extraction from a full SEM image and possibly a number of regions of interest. In this study, we propose a deep Reinforcement Learning (RL)-based approach to defect localization which iteratively extracts features from increasingly smaller regions of the input image. We compare the results of 18 agents trained with different feature extractors. We discuss the advantages and disadvantages of different feature extractors as well as the RL-based framework in general for semiconductor defect localization.",
+      "categories": [
+        "cs.CV"
+      ],
+      "datestamp": "2023-11-21",
+      "doi": "10.1109/ELMAR59410.2023.10253916",
+      "authors": [
+        "Enrique Dehaerne",
+        "Bappaditya Dey",
+        "Sandip Halder",
+        "Stefan De Gendt"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8532743102085175,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8532743102085175,
+      "dates": {
+        "first_available": {
+          "value": "2023-11-18",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2023-11-18",
+      "relevance_score": 0.8533,
+      "match_quality": "high",
+      "citation_count": 5,
+      "url": "https://arxiv.org/abs/2311.11145"
+    },
+    {
+      "id": "2609.22411v1",
+      "base_id": "2609.22411",
+      "title": "AutoRASOR: Autonomous Rapid Scanning Electron Microscope Operator",
+      "abstract": "Scanning Electron Microscopy (SEM) is a foundational technique for characterizing material microstructure, which dictates many fundamental physical and chemical properties. With the rise of Self-Driving Labs (SDLs), samples are now synthesized in large batches, demanding equally high-throughput, autonomous characterization. Existing automated electron microscopy pipelines are task-specific: they detect pre-defined features, optimize known properties, or require prior knowledge of the sample, restricting each pipeline to the material system it was built for. We introduce AutoRASOR, a task-agnostic autonomous SEM pipeline that captures the multi-scale morphology of an unknown sample without domain-specific pre-training, fine-tuning, or human prompting. AutoRASOR embeds micrographs in real time with a vision foundation model (VFM), DINOv3, and selects regions of interest (ROIs) through two complementary policies: Latent Farthest Point Sampling (LFPS) and active learning on morphological ambiguity, which is the conditional variance of unresolved fine-scale features given lower magnification appearance. Active learning on ambiguity consistently captures more diverse and rare morphologies than random ROI selection, while LFPS reliably recovers the specimen's morphological distribution within a limited capture budget, tested both on real SEM micrographs and synthetic phase-field images. By shifting autonomous characterization from pre-defined, task-specific targeting of features to morphological survey, AutoRASOR generates information-rich multi-scale datasets for diverse downstream tasks. Without the need for domain-specific pre-training or prior material assumptions, this framework can be deployed out-of-the-box to characterize novel materials produced by SDLs.",
+      "categories": [
+        "eess.IV",
+        "cond-mat.mtrl-sci"
+      ],
+      "datestamp": "2026-09-22",
+      "doi": "",
+      "authors": [
+        "Kevin Zhang",
+        "Mohammad Taha",
+        "Rafael Espinosa Castaneda",
+        "Yutong Liu",
+        "Yin Zhu",
+        "Lotan Portal",
+        "Robert A. Mcleod",
+        "Vahid Attari",
+        "Jane Y. Howe",
+        "Jason Hattrick-Simpers"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8376313113112702,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8376313113112702,
+      "dates": {
+        "first_available": {
+          "value": "2026-09-18",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2026-09-18",
+      "relevance_score": 0.8376,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://arxiv.org/abs/2609.22411"
+    },
+    {
+      "id": "2604.13236v1",
+      "base_id": "2604.13236",
+      "title": "SemiFA: An Agentic Multi-Modal Framework for Autonomous Semiconductor Failure Analysis Report Generation",
+      "abstract": "Semiconductor failure analysis (FA) requires engineers to examine inspection images, correlate equipment telemetry, consult historical defect records, and write structured reports, a process that can consume several hours of expert time per case. We present SemiFA, an agentic multi-modal framework that autonomously generates structured FA reports from semiconductor inspection images in under one minute. SemiFA decomposes FA into a four-agent LangGraph pipeline: a DefectDescriber that classifies and narrates defect morphology using DINOv2 and LLaVA-1.6, a RootCauseAnalyzer that fuses SECS/GEM equipment telemetry with historically similar defects retrieved from a Qdrant vector database, a SeverityClassifier that assigns severity and estimates yield impact, and a RecipeAdvisor that proposes corrective process adjustments. A fifth node assembles a PDF report. We introduce SemiFA-930, a dataset of 930 annotated semiconductor defect images paired with structured FA narratives across nine defect classes, drawn from procedural synthesis, WM-811K, and MixedWM38. Our DINOv2-based classifier achieves 92.1% accuracy on 140 validation images (macro F1 = 0.917), and the full pipeline produces complete FA reports in 48 seconds on an NVIDIA A100-SXM4-40 GB GPU. A GPT-4o judge ablation across four modality conditions demonstrates that multi-modal fusion improves root cause reasoning by +0.86 composite points (1-5 scale) over an image-only baseline, with equipment telemetry as the more load-bearing modality. To our knowledge, SemiFA is the first system to integrate SECS/GEM equipment telemetry into a vision-language model pipeline for autonomous FA report generation.",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "eess.IV"
+      ],
+      "datestamp": "2026-04-16",
+      "doi": "",
+      "authors": [
+        "Shivam Chand Kaushik"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8262651875525475,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8262651875525475,
+      "dates": {
+        "first_available": {
+          "value": "2026-04-14",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2026-04-14",
+      "relevance_score": 0.8263,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://arxiv.org/abs/2604.13236"
+    },
+    {
+      "id": "2502.14884v1",
+      "base_id": "2502.14884",
+      "title": "SEM-CLIP: Precise Few-Shot Learning for Nanoscale Defect Detection in Scanning Electron Microscope Image",
+      "abstract": "In the field of integrated circuit manufacturing, the detection and classification of nanoscale wafer defects are critical for subsequent root cause analysis and yield enhancement. The complex background patterns observed in scanning electron microscope (SEM) images and the diverse textures of the defects pose significant challenges. Traditional methods usually suffer from insufficient data, labels, and poor transferability. In this paper, we propose a novel few-shot learning approach, SEM-CLIP, for accurate defect classification and segmentation. SEM-CLIP customizes the Contrastive Language-Image Pretraining (CLIP) model to better focus on defect areas and minimize background distractions, thereby enhancing segmentation accuracy. We employ text prompts enriched with domain knowledge as prior information to assist in precise analysis. Additionally, our approach incorporates feature engineering with textual guidance to categorize defects more effectively. SEM-CLIP requires little annotated data, substantially reducing labor demands in the semiconductor industry. Extensive experimental validation demonstrates that our model achieves impressive classification and segmentation results under few-shot learning scenarios.",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "datestamp": "2025-02-24",
+      "doi": "10.1145/3676536.3676752",
+      "authors": [
+        "Qian Jin",
+        "Yuqi Jiang",
+        "Xudong Lu",
+        "Yumeng Liu",
+        "Yining Chen",
+        "Dawei Gao",
+        "Qi Sun",
+        "Cheng Zhuo"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8236001886631731,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8236001886631731,
+      "dates": {
+        "first_available": {
+          "value": "2025-02-15",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2025-02-15",
+      "relevance_score": 0.8236,
+      "match_quality": "good",
+      "citation_count": 18,
+      "url": "https://arxiv.org/abs/2502.14884"
+    },
+    {
+      "id": "34686722",
+      "base_id": "34686722",
+      "title": "Robust autofocusing for scanning electron microscopy based on a dual deep learning network.",
+      "abstract": "Scanning electron microscopy (SEM) is a high-resolution imaging technique with subnanometer spatial resolution that is widely used in materials science, basic science, and nanofabrication. However, conducting SEM is rather complex due to the nature of using an electron beam and the many parameters that must be adjusted to acquire high-quality images. Only trained operators can use SEM equipment properly, meaning that the use of SEM is restricted. To broaden the usability of SEM, we propose an autofocus method for a SEM system based on a dual deep learning network, which consists of an autofocusing-evaluation network (AENet) and an autofocusing-control network (ACNet). The AENet was designed to evaluate the quality of given images, with scores ranging from 0 to 9 regardless of the magnification. The ACNet can delicately control the focus of SEM online based on the AENet's outputs for any lateral sample position and magnification. The results of these dual networks showed successful autofocus performance on three trained samples. Moreover, the robustness of the proposed method was demonstrated by autofocusing on unseen samples. We expect that our autofocusing system will not only contribute to expanding the versatility of SEM but will also be applicable to various microscopes.",
+      "categories": [],
+      "datestamp": "2021-10-26",
+      "doi": "10.1038/s41598-021-00412-5",
+      "authors": [
+        "Lee, Woojin",
+        "Nam, Hyeong Soo",
+        "Kim, Young Gon",
+        "Kim, Yong Ju",
+        "Lee, Jun Hee",
+        "Yoo, Hongki"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8235976768918306,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8235976768918306,
+      "dates": {
+        "first_available": {
+          "value": "2021-10-22",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8236,
+      "match_quality": "good",
+      "citation_count": 34,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34686722/"
+    },
+    {
+      "id": "2409.06833v2",
+      "base_id": "2409.06833",
+      "title": "Scanning Electron Microscopy-based Automatic Defect Inspection for Semiconductor Manufacturing: A Systematic Review",
+      "abstract": "In this review, automatic defect inspection algorithms that analyze Scanning Electron Microscopy (SEM) images for Semiconductor Manufacturing (SM) are identified, categorized, and discussed. This is a topic of critical importance for the SM industry as the continuous shrinking of device patterns has led to increasing defectivity and a greater prevalence of higher-resolution imaging tools such as SEM. Among others, these aspects threaten to increase costs due to increased inspection time-to-solution and decreased yield. Relevant research papers were systematically identified in four popular publication databases in January 2024. A total of 103 papers were selected after screening for novel contributions relating to automatic SEM image analysis algorithms for semiconductor defect inspection. These papers were then categorized based on the inspection tasks they addressed, their evaluation metrics, and the type of algorithms used. A notable finding from this categorization is that reference-based defect detection algorithms were the most popular algorithm type until 2020 when Deep Learning (DL)-based inspection algorithms became more popular, especially for defect classification. Furthermore, four broader research questions were discussed to come to the following conclusions: (i) the key components of inspection algorithms are set up, pre-processing, feature extraction, and final prediction; (ii) the maturity of the manufacturing process affects the data availability and required sensitivity of inspection algorithms; (iii) key challenges for these algorithms relate to the desiderata of minimizing time-to-solution which pushes for high imaging throughput, reducing manual input during algorithm setup, and higher processing throughput; and (iv) three promising directions for future work are suggested based on gaps in the reviewed literature that address key remaining limitations.",
+      "categories": [
+        "eess.IV"
+      ],
+      "datestamp": "2025-06-02",
+      "doi": "10.1117/1.JMM.24.2.020901",
+      "authors": [
+        "Enrique Dehaerne",
+        "Bappaditya Dey",
+        "Victor Blanco",
+        "Jesse Davis"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.821492228107669,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.821492228107669,
+      "dates": {
+        "first_available": {
+          "value": "2024-09-10",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2024-09-10",
+      "relevance_score": 0.8215,
+      "match_quality": "good",
+      "citation_count": 42,
+      "url": "https://arxiv.org/abs/2409.06833"
+    }
+  ],
+  "_meta": {
+    "request_id": "19da7ec3bc4c493d9f5469aee07d5d32",
+    "tool": "semantic_search_papers",
+    "duration_ms": 615,
+    "server_version": "0.12.6",
+    "db_duration_ms": 614
+  }
+}

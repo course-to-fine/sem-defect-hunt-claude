@@ -1,0 +1,266 @@
+{
+  "query": "metalens nanopillar SEM characterization fabrication",
+  "query_type": "semantic",
+  "confidence": "good_match",
+  "top_similarity": 0.8119,
+  "spread": 0.0175,
+  "count": 6,
+  "warnings": [],
+  "hints": [],
+  "papers": [
+    {
+      "id": "34578646",
+      "base_id": "34578646",
+      "title": "Silicon Metalens Fabrication from Electron Beam to UV-Nanoimprint Lithography.",
+      "abstract": "This study presents the design and manufacture of metasurface lenses optimized for focusing light with 1.55 \u00b5m wavelength. The lenses are fabricated on silicon substrates using electron beam lithography, ultraviolet-nanoimprint lithography and cryogenic deep reactive-ion etching techniques. The designed metasurface makes use of the geometrical phase principle and consists of rectangular pillars with target dimensions of height h = 1200 nm, width w = 230 nm, length l = 354 nm and periodicity p = 835 nm. The simulated efficiency of the lens is 60%, while the master lenses obtained by using electron beam lithography are found to have an efficiency of 45%. The lenses subsequently fabricated via nanoimprint are characterized by an efficiency of 6%; the low efficiency is mainly attributed to the rounding of the rectangular nanostructures during the pattern transfer processes from the resist to silicon due to the presence of a thicker residual layer.",
+      "categories": [
+        "EBL patterning",
+        "UV-NIL patterning",
+        "cryogenic etching process",
+        "stamp fabrication"
+      ],
+      "datestamp": "2021-10-01",
+      "doi": "10.3390/nano11092329",
+      "authors": [
+        "Baracu, Angela Mihaela",
+        "Avram, Marius Andrei",
+        "Breazu, Carmen",
+        "Bunea, Mihaela-Cristina",
+        "Socol, Marcela",
+        "Stanculescu, Anca",
+        "Matei, Elena",
+        "Thrane, Paul Conrad Vaagen",
+        "Dirdal, Christopher Andrew",
+        "Dinescu, Adrian",
+        "Rasoga, Oana"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.811895211998394,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.811895211998394,
+      "dates": {
+        "first_available": {
+          "value": "2021-09-07",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8119,
+      "match_quality": "good",
+      "citation_count": 35,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34578646/"
+    },
+    {
+      "id": "36770397",
+      "base_id": "36770397",
+      "title": "UV-Nanoimprint and Deep Reactive Ion Etching of High Efficiency Silicon Metalenses: High Throughput at Low Cost with Excellent Resolution and Repeatability.",
+      "abstract": "As metasurfaces begin to find industrial applications there is a need to develop scalable and cost-effective fabrication techniques which offer sub-100 nm resolution while providing high throughput and large area patterning. Here we demonstrate the use of UV-Nanoimprint Lithography and Deep Reactive Ion Etching (Bosch and Cryogenic) towards this goal. Robust processes are described for the fabrication of silicon rectangular pillars of high pattern fidelity. To demonstrate the quality of the structures, metasurface lenses, which demonstrate diffraction limited focusing and close to theoretical efficiency for NIR wavelengths \u03bb \u2208 (1.3 \u03bcm, 1.6 \u03bcm), are fabricated. We demonstrate a process which removes the characteristic sidewall surface roughness of the Bosch process, allowing for smooth 90-degree vertical sidewalls. We also demonstrate that the optical performance of the metasurface lenses is not affected adversely in the case of Bosch sidewall surface roughness with 45 nm indentations (or scallops). Next steps of development are defined for achieving full wafer coverage.",
+      "categories": [
+        "metasurfaces",
+        "nanopatterning",
+        "photonic sensors"
+      ],
+      "datestamp": "2023-02-14",
+      "doi": "10.3390/nano13030436",
+      "authors": [
+        "Dirdal, Christopher A",
+        "Milenko, Karolina",
+        "Summanwar, Anand",
+        "Dullo, Firehun T",
+        "Thrane, Paul C V",
+        "Rasoga, Oana",
+        "Avram, Andrei M",
+        "Dinescu, Adrian",
+        "Baracu, Angela M"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7937163560540665,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7937163560540665,
+      "dates": {
+        "first_available": {
+          "value": "2023-01-20",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7937,
+      "match_quality": "good",
+      "citation_count": 28,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36770397/"
+    },
+    {
+      "id": "2004.11133v1",
+      "base_id": "2004.11133",
+      "title": "Towards High Throughput Large Area Metalens Fabrication using UV-Nanoimprint lithography and Bosch Deep Reactive Ion Etching",
+      "abstract": "We demonstrate the fabrication of diffraction-limited dielectric metasurface lenses for NIR by use of standard industrial high throughput silicon processing techniques: UV Nano Imprint Lithography (UV-NIL) combined with continuous Reactive Ion Etching (RIE) and pulsed Bosch Deep Reactive Ion Etching (DRIE). As the research field of metasurfaces moves towards applications these techniques are relevant as potential replacements of commonly used cost-intensive fabrication methods utilizing Electron Beam Lithography. We show that washboard-type sidewall surface roughness arising from the Bosch DRIE process can be compensated for in the design of the metasurface, without deteriorating lens quality. Particular attention is given to fabrication challenges that must be overcome towards high throughput production of relevance to commercial applications. Lens efficiencies are measured to be 30% and 17% at wavelengths {\\lambda} = 1.55$\\mu$m and {\\lambda} = 1.31$\\mu$m, respectively. A number of routes towards process optimization are proposed in relation to encountered challenges.",
+      "categories": [
+        "physics.app-ph",
+        "physics.optics"
+      ],
+      "datestamp": "2020-06-24",
+      "doi": "10.1364/OE.393328",
+      "authors": [
+        "Christopher A. Dirdal",
+        "Geir Uri Jensen",
+        "Hallvard Angelsk\\aar",
+        "Paul Conrad Vaagen Thrane",
+        "Jo Gjessing",
+        "Daniel Alfred Ordnung"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7895425278281529,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7895425278281529,
+      "dates": {
+        "first_available": {
+          "value": "2020-03-21",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2020-03-21",
+      "relevance_score": 0.7895,
+      "match_quality": "good",
+      "citation_count": 61,
+      "url": "https://arxiv.org/abs/2004.11133"
+    },
+    {
+      "id": "2610.38203v1",
+      "base_id": "2610.38203",
+      "title": "Converting a superseded Raith electron beam pattern generator into an unattended Critical Dimension SEM",
+      "abstract": "Design-based metrology of academic electron beam lithography (EBL) is bottlenecked by low-throughput imaging. For integrated photonics, where nanometre-scale structural variation can significantly limit device performance, scanning electron microscopy (SEM) is the standard tool for critical dimension (CD) metrology, revealing the structure of devices that is not available from optical measurements. Manual SEM imaging on a wafer-scale is time-intensive, can feature operator-dependent distortions, and yields too few data to reliably close the nanofabrication calibration loop. The following details a methodology that utilises existing hardware in an academic cleanroom: a GDSII-to-SEM software workflow that converts a facility's superseded pattern generator into a CD-SEM for unattended image acquisition and efficient CD and line edge roughness (LER) extraction. This is shown for a Raith eLine Plus, and is expected to be applicable to other pattern generators running Raith's NanoSuite. Presented are results demonstrating its three use cases within a facility: accelerated calibration of two photoresists' process windows; chip-scale metrology of integrated photonic devices to track CD variation; and mass dataset acquisition for convolutional neural network training to predict process distortion. This methodology enables foundry-style, metrology-driven process calibration in academic cleanrooms, generalisable beyond photonics to any EBL nanofabrication that requires nanometre-scale CD control.",
+      "categories": [
+        "physics.ins-det",
+        "physics.app-ph",
+        "physics.data-an",
+        "physics.optics"
+      ],
+      "datestamp": "2026-10-30",
+      "doi": "",
+      "authors": [
+        "Will Gunn",
+        "Han-Hao Cheng",
+        "Daniel Peace",
+        "Fernando Gottardo",
+        "Lachlan Hanrahan",
+        "Zachary Degnan",
+        "Keith Moulding",
+        "Nit Taksatorn",
+        "Roger Wepf",
+        "Markus Rambach",
+        "Andrew G. White"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.788817411067141,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.788817411067141,
+      "dates": {
+        "first_available": {
+          "value": "2026-10-28",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2026-10-28",
+      "relevance_score": 0.7888,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://arxiv.org/abs/2610.38203"
+    },
+    {
+      "id": "38571236",
+      "base_id": "38571236",
+      "title": "Fabrication of multilevel metalenses using multiphoton lithography: from design to evaluation.",
+      "abstract": "We present a procedure for the design of multilevel metalenses and their fabrication with multiphoton-based direct laser writing. This work pushes this fast and versatile fabrication technique to its limits in terms of achievable feature size dimensions for the creation of compact high-numerical aperture metalenses on flat substrates and optical fiber tips. We demonstrate the design of metalenses with various numerical apertures up to 0.96, and optimize the fabrication process towards nanostructure shape reproducibility. We perform optical characterization of the metalenses towards spot size, focusing efficiency, and optical functionality with a fiber beam collimation design, and compare their performance with refractive and diffractive counterparts fabricated with the same technology.",
+      "categories": [],
+      "datestamp": "2024-04-04",
+      "doi": "10.1364/OE.514237",
+      "authors": [
+        "Vanmol, Koen",
+        "Abdul Nazar, Al Ameen",
+        "Thienpont, Hugo",
+        "Ferranti, Francesco",
+        "Van Erps, J\u00fcrgen"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7879176386760594,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7879176386760594,
+      "dates": {
+        "first_available": {
+          "value": "2024-03-11",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7879,
+      "match_quality": "good",
+      "citation_count": 38,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38571236/"
+    },
+    {
+      "id": "1906.11764v1",
+      "base_id": "1906.11764",
+      "title": "Demonstration of a-Si metalenses on a 12-inch glass wafer by CMOS-compatible technology",
+      "abstract": "Metalenses built up by artificial sub-wavelength nanostructures have shown the capability of realizing light focusing with miniature lens size. To date, most of the reported metalenses were patterned using electron beam lithography (EBL), which requires long processing time and is not suitable for mass production. Here, we demonstrate an amorphous silicon (a-Si) metalens on a 12-inch glass wafer via the 193 nm ArF deep UV immersion lithography, with critical dimension (CD) as small as 100 nm. The layer transfer technology is developed to solve the glass wafer handling issue in complementary metal-oxide-semiconductor (CMOS) fabrication line. The measured numerical aperture (NA) is 0.494 with a beam spot size of 1.26 {\\mu}m, which agrees well with the simulation results. The focusing efficiency of 29.2% is observed at the designed wavelength of 940 nm. In addition, the metalens is applied in an imaging system, which further verifies its focusing functionality.",
+      "categories": [
+        "physics.app-ph",
+        "physics.optics"
+      ],
+      "datestamp": "2019-06-28",
+      "doi": "",
+      "authors": [
+        "Ting Hu",
+        "Qize Zhong",
+        "Nanxi Li",
+        "Yuan Dong",
+        "Yuan Hsing Fu",
+        "Zhengji Xu",
+        "Dongdong Li",
+        "Vladimir Bliznetsov",
+        "Keng Heng Lai",
+        "Shiyang Zhu",
+        "Qunying Lin",
+        "Yuandong Gu",
+        "Navab Singh",
+        "Dim-Lee Kwong"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.7877321984351079,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7877321984351079,
+      "dates": {
+        "first_available": {
+          "value": "2019-06-11",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2019-06-11",
+      "relevance_score": 0.7877,
+      "match_quality": "good",
+      "citation_count": 97,
+      "url": "https://arxiv.org/abs/1906.11764"
+    }
+  ],
+  "_meta": {
+    "request_id": "d7198aa5aa12476e819d764f63e9d8c9",
+    "tool": "semantic_search_papers",
+    "duration_ms": 711,
+    "server_version": "0.12.6",
+    "db_duration_ms": 711
+  }
+}

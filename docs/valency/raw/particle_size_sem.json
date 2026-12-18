@@ -1,0 +1,229 @@
+{
+  "query": "particle size measurement from SEM images boundary definition uncertainty",
+  "query_type": "semantic",
+  "confidence": "good_match",
+  "top_similarity": 0.817,
+  "spread": 0.0213,
+  "count": 6,
+  "warnings": [],
+  "hints": [],
+  "papers": [
+    {
+      "id": "31586828",
+      "base_id": "31586828",
+      "title": "A new method for measuring nanoparticle diameter from a set of SEM images using a remarkable point.",
+      "abstract": "Scanning Electron Microscopy (SEM) is considered as a reference technique for the determination of nanoparticle (NP) dimensional properties. Nevertheless, the image analysis is a critical step of SEM measuring process and the initial segmentation phase consisting in determining the contour of each nano-object to be measured must be correctly carried out in order to identify all pixels belonging to it. Several techniques can be applied to extract NP from SEM images and evaluate their diameter like thresholding or watershed. However, due to the lack of reference nanomaterials, few papers deals with the uncertainty associated with these segmentation methods. This article proposes a novel approach to extract the NP boundaries from SEM images using a remarkable point. The method is based on the observation that, by varying the electron beam size, the secondary electron profiles crosses each other at this point. First, a theoretical study has been performed using Monte Carlo simulation on silica NP to evaluate the robustness of the method compared with more conventional segmentation techniques (Active Contour or binarization at Full Width at Half-Maximum, FWHM). The simulation results show especially a systematic discrepancy between the NP real size and the measurements performed with both conventional methods. Moreover, generated errors are NP size-dependent. By contrast, it has been demonstrated that a very good agreement between measured and simulated diameters has been obtained with this new technique. As an example, this method of the remarkable point has been applied on SEM images of silica particles. The quality of the segmentation has been shown on silica reference nanoparticles by measuring the modal equivalent projected area diameter and comparing with calibration certificate. The results show that the NP contour can be very accurately delimited with using this point. The measurement uncertainty has been also reduced from 4.3\u202fnm (k\u202f=\u202f2) with conventional methods to 2.6\u202fnm (k\u202f=\u202f2) using the remarkable point.",
+      "categories": [
+        "Diameter measurements",
+        "Monte Carlo modeling",
+        "Nanoparticle",
+        "SEM"
+      ],
+      "datestamp": "2020-03-04",
+      "doi": "10.1016/j.ultramic.2019.112847",
+      "authors": [
+        "Crouzier, Lo\u00efc",
+        "Delvall\u00e9e, Alexandra",
+        "Ducourtieux, S\u00e9bastien",
+        "Devoille, Laurent",
+        "Tromas, Christophe",
+        "Feltin, Nicolas"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8170390934002398,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8170390934002398,
+      "dates": {
+        "first_available": {
+          "value": "2019-09-25",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.817,
+      "match_quality": "good",
+      "citation_count": 36,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31586828/"
+    },
+    {
+      "id": "29304431",
+      "base_id": "29304431",
+      "title": "Automatic detection of particle size distribution by image analysis based on local adaptive canny edge detection and modified circular Hough transform.",
+      "abstract": "To obtain size distribution of nanoparticles, scanning electron microscope (SEM) and transmission electron microscopy (TEM) have been widely adopted, but manual measurement of statistical size distributions from the SEM or TEM images is time-consuming and labor-intensive. Therefore, automatic detection methods are desirable. This paper proposes an automatic image processing algorithm which is mainly based on local adaptive Canny edge detection and modified circular Hough transform. The proposed algorithm can utilize the local thresholds to detect particles from the images with different degrees of complexity. Compared with the results produced by applying global thresholds, our algorithm performs much better. The robustness and reliability of this method have been verified by comparing its results with manual measurement, and an excellent agreement has been found. The proposed method can accurately recognize the particles with high efficiency.",
+      "categories": [
+        "Image processing",
+        "Local adaptive Canny edge detection",
+        "Modified circular Hough transform",
+        "Particle size distribution"
+      ],
+      "datestamp": "2019-03-07",
+      "doi": "10.1016/j.micron.2017.12.002",
+      "authors": [
+        "Meng, Yingchao",
+        "Zhang, Zhongping",
+        "Yin, Huaqiang",
+        "Ma, Tao"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7945845598836706,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7945845598836706,
+      "dates": {
+        "first_available": {
+          "value": "2017-12-21",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7946,
+      "match_quality": "good",
+      "citation_count": 158,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29304431/"
+    },
+    {
+      "id": "39539978",
+      "base_id": "39539978",
+      "title": "Uncertainty of particle size measurements using dynamic image analysis\u2606.",
+      "abstract": "Metal powder particle size distribution (PSD) is a critical factor affecting powder layer density and uniformity in additive manufacturing processes. Among various existing measurement methods, dynamic image analysis (DIA) instruments are very appealing for measuring PSD. However, the 'black box' nature and complex measurement process inherent to DIA make quantification of uncertainty challenging. A method to establish DIA-based measurement uncertainty based on calibrated powder samples via a scanning electron microscope is described. Uncertainty analysis was performed taking into account uncertainties associated with the calibration of the sample as well as non-similarities of the calibrated sample and the measured sample.",
+      "categories": [
+        "Additive manufacturing",
+        "Particle size distribution",
+        "Uncertainty"
+      ],
+      "datestamp": "2025-05-30",
+      "doi": "10.1016/j.cirp.2019.04.075",
+      "authors": [
+        "Whiting, Justin G",
+        "Tondare, Vipin N",
+        "Scott, John Henry J",
+        "Phan, Thien Q",
+        "Donmez, M Alkan"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7927205763115434,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7927205763115434,
+      "dates": {
+        "first_available": {
+          "value": "2019",
+          "precision": "year",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7927,
+      "match_quality": "good",
+      "citation_count": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39539978/"
+    },
+    {
+      "id": "12845573",
+      "base_id": "12845573",
+      "title": "Changes in particle area measurements due to SEM accelerating voltage and magnification.",
+      "abstract": "Scanning electron microscopy (SEM) images of polymer blends followed by digital image analysis is a rapid and easy method for the measurement of particle size and dispersion. The particle size determination is done with appropriate off-line image analysis software. However, it is necessary to understand how machine parameters involved in the formation of the SEM image influence area measurements of morphological features. In this work, the influence of the accelerating voltage used during image acquisition was examined with standard samples and with polymer blend samples. A systematic study centered on two mutually exclusive assumptions of area variation or no area variation with accelerating voltage was carried out. The off-line image analysis software was then calibrated according to the assumptions. The main conclusion of this study was that kV has an important influence on area measurement in SEM images. This effect was observed for different standard materials (metallic and polymeric) and for the range of magnifications used. The higher the accelerating voltages, the greater the error at high magnification for polymer samples. As the beam energy increases, the primary electrons penetrate more deeply into the solid specimen, producing low-resolution signals. These signals degrade the image and surface details, which became less well defined. Therefore, images of polymer samples must be taken at lower accelerating voltages so the desired surface details can be imaged clearly. To avoid area measurement errors, particle measurement must be done with the calibration of the off-line image analysis software corresponding to the accelerating voltage and magnification used for the acquired images.",
+      "categories": [],
+      "datestamp": "2003-09-17",
+      "doi": "",
+      "authors": [
+        "Ya\u00f1ez, Mar\u00eda Julia",
+        "Barbosa, Silvia Elena"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7873228953205461,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7873228953205461,
+      "dates": {
+        "first_available": {
+          "value": "2003-08-01",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.7873,
+      "match_quality": "good",
+      "citation_count": 46,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12845573/"
+    },
+    {
+      "id": "10.26434/chemrxiv.15014109/v1",
+      "base_id": "10.26434/chemrxiv.15014109",
+      "title": "Beyond a Single Micrograph: An Initial Characterization of LUDOX HS-30 Particle Size via Cross-Platform FE-SEM Validation",
+      "abstract": "Secondary-electron (SE) imaging of sub-20 nm dielectric nanoparticles in the scanning electron microscope (SEM) is governed by a three-way competition between probe size, surface sensitivity, and charging, all varying with landing energy and instrument design. How much of the size obtained by FE-SEM is intrinsic to the specimen and how much is instrumental remains difficult to separate at this scale, where the image is no longer a faithful map of particle geometry. We imaged LUDOX\u00ae HS-30 silica spheres (nominal diameter 12 nm), uncoated on ultrathin carbon, on three field-emission SEMs from two manufacturers (Zeiss MERLIN Compact; JEOL JSM-7800F Prime and JSM-IT800 SHL), segmented N = 4881 particles with a common ImageJ pipeline, and fitted Gaussian statistics to projected-area, area-equivalent-diameter, and Feret-diameter histograms. The instruments agree well (area-equivalent diameter \u00b5d = 11.0 nm, \u03c3d = 3.0 nm; Feret \u00b5F = 14.9 nm, \u03c3F = 4.2 nm); the Feret excess reflects edge-signal broadening rather than shape. Instrument-dependent bias at this scale is thus smaller than the specimen\u2019s own size spread, bounding cross-platform uncertainty for sub-20 nm colloid sizing and motivating a planned multi-modal benchmark against independent metrologies.",
+      "categories": [],
+      "datestamp": "2026-12-16",
+      "doi": "10.26434/chemrxiv.15014109/v1",
+      "authors": [
+        "P. Yoon",
+        "S. Y. Kim",
+        "Y. W. Moon",
+        "H. R. Kim"
+      ],
+      "source": "chemrxiv",
+      "semantic_score": 0.7871249273483972,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7871249273483972,
+      "dates": {
+        "first_available": {
+          "value": "2026-12-16",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2026-12-16",
+      "relevance_score": 0.7871,
+      "match_quality": "good",
+      "citation_count": 0,
+      "url": "https://doi.org/10.26434/chemrxiv.15014109/v1"
+    },
+    {
+      "id": "38869556",
+      "base_id": "38869556",
+      "title": "Strategy for Ensuring the Metrological Traceability of Nanoparticle Size Measurements by SEM.",
+      "abstract": "The concept of measurement traceability is crucial for ensuring the data reliability and the comparability of measurement results provided by different instruments and operators. In the field of nanoparticle metrology, determining the size of nanoparticles using electron microscopy-based techniques remains a real challenge. In laboratory settings, the establishment of traceability regarding the instrument calibration procedures, the assessment of uncertainties associated with instruments/operators/samples/environments, as well as the complexities related to electron-sample interactions, are often neglected. In this article, we describe the calibration procedure set up at the LNE (Laboratoire National de m\u00e9trologie et d'Essais) and propose an evaluation method for determining the uncertainties in measuring nanoparticle size by SEM (Scanning Electron Microscopy). This study investigates the impact of the energy of the primary electrons (PEs) generated by the electron beam and accelerating voltage on the reliability of size measurements. The convolution between the signals coming from a nanoparticle and the substrate on which the particle is deposited induces edge effects that can have a negative impact on the measurement results. Finally, a diagram describing the various stages involved in establishing traceability for SEM measurements of nanoparticle size is proposed to facilitate the work of future operators.",
+      "categories": [
+        "SEM calibration",
+        "traceable nanoparticle size measurements"
+      ],
+      "datestamp": "2024-06-15",
+      "doi": "10.3390/nano14110931",
+      "authors": [
+        "Feltin, Nicolas",
+        "Delvall\u00e9e, Alexandra",
+        "Crouzier, Lo\u00efc"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7865580281198521,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7865580281198521,
+      "dates": {
+        "first_available": {
+          "value": "2024-05-25",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7866,
+      "match_quality": "good",
+      "citation_count": 11,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38869556/"
+    }
+  ],
+  "_meta": {
+    "request_id": "e4ac6a1603f048018aedbe7eb12320a5",
+    "tool": "semantic_search_papers",
+    "duration_ms": 820,
+    "server_version": "0.12.6",
+    "db_duration_ms": 820
+  }
+}

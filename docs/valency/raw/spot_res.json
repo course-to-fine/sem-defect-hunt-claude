@@ -1,0 +1,218 @@
+{
+  "query": "SEM probe size spot size beam current trade-off resolution and signal to noise",
+  "query_type": "semantic",
+  "confidence": "ambiguous_match",
+  "top_similarity": 0.8066,
+  "spread": 0.0025,
+  "count": 6,
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "hints": [],
+  "papers": [
+    {
+      "id": "1481281",
+      "base_id": "1481281",
+      "title": "High-resolution scanning electron microscopy.",
+      "abstract": "The spatial resolution of the scanning electron microscope is limited by at least three factors: the diameter of the electron probe, the size and shape of the beam/specimen interaction volume with the solid for the mode of imaging employed and the Poisson statistics of the detected signal. Any practical consideration of the high-resolution performance of the SEM must therefore also involve a knowledge of the contrast available from the signal producing the image and the radiation sensitivity of the specimen. With state-of-the-art electron optics, resolutions of the order of 1 nm are now possible. The optimum conditions for achieving such performance with the minimum radiation damage to the specimen correspond to beam energies in the range 1-3 keV. Progress beyond this level may be restricted by the delocalization of SE production and ultimate limits to electron-optical performance.",
+      "categories": [],
+      "datestamp": "1993-02-11",
+      "doi": "",
+      "authors": [
+        "Joy, D C",
+        "Pawley, J B"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.80662727096476,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.80662727096476,
+      "dates": {
+        "first_available": {
+          "value": "1992-11",
+          "precision": "month",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8066,
+      "match_quality": "good",
+      "citation_count": 125,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1481281/"
+    },
+    {
+      "id": "2510.07886v1",
+      "base_id": "2510.07886",
+      "title": "Signal-to-Noise Ratio in Scanning Electron Microscopy: A Comprehensive Review",
+      "abstract": "Scanning Electron Microscopy (SEM) is critical in nanotechnology, materials science, and biological imaging due to its high spatial resolution and depth of focus. Signal-to-noise ratio (SNR) is an essential parameter in SEM because it directly impacts the quality and interpretability of the images. SEM is widely used in various scientific disciplines, but its utility can be compromised by noise, which degrades image clarity. This review explores multiple aspects of the SEM imaging process, from the principal operation of SEM, sources of noise in SEM, methods for SNR measurement and estimations, to various aspects that affect the SNR measurement and approaches to enhance SNR, both from a hardware and software standpoint. We review traditional and emerging techniques, focusing on their applications, advantages, and limitations. The paper aims to provide a comprehensive understanding of SNR optimization in SEM for researchers and practitioners and to encourage further research in the field.",
+      "categories": [
+        "cs.LG"
+      ],
+      "datestamp": "2025-10-10",
+      "doi": "",
+      "authors": [
+        "K. S. Sim",
+        "I. Bukhori",
+        "D. C. Y. Ong",
+        "K. B. Gan"
+      ],
+      "source": "arxiv",
+      "semantic_score": 0.8059049037055557,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8059049037055557,
+      "dates": {
+        "first_available": {
+          "value": "2025-10-09",
+          "precision": "day",
+          "basis": "preprint_posted"
+        }
+      },
+      "first_submitted": "2025-10-09",
+      "relevance_score": 0.8059,
+      "match_quality": "good",
+      "citation_count": 16,
+      "url": "https://arxiv.org/abs/2510.07886"
+    },
+    {
+      "id": "32300801",
+      "base_id": "32300801",
+      "title": "Particle diameter, signal-to-noise ratio and beam requirements for extended Rayleigh resolution measurements in the scanning electron microscope.",
+      "abstract": "The extended Rayleigh resolution measure was introduced to give a generalized resolution measure that can be readily applied to imaging and resolving particles that have finite size. Here, we make a detailed analysis of the influence of the particle size on this resolution measure. We apply this to scanning electron microscopy, under simple assumption of a Gaussian electron beam intensity distribution and a directly proportional emitted signal yield without detailed consideration of scattering internal to the sample, other than being proportional to the sample thickness. From this, we produce beam-width normalized characteristics relating the particle diameter and resolution measure, while also taking consideration of the reduced signal yield that occurs from smaller particles. From our analysis of these characteristics, which we fit to experimental image data, we see that particle diameters <0.7 times the beam 1/e full width, d, give agreement better than 10% with the true extended Rayleigh resolution. Furthermore, we consider the signal current that must be collected to reliably distinguish between the mid-gap and peak intensity regions in the particle images. This leads to a practical guide that the signal-to-noise ratio (SNR) occurring between large area, continuous regions made of the same materials as the particle and background should typically be 10-30 times greater than the SNR that is desired to be achieved between the peak and mid-gap regions of just resolved adjacent identical particles having diameters in the size range 0.4-0.7d.",
+      "categories": [
+        "Rayleigh criterion",
+        "Rose criterion",
+        "contrast-to-noise ratio",
+        "particle size",
+        "scanning electron microscope",
+        "signal-to-noise ratio"
+      ],
+      "datestamp": "2020-07-31",
+      "doi": "10.1093/jmicro/dfaa018",
+      "authors": [
+        "Blackburn, Arthur M",
+        "Sasaki, Tomoyo"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.805381384099076,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.805381384099076,
+      "dates": {
+        "first_available": {
+          "value": "2020-07-30",
+          "precision": "day",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8054,
+      "match_quality": "good",
+      "citation_count": 2,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32300801/"
+    },
+    {
+      "id": "22571887",
+      "base_id": "22571887",
+      "title": "Spatial resolution optimization of backscattered electron images using Monte Carlo simulation.",
+      "abstract": "The relation between probe size and spatial resolution of backscattered electron (BSE) images was studied. In addition, the effect of the accelerating voltage, the current intensity and the sample geometry and composition were analyzed. An image synthesis method was developed to generate the images from backscattered electron coefficients obtained from Monte Carlo simulations. Spatial resolutions of simulated images were determined with the SMART-J method, which is based on the Fourier transform of the image. The resolution can be improved by either increasing the signal or decreasing the noise of the backscattered electron image. The analyses demonstrate that using a probe size smaller than the size of the observed object (sample features) does not improve the spatial resolution. For a probe size larger than the feature size, the spatial resolution is proportional to the probe size.",
+      "categories": [],
+      "datestamp": "2012-09-20",
+      "doi": "10.1017/S1431927612000207",
+      "authors": [
+        "Probst, Camille",
+        "Demers, Hendrix",
+        "Gauvin, Raynald"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8025553110542799,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8025553110542799,
+      "dates": {
+        "first_available": {
+          "value": "2012-05-09",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.8026,
+      "match_quality": "good",
+      "citation_count": 12,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22571887/"
+    },
+    {
+      "id": "15332651",
+      "base_id": "15332651",
+      "title": "Contrast-to-gradient method for the evaluation of image resolution taking account of random noise in scanning electron microscopy.",
+      "abstract": "We have taken random image noise into consideration in the contrast-to-gradient (CG) method for the evaluation of image resolution R in scanning electron microscopy (SEM). When looking at the local fine pattern in the SEM micrograph containing much random noise, viewers gradually expand the region of interest (ROI) to improve the signal-to-noise ratio (SNR) and to recognize the pattern. We employed this approach in the CG algorithm to evaluate potential resolution Rpot, which is defined as the minimal/most accurate CG resolution calculated in the ROI expanding process. The image noise or SNR also is evaluated by the parameter deltaR / R, where deltaR is a standard deviation of R. The Rpot values depending on SNR are useful for comparison among images containing different random noise.",
+      "categories": [
+        "Algorithms",
+        "Image Enhancement",
+        "Image Processing, Computer-Assisted"
+      ],
+      "datestamp": "2004-09-30",
+      "doi": "",
+      "authors": [
+        "Ishitani, Tohru",
+        "Sato, Mitsugu"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.8002835803425672,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.8002835803425672,
+      "dates": {
+        "first_available": {
+          "value": "2004",
+          "precision": "year",
+          "basis": "journal_issue"
+        }
+      },
+      "relevance_score": 0.8003,
+      "match_quality": "good",
+      "citation_count": 8,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15332651/"
+    },
+    {
+      "id": "21866559",
+      "base_id": "21866559",
+      "title": "Highly accurate SNR measurement using the covariance of two SEM images with the identical view.",
+      "abstract": "Quality of an SEM image is strongly influenced by the extent of noise. As a well-known method in the field of SEM, the covariance is applied to measure the signal-to-noise ratio (SNR). This method has potential ability for highly accurate measurement of the SNR, which is hardly known until now. If the precautions discussed in this article are adopted, that method can demonstrate its real ability. These precautions are strongly related to \"proper acquisition of two images with the identical view,\" \"alignment of an aperture diaphragm,\" \"reduction of charging phenomena,\" \"elimination of particular noises,\" and \"accurate focusing,\" As necessary, characteristics in SEM signal and noise are investigated from a few standpoints. When using the maximum performance of this measurement, SNR of many SEM images obtained in a variety of the SEM operating conditions and specimens can be measured accurately.",
+      "categories": [],
+      "datestamp": "2012-08-14",
+      "doi": "10.1002/sca.20279",
+      "authors": [
+        "Oho, Eisaku",
+        "Suzuki, Kazuhiko"
+      ],
+      "source": "pubmed",
+      "semantic_score": 0.7998579348879481,
+      "bm25_score": null,
+      "title_trgm_score": null,
+      "abstract_trgm_score": null,
+      "final_score": 0.7998579348879481,
+      "dates": {
+        "first_available": {
+          "value": "2011-08-22",
+          "precision": "day",
+          "basis": "electronic_publication"
+        }
+      },
+      "relevance_score": 0.7999,
+      "match_quality": "good",
+      "citation_count": 10,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21866559/"
+    }
+  ],
+  "_meta": {
+    "request_id": "eb4a83e92e86471ba59ad63c478d1cc1",
+    "tool": "semantic_search_papers",
+    "duration_ms": 498,
+    "server_version": "0.12.6",
+    "db_duration_ms": 497
+  }
+}
