@@ -65,6 +65,8 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 - 16:50–17:30 session A on the human account (SEMHUNT_ENV=.env.human, practice only): focus window ~80–200 µm at 4–5 kx, <80 µm at 16.6 kx; stig ±0.03 harmless; contamination (15 frames) harmless; gap-particle not sharp at every focus/mag/spot tried. Recorded in ADDENDUM.md. B/C not run. `semhunt campaign` written, not run end to end.
 
+- 17:35–17:48 campaign B/C on the human account: cone pillars unresolved at 30 kx (1–5 kV, ETD/BSE, 0–45°; 5 kV = charging streaks); asic 15 kV BSE shows buried horizontal wires, 5 kV SE does not; M3/M4 unconfirmed. Recorded in ADDENDUM.md.
+
 ## Runs
 
 Traces: `runs/<kind>/<stamp>/trace.jsonl` (gitignored).

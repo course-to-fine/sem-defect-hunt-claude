@@ -149,4 +149,5 @@ These six gap-particle practice runs, done after the scored block, show what the
 The claims in "What it cost" were partly re-checked on practice runs. Details and verdicts are in `ADDENDUM.md`.
 - **particle-find:** the focus part is supported; our autofocus produced a "not sharp" base on 1 of 9 samples. The stig part is **not** supported: stigX ±0.03 still passes.
 - **gap-particle "one focus fix away":** not supported. The particle stayed "not sharp" from −100 to +200 µm focus, at 12 000×, and at spot 1.
-- **asic and cone-angle:** untested.
+- **cone-angle "no credible path":** supported. The pillars were unresolved across 1–5 kV, ETD and BSE, and 0–45° tilt at 30 kx.
+- **asic "no credible path":** partly supported. 15 kV BSE separates the bands (buried horizontal wires), but which band is M3 or M4 was never confirmed by a verdict.
