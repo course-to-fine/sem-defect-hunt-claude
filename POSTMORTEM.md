@@ -143,3 +143,6 @@ These six gap-particle practice runs, done after the scored block, show what the
 - `git log`; tags `freeze-v1` (0615e54) and 4944d3e (scored results).
 - `PROMPT.md`, "Stages and clock" and "Stage 4"; the `PROGRESS.md` header.
 - The driver session's transcript: reasoning at 14:56 and 15:54, `scored.sh`, and the compaction summaries.
+
+## Addendum
+The claims in "What it cost" are being re-checked by a human operator on practice runs; results go in `ADDENDUM.md`.

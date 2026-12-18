@@ -61,6 +61,8 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 - 15:55–16:15 post-scored gap-particle practice: detection reaches target 3/6 samples (gap_line_peaks, 10 µs tiles, column rejection); still "target not sharp". PAUSED by user ~16:15 (development stopped; docs final: FINAL_REPORT.md, POSTMORTEM.md) — next: particle-ROI DoG focus sweep at 4 µs, answer near 4400x.
 
+- 16:30 operator tooling added (`semhunt submit/sweep/giveup`, per-view dz/spot/tilt/hv/det/stig in look/explore; practice-only guard). Next: human sessions A–D per docs/OPERATOR_RUNBOOK.md → ADDENDUM.md.
+
 ## Runs
 
 Traces: `runs/<kind>/<stamp>/trace.jsonl` (gitignored).

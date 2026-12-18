@@ -245,6 +245,8 @@ def add_commands(sub) -> None:
     add_run_commands(sub)
     add_look(sub)
     add_explore(sub)
+    from semhunt.operator import add_operator_commands
+    add_operator_commands(sub)
 
 
 # ------------------------------------------------------------------ rehearse (sandbox, challenge-like start)
@@ -447,29 +449,24 @@ def cmd_look(args: argparse.Namespace) -> int:
     inst = open_sandbox(c, args.specimen, args.seed, out)
     rows = []
     try:
-        views = [v.strip().split(",") for v in args.views.split(";") if v.strip()]
-        x0, y0, m0 = float(views[0][0]) * 1e-6, float(views[0][1]) * 1e-6, float(views[0][2])
-        ops.recover(inst, hv=args.hv, detector=args.detector, mag=m0, dwell=1e-6,
-                    extra={"stageX": x0, "stageY": y0, **({"spot": args.spot} if args.spot else {})})
+        from semhunt.operator import apply_view, parse_views
+        views = parse_views(args.views)
+        ops.recover(inst, hv=args.hv, detector=args.detector, mag=views[0]["mag"], dwell=1e-6,
+                    extra={"stageX": views[0]["x"], "stageY": views[0]["y"], **({"spot": args.spot} if args.spot else {})})
         img, ro = inst.acquire(None)
         img, ro = ops.set_cb(inst, img, tag="cb")
         ops.autofocus_manual(inst, coarse_half=args.focus_half, rounds=1, tag="af")
+        base_f = float(inst.controls.get("focus"))
         for i, v in enumerate(views):
-            x, y, m = float(v[0]) * 1e-6, float(v[1]) * 1e-6, float(v[2])
-            inst.set(stageX=x, stageY=y, mag=m, dwell=1e-6)
-            if len(v) > 3 and "f" in v[3]:
-                ops.autofocus_manual(inst, coarse_half=args.focus_half / 4, n_coarse=5, rounds=1, tag=f"af{i}")
-            if len(v) > 3 and "c" in v[3]:
-                img, ro = inst.acquire(None)
-                ops.set_cb(inst, img, tag=f"cb{i}")
-            inst.set(dwell=args.dwell)
+            v.setdefault("set", {}).setdefault("dwell", args.dwell)
+            a = apply_view(inst, v, base_focus=base_f, focus_half=args.focus_half, i=i)
+            base_f = a["base_focus"]
             img, ro = inst.acquire(None)
-            name = f"v{i:02d}_{v[0]}_{v[1]}_m{int(m)}"
+            name = f"v{i:02d}_{v['x'] * 1e6:.0f}_{v['y'] * 1e6:.0f}_m{int(v['mag'])}"
             save_png(img, out / f"{name}.png", raw16=True)
-            rows.append({"name": name, "x": x, "y": y, "mag": m, "ro": {k: ro.get(k) for k in ("hfw", "pixel", "stageX", "stageY", "mag")},
-                         "ctl": {k: inst.controls.get(k) for k in ("hv", "detector", "focus", "wd", "dwell", "brightness", "contrast", "spot")},
-                         "hist": summary(img)})
-            print(name, rows[-1]["ro"], rows[-1]["hist"], flush=True)
+            rows.append({"name": name, "view": v, "ro": {k: ro.get(k) for k in ("hfw", "pixel", "stageX", "stageY", "mag")},
+                         "ctl": a["ctl"], "hist": summary(img)})
+            print(name, rows[-1]["ctl"], rows[-1]["hist"], flush=True)
     finally:
         inst.s.close()
     jdump(out / "views.json", rows)
@@ -481,7 +478,7 @@ def add_look(sub) -> None:
     s = sub.add_parser("look")
     s.add_argument("specimen")
     s.add_argument("name")
-    s.add_argument("--views", required=True, help="'x_um,y_um,mag[,fc];...'")
+    s.add_argument("--views", required=True, help="'x_um,y_um,mag[,f][,c][,dz=µm,spot=,tilt=,hv=,det=,dwell=,stigx=,stigy=];...'")
     s.add_argument("--seed", type=int, default=1)
     s.add_argument("--hv", type=float, default=5000.0)
     s.add_argument("--detector", default="etd")
@@ -493,7 +490,9 @@ def add_look(sub) -> None:
 
 def cmd_explore(args: argparse.Namespace) -> int:
     """Practice run used as a microscope: recover, then grab views. Never submits; leaves the run open."""
-    cid = "try-hunt-" + args.task
+    from semhunt.operator import apply_view, parse_views, practice_id
+    cid = practice_id(args.task)
+    views = parse_views(args.views)  # validate before opening anything
     c = client()
     out = RUNS / "explore" / f"{args.task}-{stamp()}"
     out.mkdir(parents=True, exist_ok=True)
@@ -508,26 +507,23 @@ def cmd_explore(args: argparse.Namespace) -> int:
     inst.refresh_state()
     print("server run:", inst.server, flush=True)
     rows = []
-    views = [v.strip().split(",") for v in args.views.split(";") if v.strip()]
-    x0, y0, m0 = float(views[0][0]) * 1e-6, float(views[0][1]) * 1e-6, float(views[0][2])
-    ops.recover(inst, hv=args.hv, detector=args.detector, mag=m0, dwell=1e-6, extra={"stageX": x0, "stageY": y0})
+    ops.recover(inst, hv=args.hv, detector=args.detector, mag=views[0]["mag"], dwell=1e-6,
+                extra={"stageX": views[0]["x"], "stageY": views[0]["y"]})
     img, ro = inst.acquire("start")
     img, ro = ops.set_cb(inst, img, tag="cb")
     ops.autofocus_manual(inst, coarse_half=args.focus_half, rounds=1, tag="af")
+    base_f = float(inst.controls.get("focus"))
     for i, v in enumerate(views):
-        x, y, m = float(v[0]) * 1e-6, float(v[1]) * 1e-6, float(v[2])
-        inst.set(stageX=x, stageY=y, mag=m, dwell=1e-6)
-        if len(v) > 3 and "f" in v[3]:
-            ops.autofocus_manual(inst, coarse_half=args.focus_half / 4, n_coarse=5, rounds=1, tag=f"af{i}")
-        if len(v) > 3 and "c" in v[3]:
-            img, ro = inst.acquire(None)
-            ops.set_cb(inst, img, tag=f"cb{i}")
-        inst.set(dwell=args.dwell)
+        v.setdefault("set", {}).setdefault("dwell", args.dwell)
+        a = apply_view(inst, v, base_focus=base_f, focus_half=args.focus_half, i=i)
+        base_f = a["base_focus"]
         img, ro = inst.acquire(None)
-        name = f"v{i:02d}_{v[0]}_{v[1]}_m{int(m)}"
+        name = f"v{i:02d}_{v['x'] * 1e6:.0f}_{v['y'] * 1e6:.0f}_m{int(v['mag'])}"
         save_png(img, out / f"{name}.png", raw16=True)
-        rows.append({"name": name, "ro": {k: ro.get(k) for k in ("hfw", "pixel", "stageX", "stageY", "mag")}})
-        print(name, flush=True)
+        rows.append({"name": name, "view": v, "ro": {k: ro.get(k) for k in ("hfw", "pixel", "stageX", "stageY", "mag")},
+                     "ctl": a["ctl"]})
+        print(name, a["ctl"], flush=True)
+    print("run left OPEN for `semhunt submit` / `sweep`; end it with `semhunt giveup`", args.task)
     inst.refresh_state()
     jdump(out / "views.json", {"views": rows, "server": inst.server})
     print("server run:", inst.server)

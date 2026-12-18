@@ -7,6 +7,8 @@ Operator `murder-bot`, team CoarseToFine. Run date: 2026-12-17.
 
 **Scored total: 3597.12. Four of nine challenges solved.**
 
+See `ADDENDUM.md` for post-run instrument exploration by a human operator (procedure in `docs/OPERATOR_RUNBOOK.md`).
+
 **Schedule deviation:** the scored runs started at 14:57, 68 minutes before the scored window opened at 16:05. About an hour of practice that could have improved particle-find (lost to marginal focus) and gap-particle went unused. See `POSTMORTEM.md`.
 
 ## Per-task table
