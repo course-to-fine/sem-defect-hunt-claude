@@ -65,6 +65,10 @@ SEMTWIN_KEY=...   # never commit or print this
 | `src/semhunt/fake.py`, `adversity.py` | Offline fake SEM and challenge-like start states |
 | `tests/` | Offline tests; tests marked `live` hit the twin and are opt-in |
 
+## Licence
+
+The code in this repository is under the [MIT License](LICENSE). The vendored `semtwin` wheel in [`vendor/`](vendor/) keeps its own CeCILL-B licence and attribution terms.
+
 ## Credits
 
 - The Virtual SEM and the `semtwin` client are by Diogo Aguiam and Joana Santos (INL, International Iberian Nanotechnology Laboratory), distributed under CeCILL-B. See [vendor/](vendor/).
