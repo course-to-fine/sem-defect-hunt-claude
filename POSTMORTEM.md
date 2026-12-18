@@ -142,7 +142,8 @@ These six gap-particle practice runs, done after the scored block, show what the
 - `runs/scored/<task>/<stamp>/`: scored traces; the particle-find answer frame and focus log are here.
 - `git log`; tags `freeze-v1` (0615e54) and 4944d3e (scored results).
 - `PROMPT.md`, "Stages and clock" and "Stage 4"; the `PROGRESS.md` header.
-- The driver session's transcript: reasoning at 14:56 and 15:54, `scored.sh`, and the compaction summaries.
+- The driver session's transcript: reasoning at 14:56 and 15:54, and the compaction summaries.
+- `runs/scored/scored.sh` and `runs/scored/scored.log`: the batch script for the scored block (17:35 stop, no 16:05 floor) and its output. Local only; `runs/` is gitignored.
 
 ## Addendum
 The claims in "What it cost" are being re-checked by a human operator on practice runs; results go in `ADDENDUM.md`.
