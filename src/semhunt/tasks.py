@@ -8,6 +8,7 @@ Submit is done by the caller (``runner``), never here.
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -157,7 +158,33 @@ def _central_blob(img: np.ndarray, *, min_circ: float = 0.0) -> detect.Blob | No
     return max(pool, key=lambda b: b.area)
 
 
-def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> dict:
+def wide_roi_focus(inst: Instrument, log: Log, *, d_px: float, half: float = 3e-4, step: float = 6e-5,
+                   label: str = "wf") -> dict:
+    """One wide focus sweep at the answer magnification, scored on the target itself; then stop.
+
+    Addendum A3: a narrow ladder at 2x the answer mag found no peak, kept a base focus outside the
+    twin's tolerance, and the answer was "not sharp". The twin tolerates ~80 um at 4000x, so a
+    60 um grid over +-300 um, scored by band-pass energy in a window on the particle rim, finds the
+    peak without noisy high-mag refinement or a stig search. If the peak sits on the grid's edge,
+    sweep once more past it.
+    """
+    inst.acquire(None, save=False)  # a just-commanded stage move may not have settled
+    r = int(min(max(0.65 * d_px, 24), 360))
+    f0 = float(inst.controls.get("focus", inst.controls.get("wd")))
+    fs = np.arange(f0 - half, f0 + half + step / 2, step)
+    res = ops.focus_roi(inst, fs, r=r, tag=f"{label}0")
+    log("focus_roi", label=f"{label}0", r=r, f0=f0, **res)
+    k, n = res["k"], len(fs)
+    if k in (0, n - 1):
+        sgn = -1 if k == 0 else 1
+        fs2 = fs[k] + sgn * np.arange(step, 2 * half + step / 2, step)
+        res2 = ops.focus_roi(inst, np.sort(np.concatenate([[fs[k]], fs2])), r=r, tag=f"{label}1")
+        log("focus_roi", label=f"{label}1", r=r, **res2)
+        res = res2
+    return res
+
+
+def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str, focus_mode: str = "ladder") -> dict:
     img, ro = start(inst, log, mag=100, hv=hv, detector=detector, stage=(0.0, 0.0))
     focus_here(inst, log, half=8e-4, n_coarse=5, rounds=0, label="af0")
     cands = _survey_particles(inst, log)
@@ -203,9 +230,14 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
     log.partial = {"x": best["x"], "y": best["y"], "value": best["d_m"]}
     mag_ans = min(max(ops.mag_for_size(2 * best["r_m"], 1 / 4), 400), 50000)
     bx, by = ops.clamp_stage(best["x"], best["y"])
-    inst.set(stageX=bx, stageY=by, mag=mag_ans * 2)
-    focus_here(inst, log, half=5e-5, n_coarse=5, rounds=1, stig=True, label="af2")
-    inst.set(mag=mag_ans)
+    if focus_mode == "roi":
+        inst.set(stageX=bx, stageY=by, mag=mag_ans)
+        px_ans = 0.127 / mag_ans / 1024
+        wide_roi_focus(inst, log, d_px=best["d_m"] / px_ans)
+    else:
+        inst.set(stageX=bx, stageY=by, mag=mag_ans * 2)
+        focus_here(inst, log, half=5e-5, n_coarse=5, rounds=1, stig=True, label="af2")
+        inst.set(mag=mag_ans)
     img, ro = answer_frame(inst, log)
     px = float(ro["hfw"]) / img.shape[1]
     sil = detect.find_silhouette(img)
@@ -234,7 +266,10 @@ def particle_core(inst: Instrument, log: Log, *, hv: float, detector: str) -> di
 
 @task("particle-find", "locate", 2e-6, "varies", hv=5000.0, detector="etd")
 def particle_find(inst: Instrument, log: Log, spec: TaskSpec) -> dict:
-    p = particle_core(inst, log, hv=spec.hv, detector=spec.detector)
+    # SEMHUNT_PF_FOCUS=roi tries the wide target-scored sweep; it failed live (1 correct of 8 samples, 2026-12-17 practice; see POSTSCRIPT.md), so ladder stays the default
+    mode = os.environ.get("SEMHUNT_PF_FOCUS", "ladder")
+    log("focus_mode", mode=mode)
+    p = particle_core(inst, log, hv=spec.hv, detector=spec.detector, focus_mode=mode)
     # centre on the particle so the answer frame holds it at the middle
     ops.move_to(inst, p["x"], p["y"])
     img, ro = answer_frame(inst, log, tag="final")
