@@ -4,19 +4,21 @@ Team **Course to Fine**, Machine Learning for Microscopy Hackathon 3 (Dec 15–1
 
 `semhunt` drives the [Virtual SEM](https://virtual-sem-hackathon.bracara-photonics.com/guide?competition=sem-defect-hunt) from INL and Bracara Photonics through the nine tasks of challenge 3.2. Each task starts with a misaligned column at an unknown stage position, and the agent has to find or measure a defect. A scored attempt allows one try, at most 150 actions and 600 s.
 
-**Result: 4 of 9 scored tasks correct, total 3597.12.** Every score is the value the twin returned. The writeup is at [course-to-fine.github.io/writeup.html](https://course-to-fine.github.io/writeup.html).
+Our focus is the process: build the instrument interface first, then treat every practice verdict from the twin as ground truth. The writeup is at [course-to-fine.github.io/writeup.html](https://course-to-fine.github.io/writeup.html).
 
-| Task | Scored verdict | Score |
+Each scored verdict, read as analysis (details in [FINAL_REPORT.md](FINAL_REPORT.md) and [ADDENDUM.md](ADDENDUM.md)):
+
+| Task | Twin verdict | What it tells us |
 |---|---|---|
-| patch-unetched | correct | 943.48 |
-| pad-crack | correct | 913.9 |
-| particle-size | correct | 895.77 |
-| patch-etched | correct | 843.97 |
-| particle-find | target not sharp | 0 |
-| gap-particle | not at the target | 0 |
-| track-crack | not at the target | 0 |
-| track-short | not at the target | 0 |
-| cone-angle | value out of tolerance | 0 |
+| patch-unetched | correct | A bright square inside the lens; three earlier answers had measured the dark central zone |
+| pad-crack | correct | A thin dark line inside a bond pad, found by a 500× pad survey |
+| particle-size | correct | The rim's 50% fall-off, after three other definitions were out of tolerance |
+| patch-etched | correct | A dark square inside the lens, edge fit seeded with the expected size |
+| particle-find | target not sharp | Located correctly; our autofocus chose a bad focus (reproduced on 1 of 9 later samples) |
+| gap-particle | not at the target | No particle found, so a partial estimate went in; later found but never sharp |
+| track-crack | not at the target | ASIC layers (M3/M4) never identified; generic fallback |
+| track-short | not at the target | Same cause as track-crack |
+| cone-angle | value out of tolerance | Pillars never resolved; only a prior was submitted |
 
 ## Read first
 
