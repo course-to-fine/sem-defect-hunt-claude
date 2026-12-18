@@ -146,4 +146,7 @@ These six gap-particle practice runs, done after the scored block, show what the
 - `runs/scored/scored.sh` and `runs/scored/scored.log`: the batch script for the scored block (17:35 stop, no 16:05 floor) and its output. Local only; `runs/` is gitignored.
 
 ## Addendum
-The claims in "What it cost" are being re-checked by a human operator on practice runs; results go in `ADDENDUM.md`.
+The claims in "What it cost" were partly re-checked on practice runs. Details and verdicts are in `ADDENDUM.md`.
+- **particle-find:** the focus part is supported; our autofocus produced a "not sharp" base on 1 of 9 samples. The stig part is **not** supported: stigX ±0.03 still passes.
+- **gap-particle "one focus fix away":** not supported. The particle stayed "not sharp" from −100 to +200 µm focus, at 12 000×, and at spot 1.
+- **asic and cone-angle:** untested.

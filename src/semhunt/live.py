@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,14 @@ def stamp() -> str:
 
 
 def client():
+    # SEMHUNT_ENV=.env.human selects another credentials file (e.g. the human operator's key); loaded first,
+    # so its SEMTWIN_KEY wins over .env (load_dotenv never overrides a variable that is already set).
+    alt = os.environ.get("SEMHUNT_ENV")
+    if alt:
+        p = Path(alt) if Path(alt).is_absolute() else ROOT / alt
+        if not p.is_file():
+            raise SystemExit(f"SEMHUNT_ENV file not found: {alt}")
+        load_dotenv(p)
     load_dotenv(ROOT / ".env")
     return make_client()
 
@@ -247,6 +256,8 @@ def add_commands(sub) -> None:
     add_explore(sub)
     from semhunt.operator import add_operator_commands
     add_operator_commands(sub)
+    from semhunt.probe import add_probe_commands
+    add_probe_commands(sub)
 
 
 # ------------------------------------------------------------------ rehearse (sandbox, challenge-like start)

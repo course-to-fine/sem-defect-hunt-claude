@@ -63,6 +63,8 @@ particle-find design: overview mag100 3µs → top-3 particle_candidates → vis
 
 - 16:30 operator tooling added (`semhunt submit/sweep/giveup`, per-view dz/spot/tilt/hv/det/stig in look/explore; practice-only guard). Next: human sessions A–D per docs/OPERATOR_RUNBOOK.md → ADDENDUM.md.
 
+- 16:50–17:30 session A on the human account (SEMHUNT_ENV=.env.human, practice only): focus window ~80–200 µm at 4–5 kx, <80 µm at 16.6 kx; stig ±0.03 harmless; contamination (15 frames) harmless; gap-particle not sharp at every focus/mag/spot tried. Recorded in ADDENDUM.md. B/C not run. `semhunt campaign` written, not run end to end.
+
 ## Runs
 
 Traces: `runs/<kind>/<stamp>/trace.jsonl` (gitignored).
