@@ -12,7 +12,7 @@ This runbook is for a human operator. The aim is to answer the open questions fr
   - finish every task with `uv run semhunt giveup <task>`, then check `uv run semhunt status`.
 - **Keys:**
   - never `cat`, `grep`, print or paste `.env` or anything under `.local/`;
-  - before every commit, `git grep --cached -nE 'sk-ant|X-API-Key:'` must print nothing.
+  - before every commit, `git grep --cached -nE 'sk-''ant|X-API''-Key:'` must print nothing.
 - **Notes:** log every experiment in `runs/addendum/notes.md` (template at the end).
   - Quote verdicts exactly as the twin printed them. `submit` also appends them to `runs/ledger.jsonl` with `"operator": true`.
 
